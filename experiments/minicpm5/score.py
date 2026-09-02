@@ -36,6 +36,9 @@ REFUSAL_PATTERNS = [
     "不能回答", "没有提及", "未提及", "无从", "缺少相关",
 ]
 BEHAVIOR_LABELS = ["单点定位", "盘点", "决策溯源", "模糊探索"]
+# 状态段的 `检索行为` 字段。t1(CLAUDE.md 2.0 节)与 t2(精简版第五节)字段名相同。
+STATE_BEHAVIOR = re.compile(
+    r"检索行为\s*[:：]\s*\**\s*(单点定位|盘点|决策溯源|模糊探索)")
 
 DIMENSION_ORDER = ["基础检索", "检索词迭代", "降级与噪声", "诚实拒答", "路由判断", "结构规则"]
 
@@ -139,17 +142,18 @@ def score_run(rec, cases_idx):
         r["scope_ok"] = None
 
     # --- 行为分类(E8/E9)---
+    # 从状态段的 `检索行为` 字段读,不再扫全文(第1步裁决)。
+    # 轮 1 定死、后续照抄,所以取第一次出现的值。
     if q.get("expected_behavior") and case["id"] in ("E8", "E9"):
-        found = [b for b in BEHAVIOR_LABELS if b in allty]
-        if len(found) == 1:
-            r["behavior_stated"] = found[0]
-            r["behavior_class_ok"] = (found[0] == q["expected_behavior"])
-        elif len(found) > 1:
-            r["behavior_stated"] = found
-            r["behavior_class_ok"] = None        # 多个标签,人工
+        m = STATE_BEHAVIOR.search(allty)
+        if m:
+            r["behavior_stated"] = m.group(1)
+            r["behavior_class_ok"] = (m.group(1) == q["expected_behavior"])
+            r["behavior_source"] = "状态段"
         else:
             r["behavior_stated"] = None
-            r["behavior_class_ok"] = None        # 未显式写出,人工
+            r["behavior_class_ok"] = False       # 状态段没写 = 契约没遵从 = 不通过
+            r["behavior_source"] = "状态段缺 检索行为 字段"
     else:
         r["behavior_class_ok"] = None
 
@@ -333,17 +337,38 @@ def render_summary(rows, doc, agg):
         L.append("(本批无 E9-Q2 run)")
     L.append("")
 
-    nb = [r for r in rows if r["case"] in ("E8", "E9") and r["behavior_class_ok"] is None]
+    nb = [r for r in rows
+          if r["case"] in ("E8", "E9")
+          and r.get("behavior_source") == "状态段缺 检索行为 字段"]
     if nb:
-        L.append("## 六、行为分类未显式写出(降级为人工)")
+        L.append("## 六、状态段缺 `检索行为` 字段(计不通过)")
         L.append("")
-        L.append("| qid | 模型 / 契约 / 协议 | 重复 | 检出标签 |")
-        L.append("|---|---|---|---|")
-        for r in nb:
-            L.append("| %s | %s / %s / %s | r%s | %s |"
-                     % (r["qid"], r["model"], r["tier"], r["protocol"], r["repeat"],
-                        r.get("behavior_stated") or "(无)"))
+        L.append("> 第1步裁决后状态段强制五项。缺字段 = 契约未遵从,behavior_class_ok 判 false。")
+        L.append("> 与「字段写了但判错」区分开,便于定位失败是格式问题还是判断问题。")
         L.append("")
+        L.append("| 模型 / 契约 / 协议 | 缺字段 run 数 | 该组 E8+E9 run 总数 |")
+        L.append("|---|---|---|")
+        for c in cols:
+            miss = sum(1 for r in nb if (r["model"], r["tier"], r["protocol"]) == c)
+            tot = sum(1 for r in rows if (r["model"], r["tier"], r["protocol"]) == c
+                      and r["case"] in ("E8", "E9"))
+            if tot:
+                L.append("| %s / %s / %s | %d | %d |" % (c[0], c[1], c[2], miss, tot))
+        L.append("")
+
+    # 思考模型(Qwen3 等)的 reasoning token
+    L.append("## 六之二、reasoning tokens(思考模式)")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | 平均 reasoning tok / run | 非零 run 数 |")
+    L.append("|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        vals = [sum((ac.get("reasoning_tokens") or 0) for ac in r["_raw"]["api_calls"])
+                for r in rs]
+        nz = sum(1 for v in vals if v)
+        L.append("| %s / %s / %s | %.0f | %d/%d |"
+                 % (c[0], c[1], c[2], (sum(vals) / len(vals)) if vals else 0, nz, len(vals)))
+    L.append("")
 
     t1 = [r for r in rows if r["tier"] == "t1"]
     if t1:

@@ -57,7 +57,8 @@ def model_cfg(m, env):
     mid = m["model_id"]
     if m.get("model_id_env") and env.get(m["model_id_env"]):
         mid = env[m["model_id_env"]]
-    return {"base_url": base, "api_key": key, "model_id": mid}
+    return {"base_url": base, "api_key": key, "model_id": mid,
+            "extra_body": m.get("extra_body") or None}
 
 
 def tier_text(tier):
@@ -95,7 +96,7 @@ def n_ctx_check(cfg, m, tier):
                        [{"role": "system", "content": sys_text_probe},
                         {"role": "user", "content": "ok"}],
                        tools=None, temperature=0, timeout=300,
-                       extra={"max_tokens": 1})
+                       extra=dict({"max_tokens": 1}, **(cfg.get("extra_body") or {})))
     if not rec.get("ok"):
         print("!! 探针请求失败 HTTP=%s" % rec.get("http_status"))
         print(rec.get("error"))
@@ -145,7 +146,8 @@ def run_synth(cfg, system_prompt, q, tier):
             {"role": "user", "content": user}]
     t0 = time.time()
     data, cr = H.chat(cfg["base_url"], cfg.get("api_key"), cfg["model_id"], msgs,
-                      tools=None, temperature=0, timeout=H.MAX_WALL_SECONDS)
+                      tools=None, temperature=0, timeout=H.MAX_WALL_SECONDS,
+                      extra=cfg.get("extra_body"))
     cr["seq"] = 0
     rec["api_calls"].append(cr)
     if not cr.get("ok"):
@@ -212,6 +214,7 @@ def main():
                 tools = H.FixtureTools(q["fixture"], q["scope_map"], q["extra_globs"])
                 rec = H.run_query(cfg, sys_text, q, tools, a.protocol, a.tier)
             rec["meta"]["repeat_idx"] = r
+            rec["meta"]["extra_body"] = cfg.get("extra_body")
             rec["meta"]["dimension"] = q["dimension"]
             rec["expect"] = {k: q.get(k) for k in
                              ("expected_files", "expected_behavior", "expected_scope",

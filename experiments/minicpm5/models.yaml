@@ -34,7 +34,7 @@ models:
     quantization: Q4_K_M
     size_bytes: 4683073888
     sha256: 9c24f135b149183e8460a8488ab5dbc7b33724bf1700ee7a0f542553f138ed5d
-    n_ctx: 32768
+    n_ctx: 49152                      # 第1步裁决上调(t1_full 占 18517,32768 余量不足)
     parallel: 1
     tool_protocol: native+text        # 第0步实测两种都通
     tiers: [t1, t2, t3]
@@ -56,7 +56,19 @@ models:
     parallel: 1
     tool_protocol: 待实测
     tiers: [t1, t2, t3]
-    note: Qwen3 带 hybrid thinking,跑前需确认思考模式是否可关,并在结果中标注。
+    extra_body:
+      reasoning_effort: none          # 关思考模式;见下 thinking_mode
+    thinking_mode:
+      default: on                     # 不干预时 reasoning_tokens=282,有 reasoning_content
+      disabled_by: 'reasoning_effort: "none"(请求级参数)'
+      verified: 2026-09-02 实测 reasoning_tokens=0
+      alternatives_tested:
+        - '/no_think 写进 system:有效(reasoning_tokens=0)—— 未采用,会改动契约正文'
+        - '/no_think 加在 user 末尾:有效 —— 未采用,同上'
+        - 'chat_template_kwargs {enable_thinking:false}:无效,LM Studio 忽略,仍 298 tokens'
+      note: >-
+        选 reasoning_effort 是因为它是请求级参数(与 temperature 同类),契约文本一字不动,
+        保住 DESIGN.md 第3节「同一 harness、同一工具定义、同一契约」的固定项。
 
   - name: qwen3-4b
     role: 同级对照(≤4B 最强,非思考版)

@@ -1,0 +1,155 @@
+# -*- coding: utf-8 -*-
+"""protocol_effect.py - 附加实验「协议效应」的报表。
+
+DESIGN.md §3 修订 R1:协议不进主表,单独跑 Qwen2.5-7B / t2 / 10 case × {native,text} × 3 次。
+指标只看 cited_expected_path 与 query_pass。
+
+  python run.py --model qwen2.5-7b --tier t2 --protocol native --repeat 3
+  python run.py --model qwen2.5-7b --tier t2 --protocol text   --repeat 3
+  python protocol_effect.py
+"""
+import argparse
+import io
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from score import case_index, load_cases, score_run
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results"
+
+
+def collect(model, tier):
+    doc = load_cases()
+    idx = case_index(doc)
+    rows = []
+    for proto in ("native", "text"):
+        d = RESULTS / "runs" / ("%s__%s__%s" % (model, tier, proto))
+        for f in sorted(d.glob("*.json")):
+            rec = json.loads(io.open(f, encoding="utf-8").read())
+            r = score_run(rec, idx)
+            r["_raw"] = rec
+            rows.append(r)
+    return rows, doc
+
+
+def pct(a, b):
+    return "%.0f%%" % (100.0 * a / b) if b else "—"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="qwen2.5-7b")
+    ap.add_argument("--tier", default="t2")
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    rows, doc = collect(a.model, a.tier)
+    if not rows:
+        raise SystemExit("没有 run,先跑 run.py 的 native 与 text 两轮")
+    dim = {c["id"]: c["dimension"] for c in doc["cases"]}
+
+    L = ["# 附加实验:工具协议效应", "",
+         "> DESIGN.md §3 修订 R1。**不进主表,不参与 H1–H3 判定。**",
+         "> 固定:模型 = `%s`,契约 = `%s`,temperature=0,每 case 重复 3 次。" % (a.model, a.tier),
+         "> 唯一变量 = 工具协议 native / text。指标只看 `cited_expected_path` 与 `query_pass`。", ""]
+
+    # 总览
+    L += ["## 一、总览", "",
+          "| 协议 | query 数 | cited_expected_path | query_pass |",
+          "|---|---|---|---|"]
+    tot = {}
+    for proto in ("native", "text"):
+        rs = [r for r in rows if r["protocol"] == proto]
+        # cited 只在有 expected_files 的 query 上有定义
+        cit = [r for r in rs if r["cited_expected_path"] is not None]
+        nc = sum(1 for r in cit if r["cited_expected_path"])
+        np_ = sum(1 for r in rs if r["query_pass"])
+        tot[proto] = (len(rs), nc, len(cit), np_)
+        L.append("| %s | %d | %d/%d (%s) | %d/%d (%s) |"
+                 % (proto, len(rs), nc, len(cit), pct(nc, len(cit)),
+                    np_, len(rs), pct(np_, len(rs))))
+    L.append("")
+    if tot["native"][0] and tot["text"][0]:
+        dc = (tot["text"][1] / max(1, tot["text"][2])
+              - tot["native"][1] / max(1, tot["native"][2])) * 100
+        dp = (tot["text"][3] / max(1, tot["text"][0])
+              - tot["native"][3] / max(1, tot["native"][0])) * 100
+        L += ["**text − native**:cited_expected_path %+.0f pp,query_pass %+.0f pp。" % (dc, dp), ""]
+
+    # 逐 case
+    L += ["## 二、逐 case(3 次中的通过次数)", "",
+          "| case | 维度 | cited native | cited text | pass native | pass text |",
+          "|---|---|---|---|---|---|"]
+    by = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        by[r["case"]][r["protocol"]].append(r)
+    for cid in [c["id"] for c in doc["cases"]]:
+        if cid not in by:
+            continue
+        cells = []
+        for key in ("cited_expected_path", "query_pass"):
+            for proto in ("native", "text"):
+                rs = by[cid][proto]
+                if key == "cited_expected_path":
+                    v = [r for r in rs if r[key] is not None]
+                    cells.append("%d/%d" % (sum(1 for r in v if r[key]), len(v)) if v else "n/a")
+                else:
+                    cells.append("%d/%d" % (sum(1 for r in rs if r[key]), len(rs)) if rs else "—")
+        L.append("| %s | %s | %s | %s | %s | %s |"
+                 % (cid, dim[cid], cells[0], cells[1], cells[2], cells[3]))
+    L.append("")
+
+    # 分歧样本
+    L += ["## 三、协议间结论不一致的 case", "",
+          "> 同 case 下两协议 query_pass 不同 —— 协议效应最直接的证据。", ""]
+    diff = []
+    for cid in by:
+        n = sum(1 for r in by[cid]["native"] if r["query_pass"])
+        t = sum(1 for r in by[cid]["text"] if r["query_pass"])
+        if n != t:
+            diff.append((cid, n, len(by[cid]["native"]), t, len(by[cid]["text"])))
+    if diff:
+        L += ["| case | 维度 | native pass | text pass | 差 |", "|---|---|---|---|---|"]
+        for cid, n, nn, t, tn in sorted(diff):
+            L.append("| %s | %s | %d/%d | %d/%d | %+d |" % (cid, dim[cid], n, nn, t, tn, t - n))
+    else:
+        L.append("(无 —— 两协议在所有 case 上结论一致)")
+    L.append("")
+
+    # 终止原因
+    L += ["## 四、终止原因分布", "", "| 协议 | completed | tool_cap | round_cap | timeout | api_error |",
+          "|---|---|---|---|---|---|"]
+    for proto in ("native", "text"):
+        rs = [r for r in rows if r["protocol"] == proto]
+        c = lambda k: sum(1 for r in rs if r["termination"] == k)
+        L.append("| %s | %d | %d | %d | %d | %d |"
+                 % (proto, c("completed"), c("tool_cap"), c("round_cap"),
+                    c("timeout"), c("api_error")))
+    L.append("")
+
+    # 效率
+    L += ["## 五、效率", "",
+          "| 协议 | 平均工具调用 | 平均轮数 | 平均 prompt tok | 平均 completion tok | 平均墙钟 s |",
+          "|---|---|---|---|---|---|"]
+    for proto in ("native", "text"):
+        rs = [r["_raw"] for r in rows if r["protocol"] == proto]
+        n = max(1, len(rs))
+        av = lambda k: sum((x["totals"].get(k) or 0) for x in rs) / n
+        L.append("| %s | %.1f | %.1f | %.0f | %.0f | %.1f |"
+                 % (proto, av("tool_calls"), av("rounds"), av("prompt_tokens"),
+                    av("completion_tokens"), av("wall_s")))
+    L.append("")
+
+    md = "\n".join(L)
+    out = RESULTS / "protocol-effect.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    io.open(out, "w", encoding="utf-8").write(md)
+    print(md)
+    print("\n-> %s" % out)
+
+
+if __name__ == "__main__":
+    main()

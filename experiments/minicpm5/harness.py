@@ -376,11 +376,16 @@ def chat(base_url, api_key, model_id, messages, tools=None, temperature=0,
                           "error": "JSON 解析失败 %s: %s" % (e, r.text[:1000])}
         u = data.get("usage") or {}
         ch = (data.get("choices") or [{}])[0]
+        det = u.get("completion_tokens_details") or {}
+        rc = ((ch.get("message") or {}).get("reasoning_content") or "")
         return data, {"ok": True, "latency_s": round(dt, 3), "retries": retries,
                       "http_status": 200,
                       "prompt_tokens": u.get("prompt_tokens"),
                       "completion_tokens": u.get("completion_tokens"),
                       "total_tokens": u.get("total_tokens"),
+                      # 思考模型:优先 usage 里的计数,没有就用 reasoning_content 长度兜底标记
+                      "reasoning_tokens": det.get("reasoning_tokens"),
+                      "reasoning_content_chars": len(rc),
                       "finish_reason": ch.get("finish_reason")}
 
 
@@ -427,7 +432,8 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
 
         data, call_rec = chat(cfg["base_url"], cfg.get("api_key"), cfg["model_id"],
                               messages, tools=api_tools,
-                              timeout=max(10, MAX_WALL_SECONDS - elapsed()))
+                              timeout=max(10, MAX_WALL_SECONDS - elapsed()),
+                              extra=cfg.get("extra_body"))
         call_rec["seq"] = seq
         rec["api_calls"].append(call_rec)
         seq += 1
