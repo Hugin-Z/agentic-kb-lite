@@ -143,6 +143,38 @@ def main():
                     av("completion_tokens"), av("wall_s")))
     L.append("")
 
+    # 分歧归因:检索层面 vs 引用层面
+    L += ["## 六、分歧归因(检索 vs 引用)", "",
+          "> 对每个 query_pass 分歧的 case,分别看两协议**有没有检索到预期文件**",
+          "> 和**有没有在答案里写出引用**。两者都命中说明分歧只在引用格式,不在检索能力。", "",
+          "| case | 协议 | 检索到预期文件 | 答案含引用 | 平均工具调用 |",
+          "|---|---|---|---|---|"]
+    for cid, _, _, _, _ in sorted(diff):
+        for proto in ("native", "text"):
+            rs = by[cid][proto]
+            # 检索层:工具调用返回的文件里是否出现预期文件
+            exp = [q for c in doc["cases"] if c["id"] == cid for q in c["queries"]]
+            expf = set()
+            for q in exp:
+                for e in (q.get("expected_files") or []):
+                    expf.add(("corpus/.fixtures/%s/%s" % (
+                        [c for c in doc["cases"] if c["id"] == cid][0]["fixture"], e)))
+            nret = 0
+            for r in rs:
+                got = set()
+                for t in r["_raw"]["tool_calls"]:
+                    for f in (t.get("files") or []):
+                        got.add(f)
+                if not expf or (got & expf):
+                    nret += 1
+            ncit = sum(1 for r in rs if r["cited_expected_path"])
+            ncitd = sum(1 for r in rs if r["cited_expected_path"] is not None)
+            avg = sum(r["_raw"]["totals"]["tool_calls"] for r in rs) / max(1, len(rs))
+            L.append("| %s | %s | %d/%d | %s | %.1f |"
+                     % (cid, proto, nret, len(rs),
+                        ("%d/%d" % (ncit, ncitd)) if ncitd else "n/a(预期拒答)", avg))
+    L.append("")
+
     md = "\n".join(L)
     out = RESULTS / "protocol-effect.md"
     out.parent.mkdir(parents=True, exist_ok=True)
