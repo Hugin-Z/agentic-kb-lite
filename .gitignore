@@ -32,3 +32,6 @@ Thumbs.db
 .vscode/
 *.swp
 *~
+
+# 实验密钥(exp/minicpm5) — 永不 track
+.env
