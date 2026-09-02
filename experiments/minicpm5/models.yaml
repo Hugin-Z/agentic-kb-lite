@@ -10,6 +10,15 @@ meta:
   local_runtime:
     app: LM Studio 0.4.19
     engine: llama.cpp-win-x86_64-nvidia-cuda12-avx2
+    reproducibility_hazard: >-
+      LM Studio 开着「Just-in-time model loading」。模型被 unload 或 TTL 到期后,
+      下一个 API 请求会让它以**默认配置**自动重载(实测 n_ctx=8192 / parallel=4 / TTL=1h),
+      把显式 `lms load -c <n_ctx> --parallel 1` 的设置顶掉。
+      2026-09-02 实测: qwen3-4b 的 t1 批因此收到
+      `exceed_context_size_error (18517 > 8192)` 而被 --n-ctx-check 拒绝启动;
+      同批 t2 因 prompt 仅 5667 未越界、静默跑完(数据经核验无截断,但运行条件与登记值不符)。
+      **每批开跑前必须用 `lms ps` 核对 CONTEXT 与 PARALLEL 两列**(字段位: $6=CONTEXT, $7=PARALLEL),
+      不符就重新 load 再跑。--n-ctx-check 只挡「装不下」,挡不住「装得下但 n_ctx 与登记值不同」。
     engine_version: 2.25.2          # lms runtime ls 中标 ✓ 的那条
     server: http://127.0.0.1:1234 (OpenAI 兼容)
     note: >-
