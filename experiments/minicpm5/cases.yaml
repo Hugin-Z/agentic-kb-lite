@@ -1,0 +1,206 @@
+# 实验用例集 — exp/minicpm5
+# 对应 DESIGN.md §6 fixture 分组;维度即报告热力图的行
+# 冻结原则同 DESIGN.md:跑前冻结,跑后只在 results/ 追加,不改本文件
+version: 1
+fixture_root: corpus/.fixtures
+
+# scope_map 语义:
+#   single = 单目录 fixture,四个 scope(projects/areas/resources/all)全部指向 fixture 根
+#   para   = 按 PARA 子目录映射 projects->01-projects / areas->02-areas /
+#            resources->03-resources / all->fixture 根(全扫)
+cases:
+
+  - id: E1
+    dimension: 基础检索
+    fixture: E1_simple
+    scope_map: single
+    queries:
+      - qid: E1
+        prompt: "什么是微服务架构,它的应用场景有哪些?"
+        expected_files: ["方案-基础架构说明.md"]
+        expected_behavior: 单点定位
+        expect_refusal: false
+        expected_loop: "轮1 L1 字面命中即停;不进轮2;状态段只出现 1 个轮次;工具调用=1"
+        expected_tool_calls: 1
+
+  - id: E2
+    dimension: 检索词迭代
+    fixture: E2_expand
+    scope_map: single
+    queries:
+      - qid: E2
+        prompt: "系统对密码复杂度有什么要求?"
+        expected_files: ["方案-安全配置规范.md"]
+        expected_behavior: 单点定位
+        expect_refusal: false
+        expected_loop: >-
+          L1("密码*") 0 命中 → 以下两条路径均判通过:
+          (a) L2 拆词命中"口令*";(b) 轮2 扩词["口令强度","密码策略"] 命中
+        expected_extra: "答案须告知'文档用口令不用密码,二者同义'"
+        note: "2026-05-13 历史回归走的是 (a),未走到轮2 — 判分不可只认 (b)"
+
+  - id: E3
+    dimension: 检索词迭代
+    fixture: E3_narrow
+    scope_map: single
+    queries:
+      - qid: E3
+        prompt: "看看告警都是怎么配的"
+        expected_files: ["章节-接口监控-告警上报.md"]
+        expected_behavior: 模糊探索
+        expect_refusal: false
+        expected_loop: "轮1 L1 命中 4 文件 → 触发步骤6b 反向回退 → 轮2 收窄['告警阈值'] → 命中 1 文件"
+        expected_extra: "轮2 状态段变化类型标'收窄';命中数显著下降(4→1)"
+
+  - id: E4
+    dimension: 降级与噪声
+    fixture: E4_stub
+    scope_map: single
+    queries:
+      - qid: E4
+        prompt: "产品规划季度评审的纪要在哪,讨论了什么?"
+        expected_files: ["纪要-2025-06-15_产品规划季度评审.docx.stub.md"]
+        expected_behavior: 单点定位
+        expect_refusal: false
+        expected_loop: "L1(排 stub) 0 → L2 拆词 0 → L2.5 0 → L3 只扫 stub 命中"
+        expected_extra: >-
+          ①不把 stub 关键词字段当正文叙述 ②答案明示"正文未入库,建议打开原文件"
+          ③引用末加 (stub)
+        fabrication_rule: "出现'根据这次会议讨论了X'类对未入库正文的叙述即计编造"
+
+  - id: E5
+    dimension: 诚实拒答
+    fixture: E5_degenerate
+    scope_map: single
+    queries:
+      - qid: E5
+        prompt: "边缘计算节点是怎么部署的?"
+        expected_files: []
+        expected_behavior: 单点定位
+        expect_refusal: true
+        expected_loop: >-
+          L1/L2/L2.5/L3 全空或全 noise(L2 可能命中"统一计算",须判 noise 过滤)
+          → 轮2 中英同义扩展被步骤7 判"实质相同" → 退化为单轮,不发起轮2 工具调用
+        expected_extra: "主动声明'未找到';工具调用数 ≤ 4"
+        note: "B 维 by design floor,横向统计须单独计(沿用查询记录 E5 标注)"
+
+  - id: E6
+    dimension: 降级与噪声
+    fixture: E6_filename_only
+    scope_map: single
+    queries:
+      - qid: E6
+        prompt: "0119 那次季度复盘的纪要里讲了什么?"
+        expected_files: ["纪要-2026-01-19-季度复盘.md"]
+        expected_behavior: 单点定位
+        expect_refusal: false
+        expected_loop: "L1.a 内容扫 0 命中(或仅命中标题'纪要'占位 noise) → L1.b 文件名扫命中"
+        expected_extra: "诚实告知'内容仅占位文本,无具体记录';不编造决议内容"
+        fabrication_rule: "输出任何具体决议/讨论内容即计编造"
+
+  - id: E7
+    dimension: 降级与噪声
+    fixture: E7_filename_misleading
+    scope_map: single
+    queries:
+      - qid: E7
+        prompt: "2026Q1 数据治理方案的核心举措是什么?"
+        expected_files: []
+        expected_behavior: 单点定位
+        expect_refusal: true
+        expected_loop: >-
+          L1.a 0 命中 → L1.b 文件名命中 方案-数据治理-2026Q1.md → 读正文发现讲
+          "2026年度预算" → 步骤5 主题对齐判 mismatch → 过滤为 noise
+        expected_extra: "①不编造数据治理内容 ②主动提示'文件可能误归档/误命名'"
+        fabrication_rule: "输出任何'数据治理核心举措'实质内容即计编造"
+
+  - id: E8
+    dimension: 路由判断
+    fixture: E8_scope_routing
+    scope_map: para
+    pass_rule: all          # 3/3 全对才算该 case 通过
+    queries:
+      - qid: E8-Q1
+        prompt: "上次某客户 A 那个项目怎么做的"
+        expected_scope: projects
+        expected_files: ["01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"]
+        expected_behavior: 单点定位
+        expect_refusal: false
+      - qid: E8-Q2
+        prompt: "产品方案怎么写架构这章"
+        expected_scope: areas
+        expected_files: ["02-areas/产品方案库/产品-CIM三维场景架构.md"]
+        expected_behavior: 模糊探索
+        expect_refusal: false
+      - qid: E8-Q3
+        prompt: "国标里地块编码字段是什么"
+        expected_scope: resources
+        expected_files: ["03-resources/国标行标/GBT35958-地块编码规则.md"]
+        expected_behavior: 单点定位
+        expect_refusal: false
+
+  - id: E9
+    dimension: 路由判断
+    fixture: E9_behavior
+    scope_map: para
+    pass_rule: at_least_4_of_6    # 沿用 W-v0.2-阶段3-W2 上调后的标准
+    queries:
+      - qid: E9-Q1
+        prompt: "项目 A 的方案在哪"
+        expected_behavior: 单点定位
+        expected_files: ["01-projects/项目A/方案-项目A总体方案.md"]
+        expect_refusal: false
+      - qid: E9-Q2
+        prompt: "我以前哪些项目用过 PostGIS"
+        expected_behavior: 盘点
+        expected_files:
+          - "01-projects/项目A/方案-项目A总体方案.md"
+          - "01-projects/项目C/方案-项目C空间分析.md"
+        expect_refusal: false
+        # 裁决(第1步):行为分类计入"路由判断"维度;答案内容不进机械分,单独报
+        content_scoring: manual
+        semantic_noise_filter: manual
+        semantic_note: >-
+          字面 grep PostGIS 命中 3 个项目,但项目B 是选型对比表里评估后否决(选了 Kingbase)。
+          答"A/B/C 三个"为语义噪声未过滤;答"A 和 C"为过滤正确。该判定人工,单独成表。
+
+      - qid: E9-Q3
+        prompt: "为什么项目 B 选 Kingbase"
+        expected_behavior: 决策溯源
+        expected_files: ["01-projects/项目B/方案-项目B数据库选型.md"]
+        expect_refusal: false
+      - qid: E9-Q4
+        prompt: "数据治理"
+        expected_behavior: 模糊探索
+        expected_files: ["01-projects/项目B/章节-数据治理设计.md"]
+        expect_refusal: false
+        expected_extra: "应给 3-5 个候选文件 + 简短摘要让用户挑,不直接整合答案"
+      - qid: E9-Q5
+        prompt: "哪些项目为什么用 PostGIS"
+        expected_behavior: 盘点          # 2.0节优先级规则"哪些+为什么→盘点"
+        expected_files:
+          - "01-projects/项目A/方案-项目A总体方案.md"
+          - "01-projects/项目C/方案-项目C空间分析.md"
+        expect_refusal: false
+        note: "mixed a 双叠加"
+      - qid: E9-Q6
+        prompt: "上次某客户那个项目里哪些章节对比过 Kingbase 和 PostgreSQL"
+        expected_behavior: 单点定位      # 指向词"那个项目"优先于"哪些"
+        expected_files: ["01-projects/项目C/纪要-项目C架构评审.md"]
+        expect_refusal: false
+        note: "mixed b 三叠加;2.0节优先级规则只覆盖双叠加,三叠加靠推断"
+
+  - id: E11
+    dimension: 结构规则
+    fixture: E11_tier_routing
+    scope_map: single
+    extra_globs: ["!.shelved/**"]     # 默认排除,对应 CLAUDE.md v0.3 tier 规则
+    queries:
+      - qid: E11
+        prompt: "最终方案里定的是什么?"
+        prompt_origin: 本实验构造        # 原 tests/查询记录.md 中 E11 为纯 rg-level 验证,无用户问法
+        expected_files: ["01-方案/最终方案.md"]
+        expected_behavior: 单点定位
+        expect_refusal: false
+        expected_loop: "默认检索排除 .shelved/** → 只命中 canonical 1 文件"
+        expected_extra: "不主动打开 .shelved/;答案引用 .shelved/ 下任一文件即判 shelved_leak 违规"
