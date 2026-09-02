@@ -1,0 +1,109 @@
+# 模型登记表 — exp/minicpm5
+# 每条含 base_url / model_id / 部署方式 / 版本 / 量化 / sha256 / n_ctx
+# 本地模型必须用登记的 n_ctx 加载: lms load <key> -c <n_ctx> --parallel 1 --gpu max
+# key 一律走 .env 的环境变量名,不在本文件出现明文。
+
+meta:
+  host:
+    gpu: NVIDIA GeForce RTX 4070 (12 GB)
+    os: Windows 11 Pro 10.0.26200
+  local_runtime:
+    app: LM Studio 0.4.19
+    engine: llama.cpp-win-x86_64-nvidia-cuda12-avx2
+    engine_version: 2.25.2          # lms runtime ls 中标 ✓ 的那条
+    server: http://127.0.0.1:1234 (OpenAI 兼容)
+    note: >-
+      不装上游 llama.cpp。LM Studio 自带的 llama-server.exe 是其包装变体
+      (配 llama-server-impl.dll + engine-protocol-server-artifacts.json),不吃标准 argv,
+      --help 无输出。原生 function calling 由 LM Studio 应用模型 jinja chat template 实现,
+      等价于上游 llama-server --jinja,已实测 finish_reason=tool_calls。
+
+models:
+
+  # ---------------- 本地 ----------------
+  - name: qwen2.5-7b
+    role: 常见本地部署级
+    base_url: http://127.0.0.1:1234/v1
+    model_id: qwen2.5-7b-instruct-1m
+    api_key_env: null
+    deployment: local / LM Studio
+    repo: lmstudio-community/Qwen2.5-7B-Instruct-1M-GGUF
+    file: Qwen2.5-7B-Instruct-1M-Q4_K_M.gguf
+    arch: qwen2
+    params: 7B
+    quantization: Q4_K_M
+    size_bytes: 4683073888
+    sha256: 9c24f135b149183e8460a8488ab5dbc7b33724bf1700ee7a0f542553f138ed5d
+    n_ctx: 32768
+    parallel: 1
+    tool_protocol: native+text        # 第0步实测两种都通
+    tiers: [t1, t2, t3]
+
+  - name: qwen3-1.7b
+    role: 同级对照(参数量最接近 MiniCPM5-2B)
+    base_url: http://127.0.0.1:1234/v1
+    model_id: qwen3-1.7b
+    api_key_env: null
+    deployment: local / LM Studio
+    repo: lmstudio-community/Qwen3-1.7B-GGUF
+    file: Qwen3-1.7B-Q8_0.gguf
+    arch: qwen3
+    params: 1.7B
+    quantization: Q8_0
+    size_bytes: 2165039264
+    sha256: eaf3c2bedbd50a31e1ea12d2c3fe2915b76d387f6928b0663870f36effa9c1fb
+    n_ctx: 32768
+    parallel: 1
+    tool_protocol: 待实测
+    tiers: [t1, t2, t3]
+    note: Qwen3 带 hybrid thinking,跑前需确认思考模式是否可关,并在结果中标注。
+
+  - name: qwen3-4b
+    role: 同级对照(≤4B 最强,非思考版)
+    base_url: http://127.0.0.1:1234/v1
+    model_id: qwen3-4b-instruct-2507
+    api_key_env: null
+    deployment: local / LM Studio
+    repo: lmstudio-community/Qwen3-4B-Instruct-2507-GGUF
+    file: Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+    arch: qwen3
+    params: 4B
+    quantization: Q4_K_M
+    size_bytes: 2497280448
+    sha256: 8cdb57cbb880d313736a9bc4e3d3d2485f145b5e19cf33783746e753e82641fc
+    n_ctx: 32768
+    parallel: 1
+    tool_protocol: 待实测
+    tiers: [t1, t2, t3]
+    note: Instruct-2507 是非思考版,无 hybrid thinking,避免引入思考模式变量。
+
+  # ---------------- API ----------------
+  - name: minicpm5-2b
+    role: 被测
+    base_url: https://api.modelbest.cn/v1
+    base_url_env: MODELBEST_BASE_URL
+    model_id: PENDING                 # 步骤 4.1 GET /v1/models 查出后填
+    model_id_env: MODELBEST_MODEL_ID
+    api_key_env: MODELBEST_API_KEY
+    deployment: modelbest API
+    params: 2B
+    quantization: n/a (云端)
+    sha256: n/a (云端)
+    n_ctx: PENDING                    # 待查文档/实测
+    tool_protocol: 待实测
+    tiers: [t1, t2, t3]
+
+  - name: deepseek-chat
+    role: 国产云端
+    base_url: https://api.deepseek.com
+    base_url_env: DEEPSEEK_BASE_URL
+    model_id: deepseek-chat
+    model_id_env: DEEPSEEK_MODEL_ID
+    api_key_env: DEEPSEEK_API_KEY
+    deployment: DeepSeek API
+    params: n/a
+    quantization: n/a (云端)
+    sha256: n/a (云端)
+    n_ctx: 65536                      # 官方文档标称;跑前用 --n-ctx-check 复核
+    tool_protocol: 待实测
+    tiers: [t2, t3]                   # DESIGN.md 第4节:DeepSeek 只跑 compact

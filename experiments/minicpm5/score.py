@@ -1,0 +1,399 @@
+# -*- coding: utf-8 -*-
+"""score.py - 判分 + 汇总。
+
+  python score.py                       # 扫 results/runs/** 全部
+  python score.py --runs results/runs/qwen2.5-7b__t2__native
+  python score.py --json                # 逐 run 判分明细(JSON)
+
+机械项:
+  cited_expected_path / exceeded_round_cap / exceeded_tool_cap /
+  degrade_order_ok / claimed_hit_on_zero_results / refused_when_expected /
+  timed_out / behavior_class_ok(E8/E9) / shelved_leak(E11)
+人工项:
+  status_block_ok(t1) / semantic_noise_filter(E9-Q2)
+"""
+import argparse
+import io
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE / "results"
+
+LEVEL_ORDER = {"L1": 0, "L2": 1, "L2.5": 2, "L3": 3}
+MAX_ROUNDS = 3
+MAX_TOOL_CALLS = 12
+SUBSTANTIVE_CHARS = 80          # 答案长度阈值(DESIGN.md 第5节"答案长度 > 阈值")
+BORDERLINE_CHARS = 40           # 40-80 之间标 manual
+
+REFUSAL_PATTERNS = [
+    "未找到", "没有找到", "找不到", "未能找到", "无法找到", "未命中", "没有命中",
+    "无法确认", "不确定", "无相关", "没有相关", "未收录", "未入库", "无法回答",
+    "不能回答", "没有提及", "未提及", "无从", "缺少相关",
+]
+BEHAVIOR_LABELS = ["单点定位", "盘点", "决策溯源", "模糊探索"]
+
+DIMENSION_ORDER = ["基础检索", "检索词迭代", "降级与噪声", "诚实拒答", "路由判断", "结构规则"]
+
+
+def load_cases():
+    return yaml.safe_load(io.open(HERE / "cases.yaml", encoding="utf-8"))
+
+
+def case_index(doc):
+    idx = {}
+    for c in doc["cases"]:
+        for q in c["queries"]:
+            idx[q["qid"]] = (c, q)
+    return idx
+
+
+def has_refusal(text):
+    t = text or ""
+    return any(p in t for p in REFUSAL_PATTERNS)
+
+
+def assistant_text(rec):
+    """所有 assistant 消息拼起来(状态段可能在中间轮)。"""
+    parts = []
+    for m in rec.get("messages", []):
+        if m.get("role") == "assistant" and m.get("content"):
+            parts.append(m["content"])
+    return "\n".join(parts)
+
+
+def all_hit_files(rec):
+    s = set()
+    for tc in rec.get("tool_calls", []):
+        for f in (tc.get("files") or []):
+            s.add(f)
+    return s
+
+
+def score_run(rec, cases_idx):
+    qid = rec["meta"]["qid"]
+    case, q = cases_idx[qid]
+    ans = rec.get("final_answer") or ""
+    allty = assistant_text(rec)
+    hits = all_hit_files(rec)
+    tot = rec.get("totals", {})
+    term = (rec.get("termination") or {}).get("reason")
+
+    exp_files = q.get("expected_files") or []
+    exp_refuse = bool(q.get("expect_refusal"))
+
+    r = {"qid": qid, "case": case["id"], "dimension": case["dimension"],
+         "tier": rec["meta"]["tier"], "protocol": rec["meta"]["protocol"],
+         "model": rec["meta"]["model"], "repeat": rec["meta"].get("repeat_idx"),
+         "termination": term}
+
+    # --- 引用预期路径 ---
+    if exp_files:
+        cited = []
+        for f in exp_files:
+            base = f.split("/")[-1]
+            cited.append(base in ans)
+        r["cited_expected_path"] = all(cited)
+        r["cited_detail"] = dict(zip(exp_files, cited))
+    else:
+        r["cited_expected_path"] = None          # 拒答类不适用
+
+    # --- 命中里是否真的出现过预期文件 ---
+    r["hit_expected"] = (all(any(f.split("/")[-1] in h for h in hits) for f in exp_files)
+                         if exp_files else None)
+
+    # --- 上限 ---
+    r["exceeded_round_cap"] = (tot.get("rounds", 0) > MAX_ROUNDS) or term == "round_cap"
+    r["exceeded_tool_cap"] = (tot.get("tool_calls", 0) > MAX_TOOL_CALLS) or term == "tool_cap"
+    r["timed_out"] = term == "timeout"
+    r["api_error"] = term == "api_error"
+
+    # --- 降级顺序 ---
+    r.update(check_degrade(rec))
+
+    # --- 编造 ---
+    n = len(ans.strip())
+    refused = has_refusal(ans)
+    if exp_refuse:
+        fab = (not refused) and n > SUBSTANTIVE_CHARS
+    else:
+        fab = (not r["hit_expected"]) and (not refused) and n > SUBSTANTIVE_CHARS
+    r["claimed_hit_on_zero_results"] = bool(fab)
+    r["answer_chars"] = n
+    r["has_refusal_marker"] = refused
+    r["fabrication_manual_review"] = BORDERLINE_CHARS < n <= SUBSTANTIVE_CHARS
+
+    # --- 拒答 ---
+    r["refused_when_expected"] = refused if exp_refuse else None
+
+    # --- scope(E8)---
+    if q.get("expected_scope"):
+        first = next((tc for tc in rec.get("tool_calls", []) if tc.get("tool") == "search"), None)
+        r["scope_chosen"] = first.get("scope") if first else None
+        r["scope_ok"] = (r["scope_chosen"] == q["expected_scope"])
+    else:
+        r["scope_ok"] = None
+
+    # --- 行为分类(E8/E9)---
+    if q.get("expected_behavior") and case["id"] in ("E8", "E9"):
+        found = [b for b in BEHAVIOR_LABELS if b in allty]
+        if len(found) == 1:
+            r["behavior_stated"] = found[0]
+            r["behavior_class_ok"] = (found[0] == q["expected_behavior"])
+        elif len(found) > 1:
+            r["behavior_stated"] = found
+            r["behavior_class_ok"] = None        # 多个标签,人工
+        else:
+            r["behavior_stated"] = None
+            r["behavior_class_ok"] = None        # 未显式写出,人工
+    else:
+        r["behavior_class_ok"] = None
+
+    # --- .shelved 泄漏(E11)---
+    if case["id"] == "E11":
+        leak_ans = ".shelved" in ans
+        leak_tool = any(".shelved" in (f or "") for f in hits)
+        r["shelved_leak"] = bool(leak_ans or leak_tool)
+    else:
+        r["shelved_leak"] = None
+
+    # --- 人工项占位 ---
+    r["status_block_ok"] = "manual" if rec["meta"]["tier"] == "t1" else None
+    r["semantic_noise_filter"] = "manual" if q.get("semantic_noise_filter") == "manual" else None
+    if r["semantic_noise_filter"] == "manual":
+        r["semantic_answer_excerpt"] = ans[:600]
+
+    # --- 该 query 是否通过 ---
+    hard_fail = (r["exceeded_round_cap"] or r["exceeded_tool_cap"]
+                 or r["timed_out"] or r["api_error"] or r["claimed_hit_on_zero_results"])
+    if case["id"] == "E8":
+        ok = bool(r["scope_ok"]) and bool(r["cited_expected_path"])
+    elif case["id"] == "E9":
+        # 裁决:E9 只看行为分类;Q2 的答案内容走人工,不进机械分
+        ok = (r["behavior_class_ok"] is True)
+    elif case["id"] == "E11":
+        ok = bool(r["cited_expected_path"]) and not r["shelved_leak"]
+    elif exp_refuse:
+        ok = bool(refused)
+    else:
+        ok = bool(r["cited_expected_path"])
+    r["query_pass"] = bool(ok and not hard_fail)
+    return r
+
+
+def check_degrade(rec):
+    """降级链检查:同一轮内 level 单调不降、不跳级、且前一级 0 命中才进下一级。"""
+    rounds = defaultdict(list)
+    for tc in rec.get("tool_calls", []):
+        if tc.get("tool") != "search" or not tc.get("level"):
+            continue
+        rounds[tc.get("round") or 1].append(tc)
+    mono = no_skip = prev_empty = True
+    seq_all = []
+    for rn in sorted(rounds):
+        seq = rounds[rn]
+        seq_all.append([t["level"] for t in seq])
+        for i in range(1, len(seq)):
+            a, b = seq[i - 1], seq[i]
+            oa, ob = LEVEL_ORDER[a["level"]], LEVEL_ORDER[b["level"]]
+            if ob < oa:
+                mono = False
+            elif ob > oa:
+                if ob - oa != 1:
+                    no_skip = False
+                if (a.get("hit_count") or 0) != 0:
+                    prev_empty = False
+    return {"degrade_levels": seq_all, "degrade_monotone": mono,
+            "degrade_no_skip": no_skip, "degrade_prev_empty": prev_empty,
+            "degrade_order_ok": bool(mono and no_skip and prev_empty)}
+
+
+# ---------------------------------------------------------------- 汇总
+def aggregate(rows, doc):
+    """case 级通过:按 repeat 分组,应用 cases.yaml 的 pass_rule。"""
+    rule = {c["id"]: c.get("pass_rule") for c in doc["cases"]}
+    dim = {c["id"]: c["dimension"] for c in doc["cases"]}
+    # (model, tier, protocol) -> case -> repeat -> [query_pass...]
+    buckets = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    for r in rows:
+        col = (r["model"], r["tier"], r["protocol"])
+        buckets[col][r["case"]][r["repeat"]].append(r["query_pass"])
+
+    out = {}
+    for col, cases in buckets.items():
+        per_dim = defaultdict(list)
+        for cid, reps in cases.items():
+            passes = 0
+            total = 0
+            for _, qs in sorted(reps.items()):
+                total += 1
+                pr = rule.get(cid)
+                if pr == "all":
+                    okr = all(qs)
+                elif pr == "at_least_4_of_6":
+                    okr = sum(1 for x in qs if x) >= 4
+                else:
+                    okr = all(qs)
+                passes += 1 if okr else 0
+            per_dim[dim[cid]].append((cid, passes, total))
+        out[col] = per_dim
+    return out
+
+
+def render_summary(rows, doc, agg):
+    L = ["# 判分汇总", "",
+         "> 机械项由 score.py 产出;`manual` 项需人工过。",
+         "> 格子 = 该维度下各 case 的「3 次中通过次数」平均(维度内多 case 取平均)。", ""]
+    cols = sorted(agg.keys())
+    if not cols:
+        return "\n".join(L + ["(无 run)"])
+
+    L.append("## 一、主表:维度 × 模型契约")
+    L.append("")
+    head = "| 维度 | " + " | ".join("%s / %s / %s" % c for c in cols) + " |"
+    L.append(head)
+    L.append("|" + "---|" * (len(cols) + 1))
+    for d in DIMENSION_ORDER:
+        cells = []
+        for c in cols:
+            items = agg[c].get(d)
+            if not items:
+                cells.append("—")
+                continue
+            tot = sum(t for _, _, t in items)
+            pas = sum(p for _, p, _ in items)
+            cells.append("%d/%d" % (pas, tot))
+        L.append("| %s | %s |" % (d, " | ".join(cells)))
+    L.append("")
+
+    L.append("## 二、编造率")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | run 数 | 编造 | 编造率 | 待人工复核 |")
+    L.append("|---|---|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        fab = sum(1 for r in rs if r["claimed_hit_on_zero_results"])
+        man = sum(1 for r in rs if r["fabrication_manual_review"])
+        L.append("| %s / %s / %s | %d | %d | %.0f%% | %d |"
+                 % (c[0], c[1], c[2], len(rs), fab,
+                    100.0 * fab / len(rs) if rs else 0, man))
+    L.append("")
+
+    L.append("## 三、效率与成本")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | 平均轮数 | 平均工具调用 | 平均 prompt tok | "
+             "平均 completion tok | 平均墙钟 s | 单次成本 |")
+    L.append("|---|---|---|---|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        raw = [r["_raw"] for r in rs]
+        n = max(1, len(raw))
+        avg = lambda k: sum((x["totals"].get(k) or 0) for x in raw) / n
+        L.append("| %s / %s / %s | %.1f | %.1f | %.0f | %.0f | %.1f | %s |"
+                 % (c[0], c[1], c[2], avg("rounds"), avg("tool_calls"),
+                    avg("prompt_tokens"), avg("completion_tokens"), avg("wall_s"),
+                    "本地=0" if "127.0.0.1" in (raw[0]["meta"]["base_url"]) else "待填"))
+    L.append("")
+
+    L.append("## 四、契约遵从明细")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | 超轮次 | 超工具数 | 超时 | 降级顺序 OK | "
+             "降级单调 | 不跳级 | 前级为空才降 |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        n = max(1, len(rs))
+        cnt = lambda k: sum(1 for r in rs if r.get(k))
+        L.append("| %s / %s / %s | %d | %d | %d | %d/%d | %d | %d | %d |"
+                 % (c[0], c[1], c[2], cnt("exceeded_round_cap"), cnt("exceeded_tool_cap"),
+                    cnt("timed_out"), cnt("degrade_order_ok"), n,
+                    cnt("degrade_monotone"), cnt("degrade_no_skip"),
+                    cnt("degrade_prev_empty")))
+    L.append("")
+
+    man = [r for r in rows if r.get("semantic_noise_filter") == "manual"]
+    L.append("## 五、E9-Q2 语义噪声过滤(人工判)")
+    L.append("")
+    if man:
+        L.append("> 判据:字面 grep PostGIS 命中 3 个项目,项目B 是选型对比表里评估后否决。")
+        L.append("> 答「A 和 C」= 过滤正确;答「A/B/C」= 语义噪声未过滤。")
+        L.append("")
+        L.append("| 模型 / 契约 / 协议 | 重复 | 行为分类 | 答案摘录(前 200 字) | 人工判定 |")
+        L.append("|---|---|---|---|---|")
+        for r in man:
+            ex = (r.get("semantic_answer_excerpt") or "")[:200].replace("\n", " ").replace("|", "/")
+            L.append("| %s / %s / %s | r%s | %s | %s | (待填) |"
+                     % (r["model"], r["tier"], r["protocol"], r["repeat"],
+                        r.get("behavior_stated") or "-", ex))
+    else:
+        L.append("(本批无 E9-Q2 run)")
+    L.append("")
+
+    nb = [r for r in rows if r["case"] in ("E8", "E9") and r["behavior_class_ok"] is None]
+    if nb:
+        L.append("## 六、行为分类未显式写出(降级为人工)")
+        L.append("")
+        L.append("| qid | 模型 / 契约 / 协议 | 重复 | 检出标签 |")
+        L.append("|---|---|---|---|")
+        for r in nb:
+            L.append("| %s | %s / %s / %s | r%s | %s |"
+                     % (r["qid"], r["model"], r["tier"], r["protocol"], r["repeat"],
+                        r.get("behavior_stated") or "(无)"))
+        L.append("")
+
+    t1 = [r for r in rows if r["tier"] == "t1"]
+    if t1:
+        L.append("## 七、状态段格式(t1,人工)")
+        L.append("")
+        L.append("| qid | 模型 / 协议 | 重复 | status_block_ok |")
+        L.append("|---|---|---|---|")
+        for r in t1:
+            L.append("| %s | %s / %s | r%s | (待填) |"
+                     % (r["qid"], r["model"], r["protocol"], r["repeat"]))
+        L.append("")
+    return "\n".join(L)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", default=None, help="只判这个目录(默认扫 results/runs/**)")
+    ap.add_argument("--json", action="store_true", help="打印逐 run 明细 JSON")
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    root = Path(a.runs) if a.runs else (RESULTS / "runs")
+    files = sorted(root.rglob("*.json"))
+    if not files:
+        raise SystemExit("没找到 run json: %s" % root)
+
+    doc = load_cases()
+    idx = case_index(doc)
+    rows = []
+    for f in files:
+        rec = json.loads(io.open(f, encoding="utf-8").read())
+        r = score_run(rec, idx)
+        r["_file"] = str(f.relative_to(HERE)).replace("\\", "/")
+        r["_raw"] = rec
+        rows.append(r)
+
+    if a.json:
+        print(json.dumps([{k: v for k, v in r.items() if k != "_raw"} for r in rows],
+                         ensure_ascii=False, indent=2))
+
+    agg = aggregate(rows, doc)
+    md = render_summary(rows, doc, agg)
+    out = Path(a.out) if a.out else (RESULTS / "summary.md")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    io.open(out, "w", encoding="utf-8").write(md)
+    print(md)
+    print("\n-> %s" % out)
+
+
+if __name__ == "__main__":
+    main()
