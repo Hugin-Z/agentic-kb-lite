@@ -110,7 +110,8 @@ models:
     params: 2B
     quantization: n/a (云端)
     sha256: n/a (云端)
-    n_ctx: PENDING                    # 待查文档/实测
+    n_ctx: 131072                     # 2026-09-03 实测: 145437 tok 请求报 "context length (131072)"
+    tokenizer_note: t1_full 在本模型 tokenizer 下 = 17438 tok(Qwen 系为 18517)
     served_model: MiniCPM5-2B-0822    # 2026-09-02 GET /v1/models 确认
     tool_protocol: native only        # ！text 协议不通
     tool_protocol_evidence:
@@ -146,7 +147,8 @@ models:
     params: n/a
     quantization: n/a (云端)
     sha256: n/a (云端)
-    n_ctx: 65536                      # 官方文档标称;跑前用 --n-ctx-check 复核
+    n_ctx: 140005                     # 2026-09-03 实测下界: 140005 tok 仍 OK, 未探到上限
+    n_ctx_note: 原登记 65536 系照文档填写, 实测偏低; 本实验 t2 仅用 1312 tok, 不受影响
     served_model: deepseek-v4-flash   # 实测:请求 alias deepseek-chat,响应 model 字段为此
     tool_protocol: native + text 均通
     tool_protocol_evidence:
