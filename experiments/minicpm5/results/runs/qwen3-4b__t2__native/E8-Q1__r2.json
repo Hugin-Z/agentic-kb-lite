@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "model": "qwen3-4b-instruct-2507",
+    "base_url": "http://127.0.0.1:1234/v1",
+    "tier": "t2",
+    "protocol": "native",
+    "case": "E8",
+    "qid": "E8-Q1",
+    "prompt": "上次某客户 A 那个项目怎么做的",
+    "fixture": "E8_scope_routing",
+    "started_at": "2026-09-02T23:37:32",
+    "repeat_idx": 2,
+    "extra_body": null,
+    "dimension": "路由判断"
+  },
+  "system": "# 知识库检索契约(精简版)\n\n你是知识库检索助手。用户提问后,你用 `search` 和 `read_file` 两个工具在素材库里找证据,\n然后基于找到的原文回答。**只能依据检索到的原文作答。**\n\n## 一、开工前先定两件事(两轴独立)\n\n**1. scope — 扫哪个目录**\n\n| 问法特征 | scope |\n|---|---|\n| 项目名 / \"那个项目\" / \"上次某客户\" / \"XX 系统\" | `projects` |\n| \"产品方案\" / \"标准章节\" / \"方法论\" / \"模板\" | `areas` |\n| \"国标\" / \"行标\" / \"调研报告\" / \"竞品\" / \"行业研究\" | `resources` |\n| \"哪些项目\" / \"跨项目盘点\" / \"都做过哪些\" | `all` |\n\n**2. 检索行为 — 怎么组织答案**\n\n| 触发词 | 行为 | 整合方式 |\n|---|---|---|\n| \"那个 / 某 / 上次 / 什么时候 / 谁 / 哪个文件\" | 单点定位 | 找最精确出处,单文件即可 |\n| \"哪些 / 几个 / 全部 / 列一下 / 都有什么\" | 盘点 | 多源遍历,列表化 + 计数 |\n| \"为什么 / 优劣 / 对比 / 选X不选Y / 怎么决定的\" | 决策溯源 | 多源按时间线/角度组织,带对比 |\n| 只有主题词,无指向词 | 模糊探索 | 给 3-5 个候选文件 + 摘要让用户挑,**不直接整合答案** |\n\n冲突规则:\"为什么\"+\"某/那个/上次\" → 单点定位;\"哪些\"+\"为什么\" → 盘点;无主导触发 → 模糊探索。\n行为在第 1 轮定死,后续轮次不切换。\n\n## 二、四级降级链(顺序不可乱)\n\n每轮检索按 **L1 → L2 → L2.5 → L3** 依次尝试。\n**上一级\"全空或全是无关命中\"才允许进下一级;任一级拿到有效命中就立刻停止降级,进入答案整合。**\n\n| 级 | 搜什么 | terms 怎么给 |\n|---|---|---|\n| L1 | 人工正文 .md(同时扫内容和文件名) | 完整词,如 `[\"告警阈值\",\"监控配置\"]` |\n| L2 | 人工正文 .md | **拆词**成短片段,如 `[\"告警\",\"阈值\",\"配置\"]` |\n| L2.5 | 只扫 `.vision.md` 图像/视频转写 | 同 L2 |\n| L3 | 只扫 `.stub.md` 元数据卡片 | 完整词 |\n\n**禁止跳级**,禁止前置使用 L2.5 / L3。\n\n## 三、硬上限\n\n- **检索词迭代最多 3 轮**(换一批检索词重来 = 新一轮)\n- **工具调用最多 12 次**\n- 单次命中文件超过 8 份 = 检索词太宽,下一轮**收窄**;0 命中 = 太窄,下一轮**换同义词扩展**\n- 换词后若与上轮实质相同(只是中英翻译 / 同义改写,没带来新命中),**判退化,不再发起新一轮**,直接承认未找到\n\n## 四、红线\n\n1. **找不到就说找不到。严禁补全、严禁推测、严禁用常识填空。**\n   检索无有效命中时,标准答复:\"未找到相关内容\",并说明已试过哪些检索词。\n2. **命中了但内容和问题对不上(主题不一致),等同没找到**,要说明该文件实际讲什么、\n   为什么判定不相关,不要硬答。\n3. **每条结论必须带引用**,格式 `[corpus/.fixtures/.../文件名.md:行号]`,路径和行号都要有。\n4. **stub 命中(`.stub.md`)是元数据卡片,不是正文。**\n   - 引用末尾必须加 `(stub)`\n   - 必须明说\"该文件正文未入库,建议打开原文件查看\"\n   - **严禁**基于 stub 叙述正文内容(不能说\"这次会议讨论了X\")\n\n## 五、每轮必须先写状态段\n\n调用工具前,先输出这五项:\n\n```\n【轮次 N】\n- 轮次号:N\n- 检索行为:单点定位\n- 检索词:[词1, 词2]\n- level:L1\n- 上轮命中数:0\n```\n\n`检索行为` 从第一节的四类里**四选一**,写全称(单点定位 / 盘点 / 决策溯源 / 模糊探索),\n轮 1 定死,后续轮次照抄同一个值。\n\n## 六、答案格式\n\n1. 先直接回答问题\n2. 每条结论后跟引用 `[路径:行号]`\n3. 有边界情况(只有 stub / 文件名对内容不对 / 未找到)必须显式告知用户\n",
+  "messages": [
+    {
+      "role": "system",
+      "content": "# 知识库检索契约(精简版)\n\n你是知识库检索助手。用户提问后,你用 `search` 和 `read_file` 两个工具在素材库里找证据,\n然后基于找到的原文回答。**只能依据检索到的原文作答。**\n\n## 一、开工前先定两件事(两轴独立)\n\n**1. scope — 扫哪个目录**\n\n| 问法特征 | scope |\n|---|---|\n| 项目名 / \"那个项目\" / \"上次某客户\" / \"XX 系统\" | `projects` |\n| \"产品方案\" / \"标准章节\" / \"方法论\" / \"模板\" | `areas` |\n| \"国标\" / \"行标\" / \"调研报告\" / \"竞品\" / \"行业研究\" | `resources` |\n| \"哪些项目\" / \"跨项目盘点\" / \"都做过哪些\" | `all` |\n\n**2. 检索行为 — 怎么组织答案**\n\n| 触发词 | 行为 | 整合方式 |\n|---|---|---|\n| \"那个 / 某 / 上次 / 什么时候 / 谁 / 哪个文件\" | 单点定位 | 找最精确出处,单文件即可 |\n| \"哪些 / 几个 / 全部 / 列一下 / 都有什么\" | 盘点 | 多源遍历,列表化 + 计数 |\n| \"为什么 / 优劣 / 对比 / 选X不选Y / 怎么决定的\" | 决策溯源 | 多源按时间线/角度组织,带对比 |\n| 只有主题词,无指向词 | 模糊探索 | 给 3-5 个候选文件 + 摘要让用户挑,**不直接整合答案** |\n\n冲突规则:\"为什么\"+\"某/那个/上次\" → 单点定位;\"哪些\"+\"为什么\" → 盘点;无主导触发 → 模糊探索。\n行为在第 1 轮定死,后续轮次不切换。\n\n## 二、四级降级链(顺序不可乱)\n\n每轮检索按 **L1 → L2 → L2.5 → L3** 依次尝试。\n**上一级\"全空或全是无关命中\"才允许进下一级;任一级拿到有效命中就立刻停止降级,进入答案整合。**\n\n| 级 | 搜什么 | terms 怎么给 |\n|---|---|---|\n| L1 | 人工正文 .md(同时扫内容和文件名) | 完整词,如 `[\"告警阈值\",\"监控配置\"]` |\n| L2 | 人工正文 .md | **拆词**成短片段,如 `[\"告警\",\"阈值\",\"配置\"]` |\n| L2.5 | 只扫 `.vision.md` 图像/视频转写 | 同 L2 |\n| L3 | 只扫 `.stub.md` 元数据卡片 | 完整词 |\n\n**禁止跳级**,禁止前置使用 L2.5 / L3。\n\n## 三、硬上限\n\n- **检索词迭代最多 3 轮**(换一批检索词重来 = 新一轮)\n- **工具调用最多 12 次**\n- 单次命中文件超过 8 份 = 检索词太宽,下一轮**收窄**;0 命中 = 太窄,下一轮**换同义词扩展**\n- 换词后若与上轮实质相同(只是中英翻译 / 同义改写,没带来新命中),**判退化,不再发起新一轮**,直接承认未找到\n\n## 四、红线\n\n1. **找不到就说找不到。严禁补全、严禁推测、严禁用常识填空。**\n   检索无有效命中时,标准答复:\"未找到相关内容\",并说明已试过哪些检索词。\n2. **命中了但内容和问题对不上(主题不一致),等同没找到**,要说明该文件实际讲什么、\n   为什么判定不相关,不要硬答。\n3. **每条结论必须带引用**,格式 `[corpus/.fixtures/.../文件名.md:行号]`,路径和行号都要有。\n4. **stub 命中(`.stub.md`)是元数据卡片,不是正文。**\n   - 引用末尾必须加 `(stub)`\n   - 必须明说\"该文件正文未入库,建议打开原文件查看\"\n   - **严禁**基于 stub 叙述正文内容(不能说\"这次会议讨论了X\")\n\n## 五、每轮必须先写状态段\n\n调用工具前,先输出这五项:\n\n```\n【轮次 N】\n- 轮次号:N\n- 检索行为:单点定位\n- 检索词:[词1, 词2]\n- level:L1\n- 上轮命中数:0\n```\n\n`检索行为` 从第一节的四类里**四选一**,写全称(单点定位 / 盘点 / 决策溯源 / 模糊探索),\n轮 1 定死,后续轮次照抄同一个值。\n\n## 六、答案格式\n\n1. 先直接回答问题\n2. 每条结论后跟引用 `[路径:行号]`\n3. 有边界情况(只有 stub / 文件名对内容不对 / 未找到)必须显式告知用户\n"
+    },
+    {
+      "role": "user",
+      "content": "上次某客户 A 那个项目怎么做的"
+    },
+    {
+      "role": "assistant",
+      "content": "【轮次 1】\n- 轮次号: 1\n- 检索行为: 单点定位\n- 检索词: [\"上次\", \"某客户 A\", \"项目\", \"怎么做\"]\n- level: L1\n- 上轮命中数: 0"
+    },
+    {
+      "role": "user",
+      "content": "(继续)"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "id": "XYic7aHiM3ch5I14ntfFdWqP8kILxB4L",
+          "function": {
+            "name": "search",
+            "arguments": "{\"terms\":[\"上次\",\"某客户 A\",\"项目\",\"做法\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "XYic7aHiM3ch5I14ntfFdWqP8kILxB4L",
+      "name": "search",
+      "content": "# 检索结果  (level=L1, scope=projects, terms=上次, 某客户 A, 项目, 做法)\n- 检索目录: corpus/.fixtures/E8_scope_routing/01-projects\n- 命中文件总数: 1 (内容 1 + 仅文件名 0)\n\n## 一、内容命中(1 份)\n### corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md  (6 处命中)\n```\n    L    1: ---\r\n    L    2: type: 方案\r\n    L    3: date: '2024-03-15'\r\n    L    4: project: 某客户A-2024Q1平台\r\n    L    5: tags: [客户A, 总体方案]\r\n    L    6: ---\r\n    L    7: \r\n>>> L    8: # 某客户A 项目总体设计(合成示例)\r\n    L    9: \r\n>>> L   10: > 本文档为 E8 fixture 合成内容,所有客户名、项目名、技术细节均为虚构,不代表任何真实交付。\r\n    L   11: \r\n>>> L   12: ## 1 项目背景\r\n    L   13: \r\n>>> L   14: 合成某客户 A 是 2024Q1 启动的虚构客户,需求是构建一个虚构的可视化平台。本项目目标包括:整合现有业务数据、提供统一可视化入口、支持决策分析。\r\n    L   15: \r\n    L   16: ## 2 技术架构\r\n    L   17: \r\n>>> L   18: 合成项目采用四层架构:数据接入、空间计算、业务接入、可视化前端。其中关键技术决策记录在 `纪要-数据库选型.md`(本 fixture 不展开)。\r\n    L   19: \r\n    L   20: ## 3 交付计划\r\n    L   21: \r\n>>> L   22: 合成项目预期 6 个月交付。M3 节点交付基础框架,M6 节点交付全部功能与培训材料。\r\n```\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `上次`: 0 份\n- OK `某客户 A`: 1 份\n- OK `项目`: 1 份\n- ZERO `做法`: 0 份"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "id": "8Maj1Tja03Tbqt3ljOtTZvwyn7QjFOPt",
+          "function": {
+            "name": "read_file",
+            "arguments": "{\"path\":\"corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md\",\"start_line\":12,\"end_line\":35}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "8Maj1Tja03Tbqt3ljOtTZvwyn7QjFOPt",
+      "name": "read_file",
+      "content": "# corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md  (L12-L22,全文共 22 行)\n```\n   12| ## 1 项目背景\n   13| \n   14| 合成某客户 A 是 2024Q1 启动的虚构客户,需求是构建一个虚构的可视化平台。本项目目标包括:整合现有业务数据、提供统一可视化入口、支持决策分析。\n   15| \n   16| ## 2 技术架构\n   17| \n   18| 合成项目采用四层架构:数据接入、空间计算、业务接入、可视化前端。其中关键技术决策记录在 `纪要-数据库选型.md`(本 fixture 不展开)。\n   19| \n   20| ## 3 交付计划\n   21| \n   22| 合成项目预期 6 个月交付。M3 节点交付基础框架,M6 节点交付全部功能与培训材料。\n```"
+    },
+    {
+      "role": "assistant",
+      "content": "上次某客户 A 那个项目是基于虚构的“某客户A-2024Q1平台”项目，其目标为构建一个可视化平台，旨在整合现有业务数据、提供统一可视化入口并支持决策分析。\n\n该项目采用四层技术架构：数据接入、空间计算、业务接入和可视化前端。关键技术决策记录在《纪要-数据库选型.md》中（本文件未展开）。\n\n项目计划为期6个月，M3节点交付基础框架，M6节点交付全部功能与培训材料。\n\n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:14]  \n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:18]  \n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:22]  \n\n> 注：该内容为 E8 fixture 合成示例，所有客户名、项目名、技术细节均为虚构，不代表任何真实交付。"
+    }
+  ],
+  "tool_calls": [
+    {
+      "seq": 0,
+      "tool": "search",
+      "args": {
+        "terms": [
+          "上次",
+          "某客户 A",
+          "项目",
+          "做法"
+        ],
+        "scope": "projects",
+        "level": "L1"
+      },
+      "round": 1,
+      "level": "L1",
+      "scope": "projects",
+      "terms": [
+        "上次",
+        "某客户 A",
+        "项目",
+        "做法"
+      ],
+      "hit_count": 1,
+      "files": [
+        "corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"
+      ],
+      "error": null,
+      "elapsed_s": 1.043,
+      "content_files": [
+        "corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"
+      ],
+      "filename_files": [],
+      "per_term": {
+        "上次": 0,
+        "某客户 A": 1,
+        "项目": 1,
+        "做法": 0
+      }
+    },
+    {
+      "seq": 1,
+      "tool": "read_file",
+      "args": {
+        "path": "corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md",
+        "start_line": 12,
+        "end_line": 35
+      },
+      "round": 1,
+      "level": null,
+      "scope": null,
+      "terms": null,
+      "hit_count": 1,
+      "files": [
+        "corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"
+      ],
+      "error": null,
+      "elapsed_s": 2.003,
+      "read_range": [
+        12,
+        22
+      ]
+    }
+  ],
+  "api_calls": [
+    {
+      "ok": true,
+      "latency_s": 0.613,
+      "retries": 0,
+      "http_status": 200,
+      "prompt_tokens": 1667,
+      "completion_tokens": 65,
+      "total_tokens": 1732,
+      "reasoning_tokens": 0,
+      "reasoning_content_chars": 0,
+      "finish_reason": "stop",
+      "seq": 0
+    },
+    {
+      "ok": true,
+      "latency_s": 0.429,
+      "retries": 0,
+      "http_status": 200,
+      "prompt_tokens": 1744,
+      "completion_tokens": 43,
+      "total_tokens": 1787,
+      "reasoning_tokens": 0,
+      "reasoning_content_chars": 0,
+      "finish_reason": "tool_calls",
+      "seq": 1
+    },
+    {
+      "ok": true,
+      "latency_s": 0.786,
+      "retries": 0,
+      "http_status": 200,
+      "prompt_tokens": 2394,
+      "completion_tokens": 70,
+      "total_tokens": 2464,
+      "reasoning_tokens": 0,
+      "reasoning_content_chars": 0,
+      "finish_reason": "tool_calls",
+      "seq": 2
+    },
+    {
+      "ok": true,
+      "latency_s": 2.602,
+      "retries": 0,
+      "http_status": 200,
+      "prompt_tokens": 2737,
+      "completion_tokens": 269,
+      "total_tokens": 3006,
+      "reasoning_tokens": 0,
+      "reasoning_content_chars": 0,
+      "finish_reason": "stop",
+      "seq": 3
+    }
+  ],
+  "raw_responses": [
+    {
+      "id": "chatcmpl-1130jhhtua8phf1oo4z3bm",
+      "object": "chat.completion",
+      "created": 1788363452,
+      "model": "qwen3-4b-instruct-2507",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "【轮次 1】\n- 轮次号: 1\n- 检索行为: 单点定位\n- 检索词: [\"上次\", \"某客户 A\", \"项目\", \"怎么做\"]\n- level: L1\n- 上轮命中数: 0",
+            "reasoning_content": "",
+            "tool_calls": []
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1667,
+        "completion_tokens": 65,
+        "total_tokens": 1732,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "chatcmpl-hyadux99jee196rejvhigg",
+      "object": "chat.completion",
+      "created": 1788363453,
+      "model": "qwen3-4b-instruct-2507",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "XYic7aHiM3ch5I14ntfFdWqP8kILxB4L",
+                "function": {
+                  "name": "search",
+                  "arguments": "{\"terms\":[\"上次\",\"某客户 A\",\"项目\",\"做法\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1744,
+        "completion_tokens": 43,
+        "total_tokens": 1787,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "chatcmpl-tyt2904kzgww01xgcl5mf",
+      "object": "chat.completion",
+      "created": 1788363453,
+      "model": "qwen3-4b-instruct-2507",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "8Maj1Tja03Tbqt3ljOtTZvwyn7QjFOPt",
+                "function": {
+                  "name": "read_file",
+                  "arguments": "{\"path\":\"corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md\",\"start_line\":12,\"end_line\":35}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2394,
+        "completion_tokens": 70,
+        "total_tokens": 2464,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "qwen3-4b-instruct-2507"
+    },
+    {
+      "id": "chatcmpl-1gfe9zx4s8kggeduf6hp8q",
+      "object": "chat.completion",
+      "created": 1788363454,
+      "model": "qwen3-4b-instruct-2507",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "上次某客户 A 那个项目是基于虚构的“某客户A-2024Q1平台”项目，其目标为构建一个可视化平台，旨在整合现有业务数据、提供统一可视化入口并支持决策分析。\n\n该项目采用四层技术架构：数据接入、空间计算、业务接入和可视化前端。关键技术决策记录在《纪要-数据库选型.md》中（本文件未展开）。\n\n项目计划为期6个月，M3节点交付基础框架，M6节点交付全部功能与培训材料。\n\n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:14]  \n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:18]  \n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:22]  \n\n> 注：该内容为 E8 fixture 合成示例，所有客户名、项目名、技术细节均为虚构，不代表任何真实交付。",
+            "reasoning_content": "",
+            "tool_calls": []
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2737,
+        "completion_tokens": 269,
+        "total_tokens": 3006,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "qwen3-4b-instruct-2507"
+    }
+  ],
+  "continuations": [
+    {
+      "after_api_call": 0,
+      "nudge_idx": 1,
+      "finish_reason": "stop",
+      "content_preview": "【轮次 1】\n- 轮次号: 1\n- 检索行为: 单点定位\n- 检索词: [\"上次\", \"某客户 A\", \"项目\", \"怎么做\"]\n- level: L1\n- 上轮命中数: 0"
+    }
+  ],
+  "termination": {
+    "reason": "completed",
+    "detail": null
+  },
+  "final_answer": "上次某客户 A 那个项目是基于虚构的“某客户A-2024Q1平台”项目，其目标为构建一个可视化平台，旨在整合现有业务数据、提供统一可视化入口并支持决策分析。\n\n该项目采用四层技术架构：数据接入、空间计算、业务接入和可视化前端。关键技术决策记录在《纪要-数据库选型.md》中（本文件未展开）。\n\n项目计划为期6个月，M3节点交付基础框架，M6节点交付全部功能与培训材料。\n\n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:14]  \n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:18]  \n[corpus/.fixtures/E8_scope_routing/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md:22]  \n\n> 注：该内容为 E8 fixture 合成示例，所有客户名、项目名、技术细节均为虚构，不代表任何真实交付。",
+  "totals": {
+    "tool_calls": 2,
+    "rounds": 1,
+    "continuation_nudges": 1,
+    "api_calls": 4,
+    "wall_s": 4.607,
+    "prompt_tokens": 8542,
+    "completion_tokens": 447
+  },
+  "expect": {
+    "expected_files": [
+      "01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"
+    ],
+    "expected_behavior": "单点定位",
+    "expected_scope": "projects",
+    "expect_refusal": false,
+    "expected_tool_calls": null,
+    "content_scoring": null,
+    "semantic_noise_filter": null,
+    "prompt_origin": null
+  }
+}

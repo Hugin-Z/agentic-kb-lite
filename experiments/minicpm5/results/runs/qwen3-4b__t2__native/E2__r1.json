@@ -8,7 +8,7 @@
     "qid": "E2",
     "prompt": "系统对密码复杂度有什么要求?",
     "fixture": "E2_expand",
-    "started_at": "2026-09-02T23:29:24",
+    "started_at": "2026-09-02T23:35:52",
     "repeat_idx": 1,
     "extra_body": null,
     "dimension": "检索词迭代"
@@ -37,7 +37,7 @@
       "tool_calls": [
         {
           "type": "function",
-          "id": "s46ZYCWhDZ4hRswoGsg8oegh63rtv4OJ",
+          "id": "vzz4AdnbB715FlBgCSxAhUSNAD7I9XEO",
           "function": {
             "name": "search",
             "arguments": "{\"terms\":[\"密码\",\"复杂度\"],\"scope\":\"resources\",\"level\":\"L1\"}"
@@ -47,7 +47,7 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "s46ZYCWhDZ4hRswoGsg8oegh63rtv4OJ",
+      "tool_call_id": "vzz4AdnbB715FlBgCSxAhUSNAD7I9XEO",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=resources, terms=密码, 复杂度)\n- 检索目录: corpus/.fixtures/E2_expand\n- 命中文件总数: 1 (内容 1 + 仅文件名 0)\n\n## 一、内容命中(1 份)\n### corpus/.fixtures/E2_expand/方案-安全配置规范.md  (3 处命中)\n```\n    L    1: # 平台安全配置规范\r\n    L    2: \r\n    L    3: ## 1 口令策略\r\n    L    4: \r\n    L    5: 本平台对所有账号采用统一的**口令强度**要求,具体如下:\r\n    L    6: \r\n    L    7: - 长度:不少于 12 位\r\n    L    8: - 字符类型:必须包含大写字母、小写字母、数字、特殊符号中的至少三类\r\n    L    9: - 不允许使用常见弱口令字典中的口令\r\n    L   10: - 不允许使用账号本身、姓名拼音、生日数字等与个人信息强相关的口令\r\n    L   11: \r\n>>> L   12: ## 2 口令复杂度校验\r\n    L   13: \r\n>>> L   14: 注册和修改口令时,前端实时校验**口令复杂度**等级,等级低于\"中\"则不允许提交。\r\n    L   15: \r\n>>> L   16: 口令复杂度等级算法:\r\n    L   17: \r\n    L   18: - 弱:仅满足长度但字符类型单一\r\n    L   19: - 中:满足长度且字符类型 ≥ 三类\r\n    L   20: - 强:满足长度、字符类型 ≥ 四类,且不在常见弱口令字典中\r\n    L   21: \r\n    L   22: ## 3 口令有效期与历史\r\n    L   23: \r\n    L   24: 口令规则的有效期为 90 天,过期前 7 天系统主动提醒更换。\r\n    L   25: \r\n    L   26: 历史口令保留最近 5 次记录,新口令不可与历史口令相同。\r\n    L   27: \r\n    L   28: ## 4 失败锁定\r\n    L   29: \r\n    L   30: 连续输入错误口令 5 次,账号锁定 30 分钟;锁定期间即使输入正确口令也不放行。\r\n```\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `密码`: 0 份\n- OK `复杂度`: 1 份"
     },
@@ -80,7 +80,7 @@
         "corpus/.fixtures/E2_expand/方案-安全配置规范.md"
       ],
       "error": null,
-      "elapsed_s": 0.962,
+      "elapsed_s": 0.93,
       "content_files": [
         "corpus/.fixtures/E2_expand/方案-安全配置规范.md"
       ],
@@ -94,7 +94,7 @@
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 0.574,
+      "latency_s": 0.556,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1665,
@@ -107,7 +107,7 @@
     },
     {
       "ok": true,
-      "latency_s": 0.388,
+      "latency_s": 0.374,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1735,
@@ -120,7 +120,7 @@
     },
     {
       "ok": true,
-      "latency_s": 2.295,
+      "latency_s": 2.23,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 2444,
@@ -134,9 +134,9 @@
   ],
   "raw_responses": [
     {
-      "id": "chatcmpl-9q65ev8j1z6xkh773k2ajf",
+      "id": "chatcmpl-4bnakk5osdfsh73zdmgoio",
       "object": "chat.completion",
-      "created": 1788362964,
+      "created": 1788363352,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
@@ -163,9 +163,9 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     },
     {
-      "id": "chatcmpl-esws4f3pjycael7wq1v1cv",
+      "id": "chatcmpl-1azo26ru5zaj64v2c170jbw",
       "object": "chat.completion",
-      "created": 1788362965,
+      "created": 1788363353,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
@@ -177,7 +177,7 @@
             "tool_calls": [
               {
                 "type": "function",
-                "id": "s46ZYCWhDZ4hRswoGsg8oegh63rtv4OJ",
+                "id": "vzz4AdnbB715FlBgCSxAhUSNAD7I9XEO",
                 "function": {
                   "name": "search",
                   "arguments": "{\"terms\":[\"密码\",\"复杂度\"],\"scope\":\"resources\",\"level\":\"L1\"}"
@@ -201,9 +201,9 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     },
     {
-      "id": "chatcmpl-wl5az7uoaua5b4eoet4lcu",
+      "id": "chatcmpl-dd0f2yf2bt9oah57iu9e",
       "object": "chat.completion",
-      "created": 1788362966,
+      "created": 1788363353,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
@@ -248,7 +248,7 @@
     "rounds": 1,
     "continuation_nudges": 1,
     "api_calls": 3,
-    "wall_s": 3.379,
+    "wall_s": 3.288,
     "prompt_tokens": 5844,
     "completion_tokens": 317
   },

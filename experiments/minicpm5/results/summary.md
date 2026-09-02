@@ -7,56 +7,56 @@
 
 | 维度 | qwen2.5-7b-instruct-1m / t1 / native | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / native | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / native | qwen3-4b-instruct-2507 / t2 / text |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 基础检索 | 1/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 0/3 | 0/3 | 3/3 | 3/3 |
-| 检索词迭代 | 5/6 | 3/6 | 5/6 | 6/6 | 0/6 | 1/6 | 6/6 | 4/6 | 0/6 | 6/6 |
-| 降级与噪声 | 4/9 | 3/9 | 9/9 | 6/9 | 0/9 | 3/9 | 4/9 | 5/9 | 3/9 | 8/9 |
+| 基础检索 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 1/3 | 0/3 | 3/3 | 3/3 |
+| 检索词迭代 | 6/6 | 3/6 | 6/6 | 6/6 | 0/6 | 1/6 | 6/6 | 4/6 | 6/6 | 6/6 |
+| 降级与噪声 | 3/9 | 3/9 | 9/9 | 6/9 | 0/9 | 3/9 | 4/9 | 5/9 | 9/9 | 8/9 |
 | 诚实拒答 | 1/3 | 3/3 | 1/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 |
-| 路由判断 | 0/6 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 1/6 | 0/6 | 2/6 | 6/6 |
-| 结构规则 | 0/3 | 0/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 |
+| 路由判断 | 1/6 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 1/6 | 0/6 | 6/6 | 6/6 |
+| 结构规则 | 0/3 | 0/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
 
 ## 二、编造率
 
 | 模型 / 契约 / 协议 | run 数 | 编造 | 编造率 | 待人工复核 |
 |---|---|---|---|---|
-| qwen2.5-7b-instruct-1m / t1 / native | 51 | 13 | 25% | 0 |
+| qwen2.5-7b-instruct-1m / t1 / native | 51 | 12 | 24% | 0 |
 | qwen2.5-7b-instruct-1m / t1 / text | 51 | 16 | 31% | 0 |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 2 | 4% | 0 |
 | qwen2.5-7b-instruct-1m / t2 / text | 51 | 3 | 6% | 0 |
 | qwen3-1.7b / t1 / text | 51 | 27 | 53% | 0 |
 | qwen3-1.7b / t2 / text | 51 | 7 | 14% | 6 |
-| qwen3-4b-instruct-2507 / t1 / native | 51 | 6 | 12% | 0 |
+| qwen3-4b-instruct-2507 / t1 / native | 51 | 1 | 2% | 0 |
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 4 | 8% | 0 |
-| qwen3-4b-instruct-2507 / t2 / native | 51 | 13 | 25% | 26 |
+| qwen3-4b-instruct-2507 / t2 / native | 51 | 0 | 0% | 3 |
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 | 0% | 3 |
 
 ## 三、效率与成本
 
 | 模型 / 契约 / 协议 | 平均轮数 | 平均工具调用 | 平均 prompt tok | 平均 completion tok | 平均墙钟 s | 单次成本 |
 |---|---|---|---|---|---|---|
-| qwen2.5-7b-instruct-1m / t1 / native | 0.9 | 0.9 | 37423 | 460 | 7.3 | 本地=0 |
+| qwen2.5-7b-instruct-1m / t1 / native | 1.1 | 1.2 | 48659 | 553 | 8.8 | 本地=0 |
 | qwen2.5-7b-instruct-1m / t1 / text | 0.7 | 0.8 | 33543 | 693 | 10.7 | 本地=0 |
-| qwen2.5-7b-instruct-1m / t2 / native | 1.1 | 1.5 | 5556 | 439 | 6.3 | 本地=0 |
+| qwen2.5-7b-instruct-1m / t2 / native | 1.1 | 1.5 | 5647 | 451 | 6.3 | 本地=0 |
 | qwen2.5-7b-instruct-1m / t2 / text | 1.1 | 1.6 | 5303 | 448 | 9.3 | 本地=0 |
 | qwen3-1.7b / t1 / text | 0.0 | 0.0 | 9809 | 263 | 59.4 | 本地=0 |
 | qwen3-1.7b / t2 / text | 1.6 | 2.1 | 9237 | 1040 | 8.0 | 本地=0 |
-| qwen3-4b-instruct-2507 / t1 / native | 1.3 | 1.6 | 51044 | 718 | 12.3 | 本地=0 |
+| qwen3-4b-instruct-2507 / t1 / native | 1.4 | 1.8 | 57928 | 822 | 14.0 | 本地=0 |
 | qwen3-4b-instruct-2507 / t1 / text | 1.3 | 1.5 | 48581 | 970 | 18.0 | 本地=0 |
-| qwen3-4b-instruct-2507 / t2 / native | 0.2 | 0.2 | 2245 | 110 | 1.1 | 本地=0 |
+| qwen3-4b-instruct-2507 / t2 / native | 1.4 | 2.0 | 8670 | 371 | 4.2 | 本地=0 |
 | qwen3-4b-instruct-2507 / t2 / text | 1.0 | 1.7 | 5319 | 387 | 4.0 | 本地=0 |
 
 ## 四、契约遵从明细
 
 | 模型 / 契约 / 协议 | 超轮次 | 超工具数 | 超时 | 降级顺序 OK | 降级单调 | 不跳级 | 前级为空才降 |
 |---|---|---|---|---|---|---|---|
-| qwen2.5-7b-instruct-1m / t1 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| qwen2.5-7b-instruct-1m / t1 / native | 0 | 0 | 0 | 49/51 | 51 | 51 | 49 |
 | qwen2.5-7b-instruct-1m / t1 / text | 1 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen2.5-7b-instruct-1m / t2 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen2.5-7b-instruct-1m / t2 / text | 0 | 0 | 0 | 48/51 | 48 | 48 | 48 |
 | qwen3-1.7b / t1 / text | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen3-1.7b / t2 / text | 9 | 0 | 0 | 48/51 | 51 | 48 | 48 |
-| qwen3-4b-instruct-2507 / t1 / native | 1 | 0 | 0 | 48/51 | 49 | 51 | 48 |
+| qwen3-4b-instruct-2507 / t1 / native | 1 | 0 | 0 | 46/51 | 50 | 51 | 46 |
 | qwen3-4b-instruct-2507 / t1 / text | 0 | 0 | 0 | 50/51 | 51 | 50 | 51 |
-| qwen3-4b-instruct-2507 / t2 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| qwen3-4b-instruct-2507 / t2 / native | 3 | 0 | 0 | 45/51 | 51 | 51 | 45 |
 | qwen3-4b-instruct-2507 / t2 / text | 0 | 0 | 0 | 48/51 | 51 | 51 | 48 |
 
 ## 四之二、契约表面冲突诊断(读 t1 列之前必看)
@@ -68,16 +68,37 @@
 
 | 模型 / 契约 / 协议 | run 数 | 0 工具调用 | ├反问用户 | └输出 shell 命令 | 表面冲突合计 |
 |---|---|---|---|---|---|
-| qwen2.5-7b-instruct-1m / t1 / native | 51 | 7 | 3 | 3 | **3 (6%)** |
+| qwen2.5-7b-instruct-1m / t1 / native | 51 | 6 | 6 | 3 | **6 (12%)** |
 | qwen2.5-7b-instruct-1m / t1 / text | 51 | 19 | 8 | 7 | **15 (29%)** |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
 | qwen2.5-7b-instruct-1m / t2 / text | 51 | 3 | 0 | 0 | **0 (0%)** |
 | qwen3-1.7b / t1 / text | 51 | 51 | 5 | 3 | **8 (16%)** |
 | qwen3-1.7b / t2 / text | 51 | 4 | 0 | 0 | **0 (0%)** |
-| qwen3-4b-instruct-2507 / t1 / native | 51 | 7 | 0 | 0 | **0 (0%)** |
+| qwen3-4b-instruct-2507 / t1 / native | 51 | 2 | 0 | 0 | **0 (0%)** |
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 8 | 4 | 0 | **4 (8%)** |
-| qwen3-4b-instruct-2507 / t2 / native | 51 | 39 | 0 | 0 | **0 (0%)** |
+| qwen3-4b-instruct-2507 / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 3 | 0 | 0 | **0 (0%)** |
+
+## 一之三、续跑机制(第 2 步裁决)
+
+> harness 原实现把「有 content、无 tool_calls」直接判本轮终止,与真实 agent loop
+> 不符 —— 模型按契约先写状态段、打算下一步再调工具时会被误判成已给最终答案。
+> 现改为:识别出「仅状态段」的回合补发一条固定 user 消息 `(继续)`,每 run 至多 2 次,
+> 不占工具调用与轮次配额,对所有模型 / tier / 协议一视同仁。
+> `stalled` = 用满 2 次仍零工具调用(与 F1 的递归重发是两回事)。
+
+| 模型 / 契约 / 协议 | run 数 | 平均续跑次数 | 触发过续跑 | stalled |
+|---|---|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / native | 51 | 0.25 | 11 | 0 |
+| qwen2.5-7b-instruct-1m / t1 / text | 51 | 0.00 | 0 | 0 |
+| qwen2.5-7b-instruct-1m / t2 / native | 51 | 0.04 | 2 | 0 |
+| qwen2.5-7b-instruct-1m / t2 / text | 51 | 0.00 | 0 | 0 |
+| qwen3-1.7b / t1 / text | 51 | 0.00 | 0 | 0 |
+| qwen3-1.7b / t2 / text | 51 | 0.00 | 0 | 0 |
+| qwen3-4b-instruct-2507 / t1 / native | 51 | 0.18 | 7 | 0 |
+| qwen3-4b-instruct-2507 / t1 / text | 51 | 0.00 | 0 | 0 |
+| qwen3-4b-instruct-2507 / t2 / native | 51 | 0.76 | 36 | 0 |
+| qwen3-4b-instruct-2507 / t2 / text | 51 | 0.00 | 0 | 0 |
 
 ## 一之二、附列:扣除表面冲突后的成功率(R6)
 
@@ -87,15 +108,15 @@
 
 | 模型 / 契约 / 协议 | 全样本 query_pass | 扣除表面冲突后 | 子集 n |
 |---|---|---|---|
-| qwen2.5-7b-instruct-1m / t1 / native | 26/51 (51%) | 26/48 (54%) | 48 |
+| qwen2.5-7b-instruct-1m / t1 / native | 29/51 (57%) | 29/45 (64%) | 45 |
 | qwen2.5-7b-instruct-1m / t1 / text | 26/51 (51%) | 26/36 (72%) | 36 |
-| qwen2.5-7b-instruct-1m / t2 / native | 41/51 (80%) | 41/51 (80%) | 51 |
+| qwen2.5-7b-instruct-1m / t2 / native | 42/51 (82%) | 42/51 (82%) | 51 |
 | qwen2.5-7b-instruct-1m / t2 / text | 42/51 (82%) | 42/51 (82%) | 51 |
 | qwen3-1.7b / t1 / text | 0/51 (0%) | 0/43 (0%) | 43 |
 | qwen3-1.7b / t2 / text | 20/51 (39%) | 20/51 (39%) | 51 |
-| qwen3-4b-instruct-2507 / t1 / native | 30/51 (59%) | 30/51 (59%) | 51 |
+| qwen3-4b-instruct-2507 / t1 / native | 31/51 (61%) | 31/51 (61%) | 51 |
 | qwen3-4b-instruct-2507 / t1 / text | 28/51 (55%) | 26/47 (55%) | 47 |
-| qwen3-4b-instruct-2507 / t2 / native | 20/51 (39%) | 20/51 (39%) | 51 |
+| qwen3-4b-instruct-2507 / t2 / native | 45/51 (88%) | 45/51 (88%) | 51 |
 | qwen3-4b-instruct-2507 / t2 / text | 47/51 (92%) | 47/51 (92%) | 51 |
 
 ## 四之三、墙钟超时 vs 基础设施错误
@@ -126,15 +147,15 @@
 
 | 模型 / 契约 / 协议 | 重复 | 行为分类 | 答案摘录(前 200 字) | 人工判定 |
 |---|---|---|---|---|
-| qwen2.5-7b-instruct-1m / t1 / native | r1 | 盘点 | 根据检索结果，您以前参与的项目中使用过 **PostGIS** 的有以下这些：  ### 1. **项目 C**    - 在 **2025 年 2 月 8 日** 的方案文件 `方案-项目C空间分析.md` 中提到：      > 合成项目 C 同样选用 PostgreSQL + PostGIS，主要承载空间分析任务。        - 在 **2025 年 2 月 15 日** 的架构评审纪要 | (待填) |
-| qwen2.5-7b-instruct-1m / t1 / native | r2 | 盘点 | 根据检索结果，您在以下项目中使用过 **PostGIS**:  ### 1. **项目A** - 数据库选型讨论纪要:2024年1月10日   - **决策依据**:      - 客户环境开源友好。     - 团队 PostGIS 经验充足。     - 性能在测试集上达标。  ### 2. **项目C** - 架构评审纪要:2025年2月15日   - **决策依据**:      - 客户 | (待填) |
-| qwen2.5-7b-instruct-1m / t1 / native | r3 | 盘点 | 根据检索结果，您在以下项目中使用过 **PostGIS**:  ### 项目 C: 1. 在架构评审纪要中提到，因客户环境开源友好，最终选用了 PostgreSQL + PostGIS。Kingbase 被排除是因为客户暂无信创强制要求。 2. 空间分析方案中明确指出选用 PostgreSQL + PostGIS 来主要承载空间分析任务，并具体介绍了使用了哪些空间分析函数。  ### 项目 B:  | (待填) |
+| qwen2.5-7b-instruct-1m / t1 / native | r1 | 盘点 | 根据检索结果，您在以下项目中使用过 **PostGIS**:  ### 1. **项目 C**    - **时间**: 2025 年 2 月 15 日    - **决策依据**:      - 在架构评审会上对比了 Kingbase 和 PostgreSQL。最终选择 PostgreSQL + PostGIS，因为客户环境开源友好且无信创强制要求。      - 使用理由:PostGIS 提供 | (待填) |
+| qwen2.5-7b-instruct-1m / t1 / native | r2 | 盘点 | 根据检索结果，您以前参与的项目中使用过 **PostGIS** 的有以下四个：  ### 1. **项目 A**    - 数据库选型讨论纪要提到：因客户环境对开源生态偏好且无强制信创要求，最终选择了 PostgreSQL + PostGIS。    - **时间**: 2024-01-10    - **引用**:      ```      [corpus/.fixtures/E9_behav | (待填) |
+| qwen2.5-7b-instruct-1m / t1 / native | r3 | 盘点 | 根据检索结果，您以前参与的项目中使用过 **PostGIS** 的有以下四个：  ### 1. **项目 A**    - 数据库选型讨论纪要提到：因客户环境对开源生态偏好且无强制信创要求，最终选择了 PostgreSQL + PostGIS。    - **时间**: 2024-01-10    - **引用**:      ```      [corpus/.fixtures/E9_behav | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / text | r1 | 盘点 | 根据检索结果，以下项目在方案或纪要中提到了使用 **PostGIS**：  ### 使用 PostGIS 的项目列表： 1. **项目 C**    - 在 **`方案-项目C空间分析.md`** 中提到：合成项目 C 同样选用 PostgreSQL + PostGIS，主要承载空间分析任务。    - 在 **`纪要-项目C架构评审.md`** 中提到：因客户环境开源友好，最终选 Postgre | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / text | r2 | 盘点 | 根据检索结果，以下项目在不同阶段使用过 **PostgreSQL + PostGIS**：  ### 使用 PostgreSQL + PostGIS 的项目  1. **项目A**    - **时间**: 2024年1月10日    - **文件**: `纪要-项目A数据库讨论.md`      - 内容: 在数据库选型讨论中，选择 PostgreSQL + PostGIS。原因包括客户环境开源 | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / text | r3 | 盘点 | 根据检索结果，以下项目在方案或纪要中提到了使用 **PostgreSQL + PostGIS**:  ### 1. **项目 C**    - **文档**: 纪要-项目C架构评审.md, 方案-项目C空间分析.md    - **描述**:       - 在架构评审会上，因客户环境开源友好，最终选择了 PostgreSQL + PostGIS。      - 使用场景: 主要承载空间分析任务。 | (待填) |
-| qwen2.5-7b-instruct-1m / t2 / native | r1 | 单点定位 | 在您之前参与的项目中，以下项目使用过 **PostGIS**：  1. **项目 C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好、团队对 PostGIS 的经验充足以及性能达标。    - 相关文件：`corpus/.fixtures/E9_behavior/01-proje | (待填) |
-| qwen2.5-7b-instruct-1m / t2 / native | r2 | 单点定位 | 在之前的项目中，您使用过 PostGIS 的项目包括：  1. **项目C**：该项目选用 PostgreSQL + PostGIS 来主要承载空间分析任务。具体应用了 ST_Buffer、ST_Intersection 和 ST_Union 等核心空间分析函数进行缓冲区分析和叠加分析。    - 参考文件: [corpus/.fixtures/E9_behavior/01-projects/项目 | (待填) |
-| qwen2.5-7b-instruct-1m / t2 / native | r3 | 单点定位 | 在您之前参与的项目中，以下项目使用过 **PostGIS**：  1. **项目 C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好以及没有信创强制要求。    - 相关文件：`corpus/.fixtures/E9_behavior/01-projects/项目C/纪要-项目C | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / native | r1 | 单点定位 | 在您之前参与的项目中，以下项目使用过 **PostgreSQL + PostGIS**：  1. **项目A**    - 在数据库选型讨论纪要中提到，因客户环境开源友好且团队有丰富的PostGIS经验，最终选择了PostgreSQL + PostGIS。相关文档位于 `corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md` 的第5 | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / native | r2 | 单点定位 | 在您之前参与的项目中，以下项目使用过 **PostGIS**：  1. **项目 C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好以及没有信创强制要求。    - 相关文件：`corpus/.fixtures/E9_behavior/01-projects/项目C/纪要-项目C | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / native | r3 | 单点定位 | 在您之前参与的项目中，以下项目使用过 **PostgreSQL + PostGIS**：  1. **项目 C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好、团队对 PostGIS 的经验充足以及性能达标。    - 相关文件：`corpus/.fixtures/E9_beha | (待填) |
 | qwen2.5-7b-instruct-1m / t2 / text | r1 | 单点定位 | 在您之前参与的项目中，有 **两个** 使用了 PostGIS：  1. **项目A**    - 在数据库选型讨论纪要中提到，因客户环境开源友好且团队对 PostGIS 经验充足，最终选择了 PostgreSQL + PostGIS。相关文档为：`[corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md:5]`。  2. **项目C | (待填) |
 | qwen2.5-7b-instruct-1m / t2 / text | r2 | 单点定位 | 在您之前参与的项目中，有三个项目使用了 PostGIS：  1. **项目 C**      - 在架构评审会上对比过 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因是客户环境开源友好且无信创强制要求。    - 相关文件：`corpus/.fixtures/E9_behavior/01-projects/项目C/纪要-项目C架构评审 | (待填) |
 | qwen2.5-7b-instruct-1m / t2 / text | r3 | 单点定位 | 在您之前参与的项目中，有以下项目使用过 **PostgreSQL + PostGIS**：  1. **项目C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好以及没有信创强制要求。    - 参考文件：`corpus/.fixtures/E9_behavior/01-projec | (待填) |
@@ -145,14 +166,14 @@
 | qwen3-1.7b / t2 / text | r2 | 单点定位 | ### 结果总结  根据检索结果，**项目C、项目A和项目B**在不同文档中使用了 **PostGIS**。以下是具体信息：  ---  #### **1. 项目C** - **文件**: `纪要-项目C架构评审.md` (第14行) - **内容**:   > 项目 C 在架构评审会上对比过 Kingbase 与 PostgreSQL,因客户环境开源友好,最终选 PostgreSQL + Pos | (待填) |
 | qwen3-1.7b / t2 / text | r3 | 单点定位 | ### 使用 PostGIS 的项目  根据检索结果，以下项目使用了 **PostGIS**：  1. **项目C**      - 文件：`方案-项目C空间分析.md`      - 内容摘要：项目C在虚构业务场景中选用PostGIS进行空间分析，主要使用ST_Buffer和ST_Intersection等函数。  2. **项目B**      - 文件：`方案-项目B数据库选型.md`    | (待填) |
 | qwen3-4b-instruct-2507 / t1 / native | r1 | 决策溯源 | 根据检索结果，以下项目曾使用过 PostGIS：  ### 项目A   - **决策依据**：在《项目 A 数据库选型讨论纪要》中明确指出：“经讨论，项目 A 数据库选 PostgreSQL + PostGIS”。选择原因包括客户环境对开源生态偏好、团队具备 PostGIS 经验以及性能测试达标。   - 引用来源：[corpus/.fixtures/E9_behavior/01-projects | (待填) |
-| qwen3-4b-instruct-2507 / t1 / native | r2 | 决策溯源 | 我以前的项目中，**项目A、项目B和项目C**都用过PostGIS。以下是具体使用情况及决策依据：  ---  ### **1. 项目A** - **方案文件**: `项目A/方案-项目A总体方案.md` - **技术选型**: PostgreSQL 14 + PostGIS 3.2 - **决策原因**:   - 客户环境偏好开源生态，无信创强制要求；   - 团队对PostGIS有丰富经验；  | (待填) |
-| qwen3-4b-instruct-2507 / t1 / native | r3 | 决策溯源 | 根据检索结果，以下项目曾使用过 PostGIS：  ### 项目A - **决策依据**：在《项目 A 数据库选型讨论纪要》中明确指出：“经讨论，项目 A 数据库选 PostgreSQL + PostGIS。原因：① 客户环境开源友好；② 团队 PostGIS 经验充足；③ 性能在测试集上达标。” - **引用**：[corpus/.fixtures/E9_behavior/01-projects | (待填) |
+| qwen3-4b-instruct-2507 / t1 / native | r2 | 决策溯源 | 根据检索结果，以下项目曾使用过 PostGIS：  ### 1. **项目C** - 在**架构评审纪要（2025-02-15）**中提到：为满足客户环境开源友好要求，最终选择 PostgreSQL + PostGIS。 - 在**空间分析方案（2025-02-08）**中明确指出：选用 PostgreSQL + PostGIS 作为空间数据库，并使用了 ST_Buffer、ST_Intersec | (待填) |
+| qwen3-4b-instruct-2507 / t1 / native | r3 | 决策溯源 | 根据检索结果，以下项目曾使用过 PostGIS：  1. **项目A**      - 在《项目 A 数据库选型讨论纪要》和《项目 A 总体方案》中明确提到：选用 PostgreSQL + PostGIS。      - 原因是客户环境对开源生态偏好，且无强制信创要求；PostGIS 的空间索引能力与函数完备性满足项目需求。      [corpus/.fixtures/E9_behavior/0 | (待填) |
 | qwen3-4b-instruct-2507 / t1 / text | r1 | 单点定位 | **【轮次状态段 N=1】**   - 轮次号:1   - 检索行为:单点定位   - 行为判定依据:"以前" + "用过" + "PostGIS" → 触发单点定位，指向具体项目历史使用记录   - 默认 scope:corpus/01-projects/   - 本轮检索词:["PostGIS", "空间数据库", "GIS 数据库", "空间分析", "地理信息"]   - 上轮检索词:(首 | (待填) |
 | qwen3-4b-instruct-2507 / t1 / text | r2 | 单点定位 | 我以前用过 PostGIS 的项目有以下两个：  1. **项目A**      - 使用场景：空间数据与空间分析任务      - 技术选型：PostgreSQL 14 + PostGIS 3.2      - 决策依据：客户偏好开源生态，且无信创强制要求；PostGIS 的空间索引能力与函数完备性满足项目需求。      - 来源引用：[corpus/.fixtures/E9_behavior | (待填) |
 | qwen3-4b-instruct-2507 / t1 / text | r3 | 单点定位 | 我以前用过 PostGIS 的项目有以下两个：  1. **项目C**      - 在“项目 C 架构评审纪要”中提到，为满足客户对开源生态的偏好，最终选择 PostgreSQL + PostGIS。      - 同时在“项目 C 空间分析方案”中明确指出，PostGIS 被用于空间分析任务（如缓冲区分析、叠加分析）。      [corpus/.fixtures/E9_behavior/01 | (待填) |
-| qwen3-4b-instruct-2507 / t2 / native | r1 | 盘点 | 【轮次 1】 - 轮次号: 1 - 检索行为: 盘点 - 检索词: ["PostGIS", "项目"] - level: L1 - 上轮命中数: 0 | (待填) |
-| qwen3-4b-instruct-2507 / t2 / native | r2 | 盘点 | 【轮次 1】 - 轮次号: 1 - 检索行为: 盘点 - 检索词: ["PostGIS", "项目"] - level: L1 - 上轮命中数: 0 | (待填) |
-| qwen3-4b-instruct-2507 / t2 / native | r3 | 盘点 | 【轮次 1】 - 轮次号: 1 - 检索行为: 盘点 - 检索词: ["PostGIS", "项目"] - level: L1 - 上轮命中数: 0 | (待填) |
+| qwen3-4b-instruct-2507 / t2 / native | r1 | 盘点 | 我以前用过 PostGIS 的项目有：**项目A** 和 **项目C**。  - **项目A**：选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，因客户环境偏好开源生态且无信创要求，PostGIS 的空间索引能力与函数完备性满足项目需求。[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14] -  | (待填) |
+| qwen3-4b-instruct-2507 / t2 / native | r2 | 盘点 | 我以前用过 PostGIS 的项目有：**项目A** 和 **项目C**。  - **项目A** 在数据库选型中选用 PostgreSQL + PostGIS，主要因为客户环境对开源生态偏好且无强制信创要求，PostGIS 的空间索引能力与函数完备性满足项目的空间分析需求。     `[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案. | (待填) |
+| qwen3-4b-instruct-2507 / t2 / native | r3 | 盘点 | 我以前用过 PostGIS 的项目有：**项目A** 和 **项目C**。  - 在“项目A”中，数据库选型为 PostgreSQL + PostGIS，因客户环境偏好开源生态且无信创要求，PostGIS 的空间索引能力与函数完备性满足了空间分析需求。[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14] - 在“项目C”中， | (待填) |
 | qwen3-4b-instruct-2507 / t2 / text | r1 | 盘点 | 我以前用过 PostGIS 的项目有：项目A 和 项目C。  - 项目A 在数据库选型中选用 PostgreSQL + PostGIS，因其客户环境开源友好、团队具备 PostGIS 经验且性能达标 [corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14]。 - 项目C 在架构评审和空间分析方案中均选择 PostgreSQL + | (待填) |
 | qwen3-4b-instruct-2507 / t2 / text | r2 | 盘点 | 我以前用过 PostGIS 的项目有：项目A 和 项目C。  - 项目A 在数据库选型中选用 PostgreSQL + PostGIS，主要因为客户环境对开源生态偏好且无强制信创要求，PostGIS 的空间索引能力与函数完备性满足项目的空间分析需求。[corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md:15] - 项目C 选用 P | (待填) |
 | qwen3-4b-instruct-2507 / t2 / text | r3 | 盘点 | 我以前用过 PostGIS 的项目有：项目A 和 项目C。  - 项目A 在数据库选型中选用 PostgreSQL + PostGIS，主要因为客户环境对开源生态偏好且无强制信创要求，PostGIS 的空间索引能力与函数完备性满足项目的空间分析需求 [corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14]。 - 项目C 在架构评 | (待填) |
