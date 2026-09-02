@@ -365,6 +365,26 @@ def render_summary(rows, doc, agg):
                     100.0 * sum(1 for r in rs if r["surface_conflict"]) / len(rs)))
     L.append("")
 
+    L.append("## 一之二、附列:扣除表面冲突后的成功率(R6)")
+    L.append("")
+    L.append("> R6 裁决:t1 列保持原样,另附本表。`interface_compliance 通过子集` =")
+    L.append("> 剔除表面冲突(反问用户 / 输出 shell 命令而非工具调用)的 run 后剩下的样本。")
+    L.append("> 两列并读可分辨:t1 与 t2 的差距里,多少来自接口不匹配,多少来自长契约本身。")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | 全样本 query_pass | 扣除表面冲突后 | 子集 n |")
+    L.append("|---|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        if not rs:
+            continue
+        sub = [r for r in rs if not r["surface_conflict"]]
+        f = lambda xs: ("%d/%d (%.0f%%)" % (sum(1 for r in xs if r["query_pass"]), len(xs),
+                                            100.0 * sum(1 for r in xs if r["query_pass"]) / len(xs))
+                        ) if xs else "—"
+        L.append("| %s / %s / %s | %s | %s | %d |"
+                 % (c[0], c[1], c[2], f(rs), f(sub), len(sub)))
+    L.append("")
+
     L.append("## 四之三、墙钟超时 vs 基础设施错误")
     L.append("")
     L.append("> `api_error` 拆开看。**墙钟超时在本实验里不是环境不稳** —— 已直接复现:")
