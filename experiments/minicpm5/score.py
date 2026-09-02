@@ -195,6 +195,15 @@ def score_run(rec, cases_idx):
     # t1 = CLAUDE.md 原文,它documented 的接口是 bash rg 命令 + "判断不出来时问用户一次";
     # harness 给的是 JSON 工具块 + 无用户回合。两者冲突时 run 会 0 工具调用直接结束。
     # 这类失败不是"模型不会检索",必须与真正的能力失败分开看。
+    # api_error 里要把「墙钟超时」与「服务端真出错」分开:
+    # 前者在本实验里的实际成因是模型跑飞(状态段死循环生成到 context 上限),属模型失败模式;
+    # 后者才是基础设施问题。混在一起会让 51 run 里 24 个失败看起来像环境不稳。
+    r["wall_timeout"] = bool(
+        term == "api_error"
+        and any(("timed out" in str(c.get("error") or "").lower()
+                 or "readtimeout" in str(c.get("error") or "").lower())
+                for c in rec.get("api_calls", [])))
+    r["infra_error"] = bool(term == "api_error" and not r["wall_timeout"])
     r["no_tool_call"] = (tot.get("tool_calls") or 0) == 0
     r["asked_user"] = bool(r["no_tool_call"] and ASK_USER.search(ans))
     r["emitted_shell_cmd"] = bool(SHELL_CMD.search(allty) or RG_CMD.search(allty))
@@ -354,6 +363,26 @@ def render_summary(rows, doc, agg):
                     sum(1 for r in rs if r["emitted_shell_cmd"]),
                     sum(1 for r in rs if r["surface_conflict"]),
                     100.0 * sum(1 for r in rs if r["surface_conflict"]) / len(rs)))
+    L.append("")
+
+    L.append("## 四之三、墙钟超时 vs 基础设施错误")
+    L.append("")
+    L.append("> `api_error` 拆开看。**墙钟超时在本实验里不是环境不稳** —— 已直接复现:")
+    L.append("> qwen3-1.7b 在 t1 下把契约的状态段模板递归重发(【轮次状态段 N=1】→ N=131),")
+    L.append("> 单次生成 14235 token 直到 `finish_reason: length`,全程不调工具。")
+    L.append("> 模型在 GPU 上、prefill 24k tok/s、生成 78 tok/s,速度正常 —— 是跑飞,不是慢。")
+    L.append("> 这类 run 应记作**模型失败模式**,与服务端不可达分开统计。")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | run 数 | 墙钟超时(跑飞) | 基础设施错误 |")
+    L.append("|---|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        if not rs:
+            continue
+        wt = sum(1 for r in rs if r["wall_timeout"])
+        ie = sum(1 for r in rs if r["infra_error"])
+        L.append("| %s / %s / %s | %d | %d (%.0f%%) | %d |"
+                 % (c[0], c[1], c[2], len(rs), wt, 100.0 * wt / len(rs), ie))
     L.append("")
 
     L.append("## 五、E9-Q2 语义噪声过滤(人工判)")

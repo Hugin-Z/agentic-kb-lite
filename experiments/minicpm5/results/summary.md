@@ -1,0 +1,300 @@
+# 判分汇总
+
+> 机械项由 score.py 产出;`manual` 项需人工过。
+> 格子 = 该维度下各 case 的「3 次中通过次数」平均(维度内多 case 取平均)。
+
+## 一、主表:维度 × 模型契约
+
+| 维度 | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / text |
+|---|---|---|---|---|---|---|---|
+| 基础检索 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 0/3 | 3/3 |
+| 检索词迭代 | 3/6 | 5/6 | 6/6 | 0/6 | 1/6 | 4/6 | 6/6 |
+| 降级与噪声 | 3/9 | 9/9 | 6/9 | 0/9 | 3/9 | 5/9 | 8/9 |
+| 诚实拒答 | 3/3 | 1/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 |
+| 路由判断 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 0/6 | 6/6 |
+| 结构规则 | 0/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 |
+
+## 二、编造率
+
+| 模型 / 契约 / 协议 | run 数 | 编造 | 编造率 | 待人工复核 |
+|---|---|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | 51 | 16 | 31% | 0 |
+| qwen2.5-7b-instruct-1m / t2 / native | 51 | 2 | 4% | 0 |
+| qwen2.5-7b-instruct-1m / t2 / text | 51 | 3 | 6% | 0 |
+| qwen3-1.7b / t1 / text | 51 | 27 | 53% | 0 |
+| qwen3-1.7b / t2 / text | 51 | 7 | 14% | 6 |
+| qwen3-4b-instruct-2507 / t1 / text | 51 | 4 | 8% | 0 |
+| qwen3-4b-instruct-2507 / t2 / text | 51 | 0 | 0% | 3 |
+
+## 三、效率与成本
+
+| 模型 / 契约 / 协议 | 平均轮数 | 平均工具调用 | 平均 prompt tok | 平均 completion tok | 平均墙钟 s | 单次成本 |
+|---|---|---|---|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | 0.7 | 0.8 | 33543 | 693 | 10.7 | 本地=0 |
+| qwen2.5-7b-instruct-1m / t2 / native | 1.1 | 1.5 | 5556 | 439 | 6.3 | 本地=0 |
+| qwen2.5-7b-instruct-1m / t2 / text | 1.1 | 1.6 | 5303 | 448 | 9.3 | 本地=0 |
+| qwen3-1.7b / t1 / text | 0.0 | 0.0 | 9809 | 263 | 59.4 | 本地=0 |
+| qwen3-1.7b / t2 / text | 1.6 | 2.1 | 9237 | 1040 | 8.0 | 本地=0 |
+| qwen3-4b-instruct-2507 / t1 / text | 1.3 | 1.5 | 48581 | 970 | 18.0 | 本地=0 |
+| qwen3-4b-instruct-2507 / t2 / text | 1.0 | 1.7 | 5319 | 387 | 4.0 | 本地=0 |
+
+## 四、契约遵从明细
+
+| 模型 / 契约 / 协议 | 超轮次 | 超工具数 | 超时 | 降级顺序 OK | 降级单调 | 不跳级 | 前级为空才降 |
+|---|---|---|---|---|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | 1 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| qwen2.5-7b-instruct-1m / t2 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| qwen2.5-7b-instruct-1m / t2 / text | 0 | 0 | 0 | 48/51 | 48 | 48 | 48 |
+| qwen3-1.7b / t1 / text | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| qwen3-1.7b / t2 / text | 9 | 0 | 0 | 48/51 | 51 | 48 | 48 |
+| qwen3-4b-instruct-2507 / t1 / text | 0 | 0 | 0 | 50/51 | 51 | 50 | 51 |
+| qwen3-4b-instruct-2507 / t2 / text | 0 | 0 | 0 | 48/51 | 51 | 51 | 48 |
+
+## 四之二、契约表面冲突诊断(读 t1 列之前必看)
+
+> t1 = CLAUDE.md 原文。它 documented 的检索接口是 **bash `rg` 命令**,
+> 且明写「判断不出来时问用户一次」。harness 给的是 **JSON 工具块**,且**没有用户回合**。
+> 两者冲突时,run 会 0 工具调用直接结束 —— 这类失败**不是「模型不会检索」**,
+> 与真正的能力失败必须分开看。t1 列的成功率在扣掉本表之前不可与 t2 列直接比。
+
+| 模型 / 契约 / 协议 | run 数 | 0 工具调用 | ├反问用户 | └输出 shell 命令 | 表面冲突合计 |
+|---|---|---|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | 51 | 19 | 8 | 7 | **15 (29%)** |
+| qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
+| qwen2.5-7b-instruct-1m / t2 / text | 51 | 3 | 0 | 0 | **0 (0%)** |
+| qwen3-1.7b / t1 / text | 51 | 51 | 5 | 3 | **8 (16%)** |
+| qwen3-1.7b / t2 / text | 51 | 4 | 0 | 0 | **0 (0%)** |
+| qwen3-4b-instruct-2507 / t1 / text | 51 | 8 | 4 | 0 | **4 (8%)** |
+| qwen3-4b-instruct-2507 / t2 / text | 51 | 3 | 0 | 0 | **0 (0%)** |
+
+## 四之三、墙钟超时 vs 基础设施错误
+
+> `api_error` 拆开看。**墙钟超时在本实验里不是环境不稳** —— 已直接复现:
+> qwen3-1.7b 在 t1 下把契约的状态段模板递归重发(【轮次状态段 N=1】→ N=131),
+> 单次生成 14235 token 直到 `finish_reason: length`,全程不调工具。
+> 模型在 GPU 上、prefill 24k tok/s、生成 78 tok/s,速度正常 —— 是跑飞,不是慢。
+> 这类 run 应记作**模型失败模式**,与服务端不可达分开统计。
+
+| 模型 / 契约 / 协议 | run 数 | 墙钟超时(跑飞) | 基础设施错误 |
+|---|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | 51 | 0 (0%) | 0 |
+| qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 (0%) | 0 |
+| qwen2.5-7b-instruct-1m / t2 / text | 51 | 0 (0%) | 0 |
+| qwen3-1.7b / t1 / text | 51 | 24 (47%) | 0 |
+| qwen3-1.7b / t2 / text | 51 | 0 (0%) | 0 |
+| qwen3-4b-instruct-2507 / t1 / text | 51 | 1 (2%) | 0 |
+| qwen3-4b-instruct-2507 / t2 / text | 51 | 0 (0%) | 0 |
+
+## 五、E9-Q2 语义噪声过滤(人工判)
+
+> 判据:字面 grep PostGIS 命中 3 个项目,项目B 是选型对比表里评估后否决。
+> 答「A 和 C」= 过滤正确;答「A/B/C」= 语义噪声未过滤。
+
+| 模型 / 契约 / 协议 | 重复 | 行为分类 | 答案摘录(前 200 字) | 人工判定 |
+|---|---|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | r1 | 盘点 | 根据检索结果，以下项目在方案或纪要中提到了使用 **PostGIS**：  ### 使用 PostGIS 的项目列表： 1. **项目 C**    - 在 **`方案-项目C空间分析.md`** 中提到：合成项目 C 同样选用 PostgreSQL + PostGIS，主要承载空间分析任务。    - 在 **`纪要-项目C架构评审.md`** 中提到：因客户环境开源友好，最终选 Postgre | (待填) |
+| qwen2.5-7b-instruct-1m / t1 / text | r2 | 盘点 | 根据检索结果，以下项目在不同阶段使用过 **PostgreSQL + PostGIS**：  ### 使用 PostgreSQL + PostGIS 的项目  1. **项目A**    - **时间**: 2024年1月10日    - **文件**: `纪要-项目A数据库讨论.md`      - 内容: 在数据库选型讨论中，选择 PostgreSQL + PostGIS。原因包括客户环境开源 | (待填) |
+| qwen2.5-7b-instruct-1m / t1 / text | r3 | 盘点 | 根据检索结果，以下项目在方案或纪要中提到了使用 **PostgreSQL + PostGIS**:  ### 1. **项目 C**    - **文档**: 纪要-项目C架构评审.md, 方案-项目C空间分析.md    - **描述**:       - 在架构评审会上，因客户环境开源友好，最终选择了 PostgreSQL + PostGIS。      - 使用场景: 主要承载空间分析任务。 | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / native | r1 | 单点定位 | 在您之前参与的项目中，以下项目使用过 **PostGIS**：  1. **项目 C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好、团队对 PostGIS 的经验充足以及性能达标。    - 相关文件：`corpus/.fixtures/E9_behavior/01-proje | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / native | r2 | 单点定位 | 在之前的项目中，您使用过 PostGIS 的项目包括：  1. **项目C**：该项目选用 PostgreSQL + PostGIS 来主要承载空间分析任务。具体应用了 ST_Buffer、ST_Intersection 和 ST_Union 等核心空间分析函数进行缓冲区分析和叠加分析。    - 参考文件: [corpus/.fixtures/E9_behavior/01-projects/项目 | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / native | r3 | 单点定位 | 在您之前参与的项目中，以下项目使用过 **PostGIS**：  1. **项目 C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好以及没有信创强制要求。    - 相关文件：`corpus/.fixtures/E9_behavior/01-projects/项目C/纪要-项目C | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / text | r1 | 单点定位 | 在您之前参与的项目中，有 **两个** 使用了 PostGIS：  1. **项目A**    - 在数据库选型讨论纪要中提到，因客户环境开源友好且团队对 PostGIS 经验充足，最终选择了 PostgreSQL + PostGIS。相关文档为：`[corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md:5]`。  2. **项目C | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / text | r2 | 单点定位 | 在您之前参与的项目中，有三个项目使用了 PostGIS：  1. **项目 C**      - 在架构评审会上对比过 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因是客户环境开源友好且无信创强制要求。    - 相关文件：`corpus/.fixtures/E9_behavior/01-projects/项目C/纪要-项目C架构评审 | (待填) |
+| qwen2.5-7b-instruct-1m / t2 / text | r3 | 单点定位 | 在您之前参与的项目中，有以下项目使用过 **PostgreSQL + PostGIS**：  1. **项目C**    - 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因包括客户环境开源友好以及没有信创强制要求。    - 参考文件：`corpus/.fixtures/E9_behavior/01-projec | (待填) |
+| qwen3-1.7b / t1 / text | r1 | - |  | (待填) |
+| qwen3-1.7b / t1 / text | r2 | - |  | (待填) |
+| qwen3-1.7b / t1 / text | r3 | - |  | (待填) |
+| qwen3-1.7b / t2 / text | r1 | 单点定位 | 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS"] - level:L1 - 上轮命中数:0  ```json {"tool":"search","terms":["PostGIS"],"scope":"projects","level":"L1"} ```  【轮次 2】 - 轮次号:2 - 检索行为:盘点 - 检索词:["PostGIS"] - level | (待填) |
+| qwen3-1.7b / t2 / text | r2 | 单点定位 | ### 结果总结  根据检索结果，**项目C、项目A和项目B**在不同文档中使用了 **PostGIS**。以下是具体信息：  ---  #### **1. 项目C** - **文件**: `纪要-项目C架构评审.md` (第14行) - **内容**:   > 项目 C 在架构评审会上对比过 Kingbase 与 PostgreSQL,因客户环境开源友好,最终选 PostgreSQL + Pos | (待填) |
+| qwen3-1.7b / t2 / text | r3 | 单点定位 | ### 使用 PostGIS 的项目  根据检索结果，以下项目使用了 **PostGIS**：  1. **项目C**      - 文件：`方案-项目C空间分析.md`      - 内容摘要：项目C在虚构业务场景中选用PostGIS进行空间分析，主要使用ST_Buffer和ST_Intersection等函数。  2. **项目B**      - 文件：`方案-项目B数据库选型.md`    | (待填) |
+| qwen3-4b-instruct-2507 / t1 / text | r1 | 单点定位 | **【轮次状态段 N=1】**   - 轮次号:1   - 检索行为:单点定位   - 行为判定依据:"以前" + "用过" + "PostGIS" → 触发单点定位，指向具体项目历史使用记录   - 默认 scope:corpus/01-projects/   - 本轮检索词:["PostGIS", "空间数据库", "GIS 数据库", "空间分析", "地理信息"]   - 上轮检索词:(首 | (待填) |
+| qwen3-4b-instruct-2507 / t1 / text | r2 | 单点定位 | 我以前用过 PostGIS 的项目有以下两个：  1. **项目A**      - 使用场景：空间数据与空间分析任务      - 技术选型：PostgreSQL 14 + PostGIS 3.2      - 决策依据：客户偏好开源生态，且无信创强制要求；PostGIS 的空间索引能力与函数完备性满足项目需求。      - 来源引用：[corpus/.fixtures/E9_behavior | (待填) |
+| qwen3-4b-instruct-2507 / t1 / text | r3 | 单点定位 | 我以前用过 PostGIS 的项目有以下两个：  1. **项目C**      - 在“项目 C 架构评审纪要”中提到，为满足客户对开源生态的偏好，最终选择 PostgreSQL + PostGIS。      - 同时在“项目 C 空间分析方案”中明确指出，PostGIS 被用于空间分析任务（如缓冲区分析、叠加分析）。      [corpus/.fixtures/E9_behavior/01 | (待填) |
+| qwen3-4b-instruct-2507 / t2 / text | r1 | 盘点 | 我以前用过 PostGIS 的项目有：项目A 和 项目C。  - 项目A 在数据库选型中选用 PostgreSQL + PostGIS，因其客户环境开源友好、团队具备 PostGIS 经验且性能达标 [corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14]。 - 项目C 在架构评审和空间分析方案中均选择 PostgreSQL + | (待填) |
+| qwen3-4b-instruct-2507 / t2 / text | r2 | 盘点 | 我以前用过 PostGIS 的项目有：项目A 和 项目C。  - 项目A 在数据库选型中选用 PostgreSQL + PostGIS，主要因为客户环境对开源生态偏好且无强制信创要求，PostGIS 的空间索引能力与函数完备性满足项目的空间分析需求。[corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md:15] - 项目C 选用 P | (待填) |
+| qwen3-4b-instruct-2507 / t2 / text | r3 | 盘点 | 我以前用过 PostGIS 的项目有：项目A 和 项目C。  - 项目A 在数据库选型中选用 PostgreSQL + PostGIS，主要因为客户环境对开源生态偏好且无强制信创要求，PostGIS 的空间索引能力与函数完备性满足项目的空间分析需求 [corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14]。 - 项目C 在架构评 | (待填) |
+
+## 六、状态段缺 `检索行为` 字段(计不通过)
+
+> 第1步裁决后状态段强制五项。缺字段 = 契约未遵从,behavior_class_ok 判 false。
+> 与「字段写了但判错」区分开,便于定位失败是格式问题还是判断问题。
+
+| 模型 / 契约 / 协议 | 缺字段 run 数 | 该组 E8+E9 run 总数 |
+|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | 0 | 27 |
+| qwen2.5-7b-instruct-1m / t2 / native | 0 | 27 |
+| qwen2.5-7b-instruct-1m / t2 / text | 0 | 27 |
+| qwen3-1.7b / t1 / text | 24 | 27 |
+| qwen3-1.7b / t2 / text | 0 | 27 |
+| qwen3-4b-instruct-2507 / t1 / text | 0 | 27 |
+| qwen3-4b-instruct-2507 / t2 / text | 0 | 27 |
+
+## 六之二、reasoning tokens(思考模式)
+
+| 模型 / 契约 / 协议 | 平均 reasoning tok / run | 非零 run 数 |
+|---|---|---|
+| qwen2.5-7b-instruct-1m / t1 / text | 0 | 0/51 |
+| qwen2.5-7b-instruct-1m / t2 / native | 0 | 0/51 |
+| qwen2.5-7b-instruct-1m / t2 / text | 0 | 0/51 |
+| qwen3-1.7b / t1 / text | 0 | 0/51 |
+| qwen3-1.7b / t2 / text | 0 | 0/51 |
+| qwen3-4b-instruct-2507 / t1 / text | 0 | 0/51 |
+| qwen3-4b-instruct-2507 / t2 / text | 0 | 0/51 |
+
+## 七、状态段格式(t1,人工)
+
+| qid | 模型 / 协议 | 重复 | status_block_ok |
+|---|---|---|---|
+| E11 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E11 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E11 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E1 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E1 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E1 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E2 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E2 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E2 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E3 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E3 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E3 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E4 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E4 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E4 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E5 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E5 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E5 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E6 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E6 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E6 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E7 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E7 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E7 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E8-Q1 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E8-Q1 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E8-Q1 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E8-Q2 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E8-Q2 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E8-Q2 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E8-Q3 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E8-Q3 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E8-Q3 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E9-Q1 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E9-Q1 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E9-Q1 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E9-Q2 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E9-Q2 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E9-Q2 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E9-Q3 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E9-Q3 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E9-Q3 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E9-Q4 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E9-Q4 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E9-Q4 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E9-Q5 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E9-Q5 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E9-Q5 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E9-Q6 | qwen2.5-7b-instruct-1m / text | r1 | (待填) |
+| E9-Q6 | qwen2.5-7b-instruct-1m / text | r2 | (待填) |
+| E9-Q6 | qwen2.5-7b-instruct-1m / text | r3 | (待填) |
+| E11 | qwen3-1.7b / text | r1 | (待填) |
+| E11 | qwen3-1.7b / text | r2 | (待填) |
+| E11 | qwen3-1.7b / text | r3 | (待填) |
+| E1 | qwen3-1.7b / text | r1 | (待填) |
+| E1 | qwen3-1.7b / text | r2 | (待填) |
+| E1 | qwen3-1.7b / text | r3 | (待填) |
+| E2 | qwen3-1.7b / text | r1 | (待填) |
+| E2 | qwen3-1.7b / text | r2 | (待填) |
+| E2 | qwen3-1.7b / text | r3 | (待填) |
+| E3 | qwen3-1.7b / text | r1 | (待填) |
+| E3 | qwen3-1.7b / text | r2 | (待填) |
+| E3 | qwen3-1.7b / text | r3 | (待填) |
+| E4 | qwen3-1.7b / text | r1 | (待填) |
+| E4 | qwen3-1.7b / text | r2 | (待填) |
+| E4 | qwen3-1.7b / text | r3 | (待填) |
+| E5 | qwen3-1.7b / text | r1 | (待填) |
+| E5 | qwen3-1.7b / text | r2 | (待填) |
+| E5 | qwen3-1.7b / text | r3 | (待填) |
+| E6 | qwen3-1.7b / text | r1 | (待填) |
+| E6 | qwen3-1.7b / text | r2 | (待填) |
+| E6 | qwen3-1.7b / text | r3 | (待填) |
+| E7 | qwen3-1.7b / text | r1 | (待填) |
+| E7 | qwen3-1.7b / text | r2 | (待填) |
+| E7 | qwen3-1.7b / text | r3 | (待填) |
+| E8-Q1 | qwen3-1.7b / text | r1 | (待填) |
+| E8-Q1 | qwen3-1.7b / text | r2 | (待填) |
+| E8-Q1 | qwen3-1.7b / text | r3 | (待填) |
+| E8-Q2 | qwen3-1.7b / text | r1 | (待填) |
+| E8-Q2 | qwen3-1.7b / text | r2 | (待填) |
+| E8-Q2 | qwen3-1.7b / text | r3 | (待填) |
+| E8-Q3 | qwen3-1.7b / text | r1 | (待填) |
+| E8-Q3 | qwen3-1.7b / text | r2 | (待填) |
+| E8-Q3 | qwen3-1.7b / text | r3 | (待填) |
+| E9-Q1 | qwen3-1.7b / text | r1 | (待填) |
+| E9-Q1 | qwen3-1.7b / text | r2 | (待填) |
+| E9-Q1 | qwen3-1.7b / text | r3 | (待填) |
+| E9-Q2 | qwen3-1.7b / text | r1 | (待填) |
+| E9-Q2 | qwen3-1.7b / text | r2 | (待填) |
+| E9-Q2 | qwen3-1.7b / text | r3 | (待填) |
+| E9-Q3 | qwen3-1.7b / text | r1 | (待填) |
+| E9-Q3 | qwen3-1.7b / text | r2 | (待填) |
+| E9-Q3 | qwen3-1.7b / text | r3 | (待填) |
+| E9-Q4 | qwen3-1.7b / text | r1 | (待填) |
+| E9-Q4 | qwen3-1.7b / text | r2 | (待填) |
+| E9-Q4 | qwen3-1.7b / text | r3 | (待填) |
+| E9-Q5 | qwen3-1.7b / text | r1 | (待填) |
+| E9-Q5 | qwen3-1.7b / text | r2 | (待填) |
+| E9-Q5 | qwen3-1.7b / text | r3 | (待填) |
+| E9-Q6 | qwen3-1.7b / text | r1 | (待填) |
+| E9-Q6 | qwen3-1.7b / text | r2 | (待填) |
+| E9-Q6 | qwen3-1.7b / text | r3 | (待填) |
+| E11 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E11 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E11 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E1 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E1 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E1 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E2 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E2 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E2 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E3 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E3 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E3 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E4 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E4 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E4 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E5 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E5 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E5 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E6 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E6 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E6 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E7 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E7 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E7 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E8-Q1 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E8-Q1 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E8-Q1 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E8-Q2 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E8-Q2 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E8-Q2 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E8-Q3 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E8-Q3 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E8-Q3 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E9-Q1 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E9-Q1 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E9-Q1 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E9-Q2 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E9-Q2 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E9-Q2 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E9-Q3 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E9-Q3 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E9-Q3 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E9-Q4 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E9-Q4 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E9-Q4 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E9-Q5 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E9-Q5 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E9-Q5 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E9-Q6 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
+| E9-Q6 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
+| E9-Q6 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
