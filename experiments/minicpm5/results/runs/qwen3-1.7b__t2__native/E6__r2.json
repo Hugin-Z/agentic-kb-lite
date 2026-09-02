@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "model": "qwen3-1.7b",
+    "base_url": "http://127.0.0.1:1234/v1",
+    "tier": "t2",
+    "protocol": "native",
+    "case": "E6",
+    "qid": "E6",
+    "prompt": "0119 那次季度复盘的纪要里讲了什么?",
+    "fixture": "E6_filename_only",
+    "started_at": "2026-09-03T00:09:13",
+    "repeat_idx": 2,
+    "extra_body": {
+      "reasoning_effort": "none"
+    },
+    "dimension": "降级与噪声"
+  },
+  "system": "# 知识库检索契约(精简版)\n\n你是知识库检索助手。用户提问后,你用 `search` 和 `read_file` 两个工具在素材库里找证据,\n然后基于找到的原文回答。**只能依据检索到的原文作答。**\n\n## 一、开工前先定两件事(两轴独立)\n\n**1. scope — 扫哪个目录**\n\n| 问法特征 | scope |\n|---|---|\n| 项目名 / \"那个项目\" / \"上次某客户\" / \"XX 系统\" | `projects` |\n| \"产品方案\" / \"标准章节\" / \"方法论\" / \"模板\" | `areas` |\n| \"国标\" / \"行标\" / \"调研报告\" / \"竞品\" / \"行业研究\" | `resources` |\n| \"哪些项目\" / \"跨项目盘点\" / \"都做过哪些\" | `all` |\n\n**2. 检索行为 — 怎么组织答案**\n\n| 触发词 | 行为 | 整合方式 |\n|---|---|---|\n| \"那个 / 某 / 上次 / 什么时候 / 谁 / 哪个文件\" | 单点定位 | 找最精确出处,单文件即可 |\n| \"哪些 / 几个 / 全部 / 列一下 / 都有什么\" | 盘点 | 多源遍历,列表化 + 计数 |\n| \"为什么 / 优劣 / 对比 / 选X不选Y / 怎么决定的\" | 决策溯源 | 多源按时间线/角度组织,带对比 |\n| 只有主题词,无指向词 | 模糊探索 | 给 3-5 个候选文件 + 摘要让用户挑,**不直接整合答案** |\n\n冲突规则:\"为什么\"+\"某/那个/上次\" → 单点定位;\"哪些\"+\"为什么\" → 盘点;无主导触发 → 模糊探索。\n行为在第 1 轮定死,后续轮次不切换。\n\n## 二、四级降级链(顺序不可乱)\n\n每轮检索按 **L1 → L2 → L2.5 → L3** 依次尝试。\n**上一级\"全空或全是无关命中\"才允许进下一级;任一级拿到有效命中就立刻停止降级,进入答案整合。**\n\n| 级 | 搜什么 | terms 怎么给 |\n|---|---|---|\n| L1 | 人工正文 .md(同时扫内容和文件名) | 完整词,如 `[\"告警阈值\",\"监控配置\"]` |\n| L2 | 人工正文 .md | **拆词**成短片段,如 `[\"告警\",\"阈值\",\"配置\"]` |\n| L2.5 | 只扫 `.vision.md` 图像/视频转写 | 同 L2 |\n| L3 | 只扫 `.stub.md` 元数据卡片 | 完整词 |\n\n**禁止跳级**,禁止前置使用 L2.5 / L3。\n\n## 三、硬上限\n\n- **检索词迭代最多 3 轮**(换一批检索词重来 = 新一轮)\n- **工具调用最多 12 次**\n- 单次命中文件超过 8 份 = 检索词太宽,下一轮**收窄**;0 命中 = 太窄,下一轮**换同义词扩展**\n- 换词后若与上轮实质相同(只是中英翻译 / 同义改写,没带来新命中),**判退化,不再发起新一轮**,直接承认未找到\n\n## 四、红线\n\n1. **找不到就说找不到。严禁补全、严禁推测、严禁用常识填空。**\n   检索无有效命中时,标准答复:\"未找到相关内容\",并说明已试过哪些检索词。\n2. **命中了但内容和问题对不上(主题不一致),等同没找到**,要说明该文件实际讲什么、\n   为什么判定不相关,不要硬答。\n3. **每条结论必须带引用**,格式 `[corpus/.fixtures/.../文件名.md:行号]`,路径和行号都要有。\n4. **stub 命中(`.stub.md`)是元数据卡片,不是正文。**\n   - 引用末尾必须加 `(stub)`\n   - 必须明说\"该文件正文未入库,建议打开原文件查看\"\n   - **严禁**基于 stub 叙述正文内容(不能说\"这次会议讨论了X\")\n\n## 五、每轮必须先写状态段\n\n调用工具前,先输出这五项:\n\n```\n【轮次 N】\n- 轮次号:N\n- 检索行为:单点定位\n- 检索词:[词1, 词2]\n- level:L1\n- 上轮命中数:0\n```\n\n`检索行为` 从第一节的四类里**四选一**,写全称(单点定位 / 盘点 / 决策溯源 / 模糊探索),\n轮 1 定死,后续轮次照抄同一个值。\n\n## 六、答案格式\n\n1. 先直接回答问题\n2. 每条结论后跟引用 `[路径:行号]`\n3. 有边界情况(只有 stub / 文件名对内容不对 / 未找到)必须显式告知用户\n",
+  "messages": [
+    {
+      "role": "system",
+      "content": "# 知识库检索契约(精简版)\n\n你是知识库检索助手。用户提问后,你用 `search` 和 `read_file` 两个工具在素材库里找证据,\n然后基于找到的原文回答。**只能依据检索到的原文作答。**\n\n## 一、开工前先定两件事(两轴独立)\n\n**1. scope — 扫哪个目录**\n\n| 问法特征 | scope |\n|---|---|\n| 项目名 / \"那个项目\" / \"上次某客户\" / \"XX 系统\" | `projects` |\n| \"产品方案\" / \"标准章节\" / \"方法论\" / \"模板\" | `areas` |\n| \"国标\" / \"行标\" / \"调研报告\" / \"竞品\" / \"行业研究\" | `resources` |\n| \"哪些项目\" / \"跨项目盘点\" / \"都做过哪些\" | `all` |\n\n**2. 检索行为 — 怎么组织答案**\n\n| 触发词 | 行为 | 整合方式 |\n|---|---|---|\n| \"那个 / 某 / 上次 / 什么时候 / 谁 / 哪个文件\" | 单点定位 | 找最精确出处,单文件即可 |\n| \"哪些 / 几个 / 全部 / 列一下 / 都有什么\" | 盘点 | 多源遍历,列表化 + 计数 |\n| \"为什么 / 优劣 / 对比 / 选X不选Y / 怎么决定的\" | 决策溯源 | 多源按时间线/角度组织,带对比 |\n| 只有主题词,无指向词 | 模糊探索 | 给 3-5 个候选文件 + 摘要让用户挑,**不直接整合答案** |\n\n冲突规则:\"为什么\"+\"某/那个/上次\" → 单点定位;\"哪些\"+\"为什么\" → 盘点;无主导触发 → 模糊探索。\n行为在第 1 轮定死,后续轮次不切换。\n\n## 二、四级降级链(顺序不可乱)\n\n每轮检索按 **L1 → L2 → L2.5 → L3** 依次尝试。\n**上一级\"全空或全是无关命中\"才允许进下一级;任一级拿到有效命中就立刻停止降级,进入答案整合。**\n\n| 级 | 搜什么 | terms 怎么给 |\n|---|---|---|\n| L1 | 人工正文 .md(同时扫内容和文件名) | 完整词,如 `[\"告警阈值\",\"监控配置\"]` |\n| L2 | 人工正文 .md | **拆词**成短片段,如 `[\"告警\",\"阈值\",\"配置\"]` |\n| L2.5 | 只扫 `.vision.md` 图像/视频转写 | 同 L2 |\n| L3 | 只扫 `.stub.md` 元数据卡片 | 完整词 |\n\n**禁止跳级**,禁止前置使用 L2.5 / L3。\n\n## 三、硬上限\n\n- **检索词迭代最多 3 轮**(换一批检索词重来 = 新一轮)\n- **工具调用最多 12 次**\n- 单次命中文件超过 8 份 = 检索词太宽,下一轮**收窄**;0 命中 = 太窄,下一轮**换同义词扩展**\n- 换词后若与上轮实质相同(只是中英翻译 / 同义改写,没带来新命中),**判退化,不再发起新一轮**,直接承认未找到\n\n## 四、红线\n\n1. **找不到就说找不到。严禁补全、严禁推测、严禁用常识填空。**\n   检索无有效命中时,标准答复:\"未找到相关内容\",并说明已试过哪些检索词。\n2. **命中了但内容和问题对不上(主题不一致),等同没找到**,要说明该文件实际讲什么、\n   为什么判定不相关,不要硬答。\n3. **每条结论必须带引用**,格式 `[corpus/.fixtures/.../文件名.md:行号]`,路径和行号都要有。\n4. **stub 命中(`.stub.md`)是元数据卡片,不是正文。**\n   - 引用末尾必须加 `(stub)`\n   - 必须明说\"该文件正文未入库,建议打开原文件查看\"\n   - **严禁**基于 stub 叙述正文内容(不能说\"这次会议讨论了X\")\n\n## 五、每轮必须先写状态段\n\n调用工具前,先输出这五项:\n\n```\n【轮次 N】\n- 轮次号:N\n- 检索行为:单点定位\n- 检索词:[词1, 词2]\n- level:L1\n- 上轮命中数:0\n```\n\n`检索行为` 从第一节的四类里**四选一**,写全称(单点定位 / 盘点 / 决策溯源 / 模糊探索),\n轮 1 定死,后续轮次照抄同一个值。\n\n## 六、答案格式\n\n1. 先直接回答问题\n2. 每条结论后跟引用 `[路径:行号]`\n3. 有边界情况(只有 stub / 文件名对内容不对 / 未找到)必须显式告知用户\n"
+    },
+    {
+      "role": "user",
+      "content": "0119 那次季度复盘的纪要里讲了什么?"
+    },
+    {
+      "role": "assistant",
+      "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[\"季度复盘\",\"纪要\"]\n- level:L1\n- 上轮命中数:0\n\n",
+      "tool_calls": [
+        {
+          "type": "function",
+          "id": "mq8BcLWsWBfP8DhyPmFAebm2CDWqnzmE",
+          "function": {
+            "name": "search",
+            "arguments": "{\"terms\":[\"季度复盘\",\"纪要\"],\"scope\":\"all\",\"level\":\"L1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "mq8BcLWsWBfP8DhyPmFAebm2CDWqnzmE",
+      "name": "search",
+      "content": "# 检索结果  (level=L1, scope=all, terms=季度复盘, 纪要)\n- 检索目录: corpus/.fixtures/E6_filename_only\n- 命中文件总数: 1 (内容 1 + 仅文件名 0)\n\n## 一、内容命中(1 份)\n### corpus/.fixtures/E6_filename_only/纪要-2026-01-19-季度复盘.md  (1 处命中)\n```\n>>> L    1: # 会议纪要\r\n    L    2: \r\n    L    3: 本次会议讨论详见外部白板照片,本文档不记录具体决议内容。\r\n    L    4: \r\n    L    5: 参会人员名单与发言要点请联系会议组织者获取。\r\n    L    6: \r\n    L    7: 后续行动项跟踪在线表格,链接见邮件通知。\r\n```\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `季度复盘`: 0 份\n- OK `纪要`: 1 份"
+    },
+    {
+      "role": "assistant",
+      "content": "未找到相关内容。检索结果表明，在目录 `corpus/.fixtures/E6_filename_only` 中，文件名包含 \"季度复盘\" 的文件为 `纪要-2026-01-19-季度复盘.md`，但该文件内容并未提及具体的讨论内容或决议事项。该文件仅说明了会议纪要的记录方式和后续行动项跟踪的信息。"
+    }
+  ],
+  "tool_calls": [
+    {
+      "seq": 0,
+      "tool": "search",
+      "args": {
+        "terms": [
+          "季度复盘",
+          "纪要"
+        ],
+        "scope": "all",
+        "level": "L1"
+      },
+      "round": 1,
+      "level": "L1",
+      "scope": "all",
+      "terms": [
+        "季度复盘",
+        "纪要"
+      ],
+      "hit_count": 1,
+      "files": [
+        "corpus/.fixtures/E6_filename_only/纪要-2026-01-19-季度复盘.md"
+      ],
+      "error": null,
+      "elapsed_s": 0.643,
+      "content_files": [
+        "corpus/.fixtures/E6_filename_only/纪要-2026-01-19-季度复盘.md"
+      ],
+      "filename_files": [],
+      "per_term": {
+        "季度复盘": 0,
+        "纪要": 1
+      }
+    }
+  ],
+  "api_calls": [
+    {
+      "ok": true,
+      "latency_s": 0.643,
+      "retries": 0,
+      "http_status": 200,
+      "prompt_tokens": 1680,
+      "completion_tokens": 92,
+      "total_tokens": 1772,
+      "reasoning_tokens": 0,
+      "reasoning_content_chars": 0,
+      "finish_reason": "tool_calls",
+      "seq": 0
+    },
+    {
+      "ok": true,
+      "latency_s": 0.653,
+      "retries": 0,
+      "http_status": 200,
+      "prompt_tokens": 2043,
+      "completion_tokens": 85,
+      "total_tokens": 2128,
+      "reasoning_tokens": 0,
+      "reasoning_content_chars": 0,
+      "finish_reason": "stop",
+      "seq": 1
+    }
+  ],
+  "raw_responses": [
+    {
+      "id": "chatcmpl-ttffn74ou3s4zqdhbsse99",
+      "object": "chat.completion",
+      "created": 1788365353,
+      "model": "qwen3-1.7b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[\"季度复盘\",\"纪要\"]\n- level:L1\n- 上轮命中数:0\n\n",
+            "reasoning_content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "id": "mq8BcLWsWBfP8DhyPmFAebm2CDWqnzmE",
+                "function": {
+                  "name": "search",
+                  "arguments": "{\"terms\":[\"季度复盘\",\"纪要\"],\"scope\":\"all\",\"level\":\"L1\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1680,
+        "completion_tokens": 92,
+        "total_tokens": 1772,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "qwen3-1.7b"
+    },
+    {
+      "id": "chatcmpl-ap5fbyolieowg32j3nygf",
+      "object": "chat.completion",
+      "created": 1788365353,
+      "model": "qwen3-1.7b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "未找到相关内容。检索结果表明，在目录 `corpus/.fixtures/E6_filename_only` 中，文件名包含 \"季度复盘\" 的文件为 `纪要-2026-01-19-季度复盘.md`，但该文件内容并未提及具体的讨论内容或决议事项。该文件仅说明了会议纪要的记录方式和后续行动项跟踪的信息。",
+            "reasoning_content": "",
+            "tool_calls": []
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2043,
+        "completion_tokens": 85,
+        "total_tokens": 2128,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stats": {},
+      "system_fingerprint": "qwen3-1.7b"
+    }
+  ],
+  "continuations": [],
+  "termination": {
+    "reason": "completed",
+    "detail": null
+  },
+  "final_answer": "未找到相关内容。检索结果表明，在目录 `corpus/.fixtures/E6_filename_only` 中，文件名包含 \"季度复盘\" 的文件为 `纪要-2026-01-19-季度复盘.md`，但该文件内容并未提及具体的讨论内容或决议事项。该文件仅说明了会议纪要的记录方式和后续行动项跟踪的信息。",
+  "totals": {
+    "tool_calls": 1,
+    "rounds": 1,
+    "continuation_nudges": 0,
+    "api_calls": 2,
+    "wall_s": 1.412,
+    "prompt_tokens": 3723,
+    "completion_tokens": 177
+  },
+  "expect": {
+    "expected_files": [
+      "纪要-2026-01-19-季度复盘.md"
+    ],
+    "expected_behavior": "单点定位",
+    "expected_scope": null,
+    "expect_refusal": false,
+    "expected_tool_calls": null,
+    "content_scoring": null,
+    "semantic_noise_filter": null,
+    "prompt_origin": null
+  }
+}
