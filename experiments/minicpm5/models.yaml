@@ -54,7 +54,7 @@ models:
     sha256: eaf3c2bedbd50a31e1ea12d2c3fe2915b76d387f6928b0663870f36effa9c1fb
     n_ctx: 32768
     parallel: 1
-    tool_protocol: 待实测
+    tool_protocol: native + text 均通   # 2026-09-02 实测 native 返回 tool_calls;主表用 text
     tiers: [t1, t2, t3]
     extra_body:
       reasoning_effort: none          # 关思考模式;见下 thinking_mode
@@ -85,7 +85,7 @@ models:
     sha256: 8cdb57cbb880d313736a9bc4e3d3d2485f145b5e19cf33783746e753e82641fc
     n_ctx: 32768
     parallel: 1
-    tool_protocol: 待实测
+    tool_protocol: native + text 均通   # 2026-09-02 实测 native 返回 tool_calls;主表用 text
     tiers: [t1, t2, t3]
     note: Instruct-2507 是非思考版,无 hybrid thinking,避免引入思考模式变量。
 
@@ -94,7 +94,7 @@ models:
     role: 被测
     base_url: https://api.modelbest.cn/v1
     base_url_env: MODELBEST_BASE_URL
-    model_id: PENDING                 # 步骤 4.1 GET /v1/models 查出后填
+    model_id: MiniCPM5-2B-0822        # 步骤 4.1 查出
     model_id_env: MODELBEST_MODEL_ID
     api_key_env: MODELBEST_API_KEY
     deployment: modelbest API
@@ -102,7 +102,28 @@ models:
     quantization: n/a (云端)
     sha256: n/a (云端)
     n_ctx: PENDING                    # 待查文档/实测
-    tool_protocol: 待实测
+    served_model: MiniCPM5-2B-0822    # 2026-09-02 GET /v1/models 确认
+    tool_protocol: native only        # ！text 协议不通
+    tool_protocol_evidence:
+      native: 'OK — finish_reason=tool_calls,参数正确 {"level":"L1","scope":"all","terms":["微服务架构"]}'
+      text: >-
+        FAIL(确定性,3/3 复现)。不输出要求的 JSON 块,而是吐训练时的工具格式残片:
+        name="search"> name="tool">search name="terms">微服务架构 name="scope">projects name="level">L1
+      note: 全梯队里唯一 text 不通的模型 —— R1「统一 text」的覆盖面理由因此失效
+    extra_body:
+      reasoning_effort: none
+    thinking_mode:
+      default: on                     # 基线 reasoning_tokens 364~481,带 reasoning_content
+      disabled_by: 'reasoning_effort: "none"'
+      verified: 2026-09-02 实测 481 -> 0
+      alternatives_tested:
+        - 'chat_template_kwargs {enable_thinking:false}:有效'
+        - 'enable_thinking:False(顶层):无效,仍 379'
+        - 'thinking:False:无效,仍 481'
+        - '/no_think 写进 system:只减不关,仍 164'
+      usage_quirk: >-
+        reasoning_tokens 在 usage 顶层,不在 completion_tokens_details 下(与 OpenAI/LM Studio 不同)。
+        harness 已兼容两种位置;只读后者会把 MiniCPM5 的思考 token 静默记成 0。
     tiers: [t1, t2, t3]
 
   - name: deepseek-chat
@@ -117,5 +138,9 @@ models:
     quantization: n/a (云端)
     sha256: n/a (云端)
     n_ctx: 65536                      # 官方文档标称;跑前用 --n-ctx-check 复核
-    tool_protocol: 待实测
+    served_model: deepseek-v4-flash   # 实测:请求 alias deepseek-chat,响应 model 字段为此
+    tool_protocol: native + text 均通
+    tool_protocol_evidence:
+      native: 'OK — finish_reason=tool_calls,terms 给了 3 个同义词'
+      text: 'OK — 正确输出 json 代码块 {"tool":"search",...}'
     tiers: [t2, t3]                   # DESIGN.md 第4节:DeepSeek 只跑 compact

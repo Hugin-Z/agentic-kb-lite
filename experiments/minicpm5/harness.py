@@ -376,7 +376,14 @@ def chat(base_url, api_key, model_id, messages, tools=None, temperature=0,
                           "error": "JSON 解析失败 %s: %s" % (e, r.text[:1000])}
         u = data.get("usage") or {}
         ch = (data.get("choices") or [{}])[0]
+        # reasoning_tokens 的位置各家不同:
+        #   OpenAI / LM Studio : usage.completion_tokens_details.reasoning_tokens
+        #   modelbest          : usage.reasoning_tokens(顶层)
+        # 只读前者会把 MiniCPM5 的思考 token 静默记成 0。
         det = u.get("completion_tokens_details") or {}
+        reasoning = det.get("reasoning_tokens")
+        if reasoning is None:
+            reasoning = u.get("reasoning_tokens")
         rc = ((ch.get("message") or {}).get("reasoning_content") or "")
         return data, {"ok": True, "latency_s": round(dt, 3), "retries": retries,
                       "http_status": 200,
@@ -384,7 +391,7 @@ def chat(base_url, api_key, model_id, messages, tools=None, temperature=0,
                       "completion_tokens": u.get("completion_tokens"),
                       "total_tokens": u.get("total_tokens"),
                       # 思考模型:优先 usage 里的计数,没有就用 reasoning_content 长度兜底标记
-                      "reasoning_tokens": det.get("reasoning_tokens"),
+                      "reasoning_tokens": reasoning,
                       "reasoning_content_chars": len(rc),
                       "finish_reason": ch.get("finish_reason")}
 
