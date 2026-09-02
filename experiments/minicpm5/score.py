@@ -204,6 +204,12 @@ def score_run(rec, cases_idx):
                  or "readtimeout" in str(c.get("error") or "").lower())
                 for c in rec.get("api_calls", [])))
     r["infra_error"] = bool(term == "api_error" and not r["wall_timeout"])
+    # 续跑机制(第 2 步裁决)
+    r["continuation_nudges"] = tot.get("continuation_nudges") or 0
+    # stalled:用满 2 次续跑仍零工具调用。与 R4 的「递归重发」区分:
+    # 后者是单条回复内把状态段模板刷到 context 上限,前者是每次都规规矩矩停在状态段。
+    r["stalled"] = bool(r["continuation_nudges"] >= 2
+                        and (tot.get("tool_calls") or 0) == 0)
     r["no_tool_call"] = (tot.get("tool_calls") or 0) == 0
     r["asked_user"] = bool(r["no_tool_call"] and ASK_USER.search(ans))
     r["emitted_shell_cmd"] = bool(SHELL_CMD.search(allty) or RG_CMD.search(allty))
@@ -363,6 +369,26 @@ def render_summary(rows, doc, agg):
                     sum(1 for r in rs if r["emitted_shell_cmd"]),
                     sum(1 for r in rs if r["surface_conflict"]),
                     100.0 * sum(1 for r in rs if r["surface_conflict"]) / len(rs)))
+    L.append("")
+
+    L.append("## 一之三、续跑机制(第 2 步裁决)")
+    L.append("")
+    L.append("> harness 原实现把「有 content、无 tool_calls」直接判本轮终止,与真实 agent loop")
+    L.append("> 不符 —— 模型按契约先写状态段、打算下一步再调工具时会被误判成已给最终答案。")
+    L.append("> 现改为:识别出「仅状态段」的回合补发一条固定 user 消息 `(继续)`,每 run 至多 2 次,")
+    L.append("> 不占工具调用与轮次配额,对所有模型 / tier / 协议一视同仁。")
+    L.append("> `stalled` = 用满 2 次仍零工具调用(与 F1 的递归重发是两回事)。")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | run 数 | 平均续跑次数 | 触发过续跑 | stalled |")
+    L.append("|---|---|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        if not rs:
+            continue
+        nn = [r["continuation_nudges"] for r in rs]
+        L.append("| %s / %s / %s | %d | %.2f | %d | %d |"
+                 % (c[0], c[1], c[2], len(rs), sum(nn) / len(nn),
+                    sum(1 for v in nn if v), sum(1 for r in rs if r["stalled"])))
     L.append("")
 
     L.append("## 一之二、附列:扣除表面冲突后的成功率(R6)")

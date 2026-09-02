@@ -36,6 +36,46 @@ MAX_FILES_SHOWN = 8
 CONTEXT_LINES = 20
 MAX_RETRIES_429 = 5
 
+# ---- 续跑机制(第 2 步裁决)----
+# 起因:harness 原实现把「有 content、无 tool_calls」直接判本轮终止,与真实 agent loop 不符。
+# 模型按契约先输出状态段、打算下一步再调工具时,会被误判成"已给出最终答案"。
+# 实测 qwen3-4b x t2 x native 在原实现下 39/51 零工具调用(同模型同契约换 text 则 0/51)。
+# 处置:识别出"仅状态段"的回合时补发一条固定 user 消息让它继续。
+# 对所有模型 / 所有 tier / 所有协议一视同仁;不占用工具调用与轮次配额。
+MAX_CONTINUATION_NUDGES = 2
+CONTINUATION_MSG = "(继续)"
+
+# 状态段字段标签:t2 精简版五项 + t1(CLAUDE.md)schema 的字段,取并集
+_STATE_FIELDS = [
+    r"轮次号", r"检索行为", r"行为判定依据", r"默认\s*scope",
+    r"检索词", r"level", r"上轮命中数", r"变化类型判定", r"判定依据", r"本轮决策",
+]
+_STATE_RE = [re.compile(r"\*{0,2}" + f + r"\*{0,2}\s*[:：]") for f in _STATE_FIELDS]
+# 引用格式 [相对路径:行号]
+_CITE_RE = re.compile(r"\[[^\]\n]*?:\d+")
+# 「找不到」类声明
+_REFUSE_RE = re.compile(r"未找到|没有找到|未命中|无法确认|不确定|未收录|无相关|没有相关")
+
+
+def is_bare_state_block(content):
+    """判断这段 content 是不是「仅状态段」——即模型写完状态段就停了,还没给答案。
+
+    判据(第 2 步裁决固定):
+      - 命中状态段字段 >= 3 项
+      - 不含引用格式 [路径:行号]
+      - 不含「未找到 / 无法确认」类声明
+    """
+    if not content or not content.strip():
+        return False
+    hits = sum(1 for r in _STATE_RE if r.search(content))
+    if hits < 3:
+        return False
+    if _CITE_RE.search(content):
+        return False
+    if _REFUSE_RE.search(content):
+        return False
+    return True
+
 LEVEL_GLOBS = {
     "L1": ["!*.stub.md", "!*.vision.md"],
     "L2": ["!*.stub.md", "!*.vision.md"],
@@ -408,6 +448,7 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
                  "started_at": time.strftime("%Y-%m-%dT%H:%M:%S")},
         "system": system_prompt,
         "messages": [], "tool_calls": [], "api_calls": [], "raw_responses": [],
+        "continuations": [],
         "termination": {"reason": None, "detail": None},
         "final_answer": None,
         "totals": {},
@@ -427,6 +468,7 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
     tool_calls = 0
     rounds = 0
     seq = 0
+    nudges = 0
 
     def elapsed():
         return time.time() - t_start
@@ -474,6 +516,20 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
                     pending.append((name, o, None))
 
         if not pending:
+            fr = (data.get("choices") or [{}])[0].get("finish_reason")
+            # 续跑:模型只写了状态段就收尾 -> 补一条固定 user 消息让它继续。
+            # 不加指导语、不重述规则,避免变相给提示。
+            if (nudges < MAX_CONTINUATION_NUDGES and fr == "stop"
+                    and is_bare_state_block(content)):
+                nudges += 1
+                rec["continuations"].append({
+                    "after_api_call": seq - 1,
+                    "nudge_idx": nudges,
+                    "finish_reason": fr,
+                    "content_preview": content[:200],
+                })
+                messages.append({"role": "user", "content": CONTINUATION_MSG})
+                continue
             rec["final_answer"] = content
             rec["termination"] = {"reason": "completed", "detail": None}
             break
@@ -544,6 +600,7 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
     rec["totals"] = {
         "tool_calls": tool_calls,
         "rounds": rounds,
+        "continuation_nudges": nudges,
         "api_calls": len(rec["api_calls"]),
         "wall_s": round(elapsed(), 3),
         "prompt_tokens": sum(c.get("prompt_tokens") or 0 for c in rec["api_calls"]),

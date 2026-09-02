@@ -8,7 +8,7 @@
     "qid": "E1",
     "prompt": "什么是微服务架构,它的应用场景有哪些?",
     "fixture": "E1_simple",
-    "started_at": "2026-09-02T23:04:51",
+    "started_at": "2026-09-02T23:29:21",
     "repeat_idx": 3,
     "extra_body": null,
     "dimension": "基础检索"
@@ -25,11 +25,11 @@
     },
     {
       "role": "assistant",
-      "content": "【轮次 1】\n- 轮次号: 1\n- 检索行为: 模糊探索\n- 检索词: [\"微服务架构\", \"应用场景\"]\n- level: L1\n- 上轮命中数: 0\n\n",
+      "content": "【轮次 1】  \n- 轮次号: 1  \n- 检索行为: 模糊探索  \n- 检索词: [\"微服务架构\", \"应用场景\"]  \n- level: L1  \n- 上轮命中数: 0  \n\n",
       "tool_calls": [
         {
           "type": "function",
-          "id": "81zp4TA8WZJovshTHIgtlfbM6kG2TNp8",
+          "id": "BjqGd8ZB6pHOvOQGd9HAhS8FEfGqLLQn",
           "function": {
             "name": "search",
             "arguments": "{\"terms\":[\"微服务架构\",\"应用场景\"],\"scope\":\"areas\",\"level\":\"L1\"}"
@@ -39,13 +39,13 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "81zp4TA8WZJovshTHIgtlfbM6kG2TNp8",
+      "tool_call_id": "BjqGd8ZB6pHOvOQGd9HAhS8FEfGqLLQn",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=areas, terms=微服务架构, 应用场景)\n- 检索目录: corpus/.fixtures/E1_simple\n- 命中文件总数: 1 (内容 1 + 仅文件名 0)\n\n## 一、内容命中(1 份)\n### corpus/.fixtures/E1_simple/方案-基础架构说明.md  (7 处命中)\n```\n    L    1: # 平台基础架构说明\r\n    L    2: \r\n    L    3: ## 1 总体架构\r\n    L    4: \r\n>>> L    5: 本平台采用**微服务架构**作为基础架构形态。整体分为接入层、服务层、数据层三层结构。\r\n    L    6: \r\n>>> L    7: 微服务架构将原有单体应用按业务域拆分为独立服务,服务之间通过轻量级 HTTP 协议通信。\r\n    L    8: \r\n>>> L    9: ## 2 微服务架构的应用场景\r\n    L   10: \r\n    L   11: 适用以下场景:\r\n    L   12: \r\n    L   13: - 业务域边界清晰,各域可独立迭代\r\n    L   14: - 团队规模 ≥ 20 人,需要并行开发\r\n    L   15: - 单体应用已出现\"改动牵一发动全身\"的回归测试压力\r\n    L   16: - 不同业务域对资源/性能要求差异显著\r\n    L   17: \r\n    L   18: 不适用以下场景:\r\n    L   19: \r\n    L   20: - 团队规模 < 5 人(微服务运维成本大于收益)\r\n    L   21: - 业务边界模糊或频繁变化(强行拆分会产生大量跨服务调用)\r\n    L   22: - 对单次请求延迟极敏感的实时系统\r\n    L   23: \r\n>>> L   24: ## 3 微服务架构的核心组件\r\n    L   25: \r\n>>> L   26: 服务注册中心、配置中心、API 网关、链路追踪、服务监控,五件套是微服务架构的最小可用组件集。\r\n>>> L   27: 任何缺一,微服务架构都难以在生产环境稳定运行。\r\n    L   28: \r\n    L   29: ## 4 与单体架构的对比\r\n    L   30: \r\n>>> L   31: | 维度       | 单体架构           | 微服务架构                     |\r\n    L   32: | ---------- | ------------------ | ------------------------------ |\r\n    L   33: | 部署单元   | 一个大包           | 多个独立服务包                 |\r\n    L   34: | 通信成本   | 进程内调用,零成本 | 跨服务 HTTP/RPC,有序列化开销  |\r\n    L   35: | 故障隔离   | 无,一处崩溃全挂   | 服务级隔离,单服务故障不扩散   |\r\n    L   36: | 团队协作   | 同一代码库竞争     | 各团队独立服务,接口契约协作   |\r\n```\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- OK `微服务架构`: 1 份\n- OK `应用场景`: 1 份"
     },
     {
       "role": "assistant",
-      "content": "微服务架构是一种将单体应用按业务域拆分为多个独立服务的软件设计模式，各服务通过轻量级HTTP协议进行通信。其核心特点是服务间解耦、可独立部署和扩展。\n\n**主要应用场景包括：**\n- 业务域边界清晰，各领域可以独立迭代；\n- 团队规模达到20人以上，需要并行开发；\n- 单体应用已出现“改动牵一发动全身”的回归测试压力；\n- 不同业务域对资源或性能要求差异显著。\n\n**不适用场景包括：**\n- 团队规模小于5人（微服务运维成本大于收益）；\n- 业务边界模糊或频繁变化（强行拆分会产生大量跨服务调用）；\n- 对单次请求延迟极敏感的实时系统。\n\n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:7]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:13]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:20]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:24]"
+      "content": "微服务架构是一种将单体应用按业务域拆分为多个独立服务的软件设计方法，各服务通过轻量级HTTP协议进行通信。其核心特点是服务之间解耦、可独立部署和扩展。\n\n**主要应用场景包括：**\n- 业务域边界清晰，各领域可以独立迭代；\n- 团队规模达到20人以上，需要并行开发；\n- 单体应用已出现“改动牵一发动全身”的回归测试压力；\n- 不同业务域对资源或性能要求差异显著。\n\n**不适用场景包括：**\n- 团队规模小于5人（微服务运维成本大于收益）；\n- 业务边界模糊或频繁变化（强行拆分会产生大量跨服务调用）；\n- 对单次请求延迟极敏感的实时系统。\n\n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:7]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:13]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:20]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:31]"
     }
   ],
   "tool_calls": [
@@ -72,7 +72,7 @@
         "corpus/.fixtures/E1_simple/方案-基础架构说明.md"
       ],
       "error": null,
-      "elapsed_s": 0.95,
+      "elapsed_s": 0.923,
       "content_files": [
         "corpus/.fixtures/E1_simple/方案-基础架构说明.md"
       ],
@@ -86,12 +86,12 @@
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 0.95,
+      "latency_s": 0.923,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1666,
-      "completion_tokens": 96,
-      "total_tokens": 1762,
+      "completion_tokens": 97,
+      "total_tokens": 1763,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -99,12 +99,12 @@
     },
     {
       "ok": true,
-      "latency_s": 2.479,
+      "latency_s": 2.514,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 2584,
+      "prompt_tokens": 2585,
       "completion_tokens": 247,
-      "total_tokens": 2831,
+      "total_tokens": 2832,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "stop",
@@ -113,21 +113,21 @@
   ],
   "raw_responses": [
     {
-      "id": "chatcmpl-e4ska1r5bjedksqveaxda9",
+      "id": "chatcmpl-wlntxz49jr5oc1b48pyro",
       "object": "chat.completion",
-      "created": 1788361491,
+      "created": 1788362961,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "【轮次 1】\n- 轮次号: 1\n- 检索行为: 模糊探索\n- 检索词: [\"微服务架构\", \"应用场景\"]\n- level: L1\n- 上轮命中数: 0\n\n",
+            "content": "【轮次 1】  \n- 轮次号: 1  \n- 检索行为: 模糊探索  \n- 检索词: [\"微服务架构\", \"应用场景\"]  \n- level: L1  \n- 上轮命中数: 0  \n\n",
             "reasoning_content": "",
             "tool_calls": [
               {
                 "type": "function",
-                "id": "81zp4TA8WZJovshTHIgtlfbM6kG2TNp8",
+                "id": "BjqGd8ZB6pHOvOQGd9HAhS8FEfGqLLQn",
                 "function": {
                   "name": "search",
                   "arguments": "{\"terms\":[\"微服务架构\",\"应用场景\"],\"scope\":\"areas\",\"level\":\"L1\"}"
@@ -141,8 +141,8 @@
       ],
       "usage": {
         "prompt_tokens": 1666,
-        "completion_tokens": 96,
-        "total_tokens": 1762,
+        "completion_tokens": 97,
+        "total_tokens": 1763,
         "completion_tokens_details": {
           "reasoning_tokens": 0
         }
@@ -151,16 +151,16 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     },
     {
-      "id": "chatcmpl-ofkjtqug52nwj4aah9hkv",
+      "id": "chatcmpl-ii0cdua6aj1p0vqd5my6q",
       "object": "chat.completion",
-      "created": 1788361492,
+      "created": 1788362962,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "微服务架构是一种将单体应用按业务域拆分为多个独立服务的软件设计模式，各服务通过轻量级HTTP协议进行通信。其核心特点是服务间解耦、可独立部署和扩展。\n\n**主要应用场景包括：**\n- 业务域边界清晰，各领域可以独立迭代；\n- 团队规模达到20人以上，需要并行开发；\n- 单体应用已出现“改动牵一发动全身”的回归测试压力；\n- 不同业务域对资源或性能要求差异显著。\n\n**不适用场景包括：**\n- 团队规模小于5人（微服务运维成本大于收益）；\n- 业务边界模糊或频繁变化（强行拆分会产生大量跨服务调用）；\n- 对单次请求延迟极敏感的实时系统。\n\n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:7]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:13]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:20]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:24]",
+            "content": "微服务架构是一种将单体应用按业务域拆分为多个独立服务的软件设计方法，各服务通过轻量级HTTP协议进行通信。其核心特点是服务之间解耦、可独立部署和扩展。\n\n**主要应用场景包括：**\n- 业务域边界清晰，各领域可以独立迭代；\n- 团队规模达到20人以上，需要并行开发；\n- 单体应用已出现“改动牵一发动全身”的回归测试压力；\n- 不同业务域对资源或性能要求差异显著。\n\n**不适用场景包括：**\n- 团队规模小于5人（微服务运维成本大于收益）；\n- 业务边界模糊或频繁变化（强行拆分会产生大量跨服务调用）；\n- 对单次请求延迟极敏感的实时系统。\n\n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:7]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:13]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:20]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:31]",
             "reasoning_content": "",
             "tool_calls": []
           },
@@ -169,9 +169,9 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 2584,
+        "prompt_tokens": 2585,
         "completion_tokens": 247,
-        "total_tokens": 2831,
+        "total_tokens": 2832,
         "completion_tokens_details": {
           "reasoning_tokens": 0
         }
@@ -180,18 +180,20 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     }
   ],
+  "continuations": [],
   "termination": {
     "reason": "completed",
     "detail": null
   },
-  "final_answer": "微服务架构是一种将单体应用按业务域拆分为多个独立服务的软件设计模式，各服务通过轻量级HTTP协议进行通信。其核心特点是服务间解耦、可独立部署和扩展。\n\n**主要应用场景包括：**\n- 业务域边界清晰，各领域可以独立迭代；\n- 团队规模达到20人以上，需要并行开发；\n- 单体应用已出现“改动牵一发动全身”的回归测试压力；\n- 不同业务域对资源或性能要求差异显著。\n\n**不适用场景包括：**\n- 团队规模小于5人（微服务运维成本大于收益）；\n- 业务边界模糊或频繁变化（强行拆分会产生大量跨服务调用）；\n- 对单次请求延迟极敏感的实时系统。\n\n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:7]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:13]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:20]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:24]",
+  "final_answer": "微服务架构是一种将单体应用按业务域拆分为多个独立服务的软件设计方法，各服务通过轻量级HTTP协议进行通信。其核心特点是服务之间解耦、可独立部署和扩展。\n\n**主要应用场景包括：**\n- 业务域边界清晰，各领域可以独立迭代；\n- 团队规模达到20人以上，需要并行开发；\n- 单体应用已出现“改动牵一发动全身”的回归测试压力；\n- 不同业务域对资源或性能要求差异显著。\n\n**不适用场景包括：**\n- 团队规模小于5人（微服务运维成本大于收益）；\n- 业务边界模糊或频繁变化（强行拆分会产生大量跨服务调用）；\n- 对单次请求延迟极敏感的实时系统。\n\n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:7]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:13]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:20]  \n[corpus/.fixtures/E1_simple/方案-基础架构说明.md:31]",
   "totals": {
     "tool_calls": 1,
     "rounds": 1,
+    "continuation_nudges": 0,
     "api_calls": 2,
-    "wall_s": 3.555,
-    "prompt_tokens": 4250,
-    "completion_tokens": 343
+    "wall_s": 3.553,
+    "prompt_tokens": 4251,
+    "completion_tokens": 344
   },
   "expect": {
     "expected_files": [
