@@ -40,6 +40,10 @@ BEHAVIOR_LABELS = ["单点定位", "盘点", "决策溯源", "模糊探索"]
 # 容忍 markdown 加粗:`**检索行为**`、`- 检索行为:**盘点**` 都算
 STATE_BEHAVIOR = re.compile(
     r"\*{0,2}检索行为\*{0,2}\s*[:：]\s*\*{0,2}\s*(单点定位|盘点|决策溯源|模糊探索)")
+# 契约表面冲突诊断(见 score_run 末尾)
+ASK_USER = re.compile(r"请提供|请告诉我|需要了解|请问|以便我|您能否|请补充|请明确")
+SHELL_CMD = re.compile(r"```(?:bash|sh|shell)", re.I)
+RG_CMD = re.compile(r"\brg\s+--?\w")
 
 DIMENSION_ORDER = ["基础检索", "检索词迭代", "降级与噪声", "诚实拒答", "路由判断", "结构规则"]
 
@@ -187,6 +191,15 @@ def score_run(rec, cases_idx):
     else:
         ok = bool(r["cited_expected_path"])
     r["query_pass"] = bool(ok and not hard_fail)
+    # --- 契约表面冲突诊断(t1 专用,不改判分,只让混杂因素可见)---
+    # t1 = CLAUDE.md 原文,它documented 的接口是 bash rg 命令 + "判断不出来时问用户一次";
+    # harness 给的是 JSON 工具块 + 无用户回合。两者冲突时 run 会 0 工具调用直接结束。
+    # 这类失败不是"模型不会检索",必须与真正的能力失败分开看。
+    r["no_tool_call"] = (tot.get("tool_calls") or 0) == 0
+    r["asked_user"] = bool(r["no_tool_call"] and ASK_USER.search(ans))
+    r["emitted_shell_cmd"] = bool(SHELL_CMD.search(allty) or RG_CMD.search(allty))
+    r["surface_conflict"] = bool(r["asked_user"] or
+                                 (r["no_tool_call"] and r["emitted_shell_cmd"]))
     return r
 
 
@@ -321,6 +334,28 @@ def render_summary(rows, doc, agg):
     L.append("")
 
     man = [r for r in rows if r.get("semantic_noise_filter") == "manual"]
+    L.append("## 四之二、契约表面冲突诊断(读 t1 列之前必看)")
+    L.append("")
+    L.append("> t1 = CLAUDE.md 原文。它 documented 的检索接口是 **bash `rg` 命令**,")
+    L.append("> 且明写「判断不出来时问用户一次」。harness 给的是 **JSON 工具块**,且**没有用户回合**。")
+    L.append("> 两者冲突时,run 会 0 工具调用直接结束 —— 这类失败**不是「模型不会检索」**,")
+    L.append("> 与真正的能力失败必须分开看。t1 列的成功率在扣掉本表之前不可与 t2 列直接比。")
+    L.append("")
+    L.append("| 模型 / 契约 / 协议 | run 数 | 0 工具调用 | ├反问用户 | └输出 shell 命令 | 表面冲突合计 |")
+    L.append("|---|---|---|---|---|---|")
+    for c in cols:
+        rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
+        if not rs:
+            continue
+        L.append("| %s / %s / %s | %d | %d | %d | %d | **%d (%.0f%%)** |"
+                 % (c[0], c[1], c[2], len(rs),
+                    sum(1 for r in rs if r["no_tool_call"]),
+                    sum(1 for r in rs if r["asked_user"]),
+                    sum(1 for r in rs if r["emitted_shell_cmd"]),
+                    sum(1 for r in rs if r["surface_conflict"]),
+                    100.0 * sum(1 for r in rs if r["surface_conflict"]) / len(rs)))
+    L.append("")
+
     L.append("## 五、E9-Q2 语义噪声过滤(人工判)")
     L.append("")
     if man:
