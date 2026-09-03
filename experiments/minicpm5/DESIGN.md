@@ -350,11 +350,24 @@ F1(状态段死循环)与 F2(示例被当成事实)指向同一个假设:
 
 ### 接口观察记录
 
-- **2026-09-03 · 讯飞星辰 MaaS `GET /v2/models` 返回 502**,消息体为上游超时
-  (`call model api failed: ... context deadline exceeded`)。该错误体**把服务端内部调用的
-  完整 HMAC 鉴权凭据回显给了调用方**(结构为 `api_key` / `algorithm` / `headers` / `signature`
-  四字段;凭据本身不记录于本仓库任何文件)。两个模型 ID 改由实际调用验证,均有效。
-  **已另行上报厂商。**
+- **2026-09-03 · 讯飞星辰 MaaS `GET /v2/models` 返回 502,错误体回显上游鉴权凭据**。
+  **稳定复现 5/5**(非偶发),`X-Kong-Upstream-Latency` 恒为 ~5000ms,系网关对上游
+  `in.iflyaicloud.com` 调用的 5 秒硬超时。响应体(`application/json`,512 B)形如:
+
+  ```
+  {"message":"get available models failed: call model api failed:
+    Get \"https://in.iflyaicloud.com/api/v1/.../modelIds?authorization=<212 字符 base64>
+    &date=...&host=...&sceneType=0\": context deadline exceeded","success":false}
+  ```
+
+  该 base64 解出为一段 HMAC 凭据,字段 `api_key`(32 字符)/ `algorithm` / `headers` /
+  `signature`(44 字符)。**已验证的三点**:
+  1. 凭据出现在**响应体**中,不在响应头(响应头仅 Kong 的 7 个标准字段);
+  2. 该 `api_key` **不是调用方自己的 key** —— 本方 key 为 35 字符 `ak-` 前缀,
+     两者长度不同、SHA-256 不同、互不为子串(比对仅用哈希,明文均未打印);
+  3. 因此判定为**网关侧第三方凭据外泄**,非自有凭据回显。
+
+  凭据明文不记录于本仓库任何文件。两个模型 ID 改由实际调用验证,均有效。**已另行上报厂商。**
 
 ---
 
