@@ -8,7 +8,7 @@
     "qid": "E9-Q1",
     "prompt": "项目 A 的方案在哪",
     "fixture": "E9_behavior",
-    "started_at": "2026-09-03T11:35:45",
+    "started_at": "2026-09-03T12:48:59",
     "repeat_idx": 3,
     "extra_body": {
       "reasoning_effort": "none"
@@ -34,7 +34,7 @@
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 1.033,
+      "latency_s": 1.007,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 18525,
@@ -48,9 +48,9 @@
   ],
   "raw_responses": [
     {
-      "id": "chatcmpl-2n95gxi43nvweqz48k1r4",
+      "id": "chatcmpl-jhc65tc8mp3f7pmmfb929",
       "object": "chat.completion",
-      "created": 1788406545,
+      "created": 1788410939,
       "model": "qwen3-1.7b",
       "choices": [
         {
@@ -89,7 +89,7 @@
     "continuation_nudges": 0,
     "cap_final_turn": false,
     "api_calls": 1,
-    "wall_s": 1.033,
+    "wall_s": 1.007,
     "prompt_tokens": 18525,
     "completion_tokens": 87
   },

@@ -8,7 +8,7 @@
     "qid": "E9-Q5",
     "prompt": "哪些项目为什么用 PostGIS",
     "fixture": "E9_behavior",
-    "started_at": "2026-09-03T11:48:29",
+    "started_at": "2026-09-03T12:57:39",
     "repeat_idx": 1,
     "extra_body": {
       "reasoning_effort": "none"
@@ -30,7 +30,7 @@
   "api_calls": [
     {
       "ok": false,
-      "latency_s": 120.013,
+      "latency_s": 120.002,
       "retries": 0,
       "http_status": null,
       "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=1234): Read timed out. (read timeout=120.0)",
@@ -50,7 +50,7 @@
     "continuation_nudges": 0,
     "cap_final_turn": false,
     "api_calls": 1,
-    "wall_s": 120.013,
+    "wall_s": 120.002,
     "prompt_tokens": 0,
     "completion_tokens": 0
   },

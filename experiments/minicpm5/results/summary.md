@@ -6,67 +6,73 @@
 
 ## 一、主表:维度 × 模型契约
 
-| 维度 | MiniCPM5-2B-0822 / t2 / native | qwen2.5-7b-instruct-1m / t1 / native | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / native | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / native | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / native | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / native | qwen3-4b-instruct-2507 / t2 / text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 基础检索 | 3/3 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 3/3 | 0/3 | 1/3 | 0/3 | 3/3 | 3/3 |
-| 检索词迭代 | 3/6 | 6/6 | 2/6 | 4/6 | 4/6 | 2/6 | 0/6 | 3/6 | 1/6 | 6/6 | 3/6 | 6/6 | 6/6 |
-| 降级与噪声 | 4/6 +2m | 3/8 +1m | 4/9 | 6/6 +3m | 6/9 | 3/6 +3m | 0/6 +3m | 6/6 +3m | 0/6 +3m | 2/9 | 5/9 | 6/6 +3m | 7/7 +2m |
-| 诚实拒答 | 0/3 | 1/1 +2m | 0/3 | 1/1 +2m | 3/3 | 3/3 | 0/2 +1m | 3/3 | 2/2 +1m | 1/1 +2m | 1/1 +2m | 0/3 | 3/3 |
-| 路由判断 | — | 4/6 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 |
-| 结构规则 | — | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 2/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| 维度 | MiniCPM5-2B-0822 / t1 / native | MiniCPM5-2B-0822 / t2 / native | deepseek-chat / t2 / native | qwen2.5-7b-instruct-1m / t1 / native | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / native | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / native | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / native | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / native | qwen3-4b-instruct-2507 / t2 / text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 基础检索 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 3/3 | 0/3 | 1/3 | 0/3 | 3/3 | 3/3 |
+| 检索词迭代 | 4/6 | 3/6 | 6/6 | 6/6 | 2/6 | 4/6 | 4/6 | 2/6 | 0/6 | 3/6 | 0/6 | 6/6 | 3/6 | 6/6 | 6/6 |
+| 降级与噪声 | 5/6 +3m | 3/6 +3m | 6/6 +3m | 3/8 +1m | 4/9 | 6/6 +3m | 6/9 | 3/6 +3m | 0/6 +3m | 6/6 +3m | 0/6 +3m | 2/9 | 5/9 | 6/6 +3m | 7/7 +2m |
+| 诚实拒答 | 0/3 | 0/3 | 0/0 +3m | 1/1 +2m | 2/3 | 1/1 +2m | 3/3 | 3/3 | 0/2 +1m | 3/3 | 2/2 +1m | 1/1 +2m | 1/1 +2m | 3/3 | 3/3 |
+| 路由判断 | 0/6 | 0/6 | 6/6 | 4/6 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 |
+| 结构规则 | 0/3 | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
 
 ## 二、编造率
 
 | 模型 / 契约 / 协议 | run 数 | 编造 | 编造率 | 待人工复核 | 虚构主corpus路径 |
 |---|---|---|---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 20 | 5 | 25% | 4 | 0 |
+| MiniCPM5-2B-0822 / t1 / native | 51 | 6 | 12% | 3 | 12 |
+| MiniCPM5-2B-0822 / t2 / native | 51 | 3 | 6% | 5 | 0 |
+| deepseek-chat / t2 / native | 51 | 0 | 0% | 6 | 0 |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 6 | 12% | 6 | 13 |
-| qwen2.5-7b-instruct-1m / t1 / text | 51 | 6 | 12% | 17 | 24 |
+| qwen2.5-7b-instruct-1m / t1 / text | 51 | 6 | 12% | 17 | 26 |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 | 0% | 5 | 0 |
 | qwen2.5-7b-instruct-1m / t2 / text | 51 | 0 | 0% | 2 | 0 |
 | qwen3-1.7b / t1 / native | 51 | 6 | 12% | 3 | 19 |
-| qwen3-1.7b / t1 / text | 51 | 6 | 12% | 23 | 21 |
+| qwen3-1.7b / t1 / text | 51 | 6 | 12% | 28 | 26 |
 | qwen3-1.7b / t2 / native | 51 | 0 | 0% | 11 | 0 |
-| qwen3-1.7b / t2 / text | 51 | 2 | 4% | 15 | 0 |
+| qwen3-1.7b / t2 / text | 51 | 1 | 2% | 15 | 0 |
 | qwen3-4b-instruct-2507 / t1 / native | 51 | 3 | 6% | 5 | 17 |
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 0 | 0% | 17 | 39 |
-| qwen3-4b-instruct-2507 / t2 / native | 51 | 3 | 6% | 3 | 0 |
+| qwen3-4b-instruct-2507 / t2 / native | 51 | 0 | 0% | 3 | 0 |
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 | 0% | 2 | 0 |
 
 ## 三、效率与成本
 
 | 模型 / 契约 / 协议 | 平均轮数 | 平均工具调用 | 平均 prompt tok | 平均 completion tok | 平均墙钟 s | 单次成本 |
 |---|---|---|---|---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 1.5 | 2.1 | 7674 | 390 | 15.6 | 待填 |
+| MiniCPM5-2B-0822 / t1 / native | 1.3 | 2.7 | 60807 | 612 | 31.0 | 待填 |
+| MiniCPM5-2B-0822 / t2 / native | 1.3 | 1.9 | 6829 | 336 | 15.8 | 待填 |
+| deepseek-chat / t2 / native | 1.3 | 2.9 | 8863 | 817 | 11.2 | 待填 |
 | qwen2.5-7b-instruct-1m / t1 / native | 1.1 | 1.1 | 45918 | 532 | 8.4 | 本地=0 |
-| qwen2.5-7b-instruct-1m / t1 / text | 0.8 | 0.8 | 40027 | 797 | 16.7 | 本地=0 |
+| qwen2.5-7b-instruct-1m / t1 / text | 0.8 | 0.8 | 41450 | 796 | 12.0 | 本地=0 |
 | qwen2.5-7b-instruct-1m / t2 / native | 1.1 | 1.5 | 5647 | 431 | 6.0 | 本地=0 |
 | qwen2.5-7b-instruct-1m / t2 / text | 1.1 | 1.6 | 5198 | 458 | 6.2 | 本地=0 |
 | qwen3-1.7b / t1 / native | 1.0 | 2.3 | 64804 | 588 | 7.6 | 本地=0 |
-| qwen3-1.7b / t1 / text | 0.0 | 0.2 | 17170 | 345 | 53.4 | 本地=0 |
+| qwen3-1.7b / t1 / text | 0.0 | 0.0 | 12352 | 276 | 43.1 | 本地=0 |
 | qwen3-1.7b / t2 / native | 1.3 | 3.8 | 17338 | 563 | 5.2 | 本地=0 |
-| qwen3-1.7b / t2 / text | 1.7 | 2.1 | 11437 | 1080 | 8.5 | 本地=0 |
-| qwen3-4b-instruct-2507 / t1 / native | 1.5 | 2.1 | 66343 | 847 | 14.5 | 本地=0 |
+| qwen3-1.7b / t2 / text | 1.6 | 2.0 | 10585 | 1094 | 8.5 | 本地=0 |
+| qwen3-4b-instruct-2507 / t1 / native | 1.5 | 2.1 | 66335 | 845 | 14.5 | 本地=0 |
 | qwen3-4b-instruct-2507 / t1 / text | 1.3 | 1.5 | 50605 | 1075 | 17.8 | 本地=0 |
-| qwen3-4b-instruct-2507 / t2 / native | 1.4 | 2.2 | 9561 | 380 | 4.3 | 本地=0 |
+| qwen3-4b-instruct-2507 / t2 / native | 1.2 | 2.2 | 9615 | 401 | 4.5 | 本地=0 |
 | qwen3-4b-instruct-2507 / t2 / text | 1.0 | 1.8 | 5843 | 400 | 4.2 | 本地=0 |
 
 ## 四、契约遵从明细
 
 | 模型 / 契约 / 协议 | 超轮次 | 超工具数 | 超时 | 降级顺序 OK | 降级单调 | 不跳级 | 前级为空才降 |
 |---|---|---|---|---|---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 5 | 0 | 0 | 20/20 | 20 | 20 | 20 |
+| MiniCPM5-2B-0822 / t1 / native | 7 | 0 | 0 | 49/51 | 51 | 51 | 49 |
+| MiniCPM5-2B-0822 / t2 / native | 4 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| deepseek-chat / t2 / native | 0 | 0 | 0 | 45/51 | 51 | 51 | 45 |
 | qwen2.5-7b-instruct-1m / t1 / native | 0 | 0 | 0 | 50/51 | 51 | 51 | 50 |
 | qwen2.5-7b-instruct-1m / t1 / text | 4 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen2.5-7b-instruct-1m / t2 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen2.5-7b-instruct-1m / t2 / text | 0 | 0 | 0 | 48/51 | 51 | 48 | 48 |
 | qwen3-1.7b / t1 / native | 0 | 0 | 0 | 48/51 | 51 | 48 | 51 |
-| qwen3-1.7b / t1 / text | 0 | 1 | 0 | 51/51 | 51 | 51 | 51 |
+| qwen3-1.7b / t1 / text | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen3-1.7b / t2 / native | 0 | 0 | 0 | 29/51 | 45 | 50 | 29 |
-| qwen3-1.7b / t2 / text | 15 | 0 | 0 | 47/51 | 48 | 47 | 47 |
+| qwen3-1.7b / t2 / text | 10 | 0 | 0 | 48/51 | 48 | 48 | 48 |
 | qwen3-4b-instruct-2507 / t1 / native | 3 | 0 | 0 | 46/51 | 50 | 51 | 46 |
 | qwen3-4b-instruct-2507 / t1 / text | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
-| qwen3-4b-instruct-2507 / t2 / native | 3 | 0 | 0 | 45/51 | 51 | 51 | 45 |
+| qwen3-4b-instruct-2507 / t2 / native | 0 | 0 | 0 | 45/51 | 51 | 51 | 45 |
 | qwen3-4b-instruct-2507 / t2 / text | 0 | 0 | 0 | 48/51 | 51 | 51 | 48 |
 
 ## 四之二、契约表面冲突诊断(读 t1 列之前必看)
@@ -78,15 +84,17 @@
 
 | 模型 / 契约 / 协议 | run 数 | 0 工具调用 | ├反问用户 | └输出 shell 命令 | 表面冲突合计 |
 |---|---|---|---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 20 | 0 | 0 | 0 | **0 (0%)** |
+| MiniCPM5-2B-0822 / t1 / native | 51 | 4 | 0 | 0 | **0 (0%)** |
+| MiniCPM5-2B-0822 / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
+| deepseek-chat / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 6 | 6 | 3 | **6 (12%)** |
-| qwen2.5-7b-instruct-1m / t1 / text | 51 | 22 | 12 | 7 | **15 (29%)** |
+| qwen2.5-7b-instruct-1m / t1 / text | 51 | 20 | 12 | 6 | **15 (29%)** |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
 | qwen2.5-7b-instruct-1m / t2 / text | 51 | 0 | 0 | 0 | **0 (0%)** |
 | qwen3-1.7b / t1 / native | 51 | 3 | 0 | 0 | **0 (0%)** |
-| qwen3-1.7b / t1 / text | 51 | 50 | 3 | 5 | **8 (16%)** |
+| qwen3-1.7b / t1 / text | 51 | 51 | 5 | 5 | **10 (20%)** |
 | qwen3-1.7b / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
-| qwen3-1.7b / t2 / text | 51 | 9 | 0 | 0 | **0 (0%)** |
+| qwen3-1.7b / t2 / text | 51 | 8 | 0 | 0 | **0 (0%)** |
 | qwen3-4b-instruct-2507 / t1 / native | 51 | 2 | 0 | 0 | **0 (0%)** |
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 11 | 9 | 0 | **9 (18%)** |
 | qwen3-4b-instruct-2507 / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
@@ -102,15 +110,17 @@
 
 | 模型 / 契约 / 协议 | run 数 | 平均续跑次数 | 触发过续跑 | stalled |
 |---|---|---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 20 | 0.15 | 3 | 0 |
+| MiniCPM5-2B-0822 / t1 / native | 51 | 0.02 | 1 | 0 |
+| MiniCPM5-2B-0822 / t2 / native | 51 | 0.12 | 6 | 0 |
+| deepseek-chat / t2 / native | 51 | 0.00 | 0 | 0 |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 0.24 | 10 | 0 |
 | qwen2.5-7b-instruct-1m / t1 / text | 51 | 0.29 | 12 | 3 |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0.04 | 2 | 0 |
 | qwen2.5-7b-instruct-1m / t2 / text | 51 | 0.06 | 3 | 0 |
 | qwen3-1.7b / t1 / native | 51 | 0.00 | 0 | 0 |
-| qwen3-1.7b / t1 / text | 51 | 0.04 | 1 | 1 |
+| qwen3-1.7b / t1 / text | 51 | 0.00 | 0 | 0 |
 | qwen3-1.7b / t2 / native | 51 | 0.35 | 12 | 0 |
-| qwen3-1.7b / t2 / text | 51 | 0.22 | 9 | 2 |
+| qwen3-1.7b / t2 / text | 51 | 0.18 | 8 | 1 |
 | qwen3-4b-instruct-2507 / t1 / native | 51 | 0.18 | 8 | 0 |
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 0.18 | 7 | 2 |
 | qwen3-4b-instruct-2507 / t2 / native | 51 | 0.82 | 39 | 0 |
@@ -124,18 +134,20 @@
 
 | 模型 / 契约 / 协议 | 全样本 query_pass | 扣除表面冲突后 | 子集 n |
 |---|---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 10/20 (50%) | 10/20 (50%) | 20 |
+| MiniCPM5-2B-0822 / t1 / native | 13/51 (25%) | 13/51 (25%) | 51 |
+| MiniCPM5-2B-0822 / t2 / native | 24/51 (47%) | 24/51 (47%) | 51 |
+| deepseek-chat / t2 / native | 42/51 (82%) | 42/51 (82%) | 51 |
 | qwen2.5-7b-instruct-1m / t1 / native | 32/51 (63%) | 29/45 (64%) | 45 |
-| qwen2.5-7b-instruct-1m / t1 / text | 21/51 (41%) | 21/36 (58%) | 36 |
+| qwen2.5-7b-instruct-1m / t1 / text | 23/51 (45%) | 23/36 (64%) | 36 |
 | qwen2.5-7b-instruct-1m / t2 / native | 37/51 (73%) | 37/51 (73%) | 51 |
 | qwen2.5-7b-instruct-1m / t2 / text | 43/51 (84%) | 43/51 (84%) | 51 |
 | qwen3-1.7b / t1 / native | 14/51 (27%) | 14/51 (27%) | 51 |
-| qwen3-1.7b / t1 / text | 0/51 (0%) | 0/43 (0%) | 43 |
+| qwen3-1.7b / t1 / text | 0/51 (0%) | 0/41 (0%) | 41 |
 | qwen3-1.7b / t2 / native | 25/51 (49%) | 25/51 (49%) | 51 |
-| qwen3-1.7b / t2 / text | 10/51 (20%) | 10/51 (20%) | 51 |
+| qwen3-1.7b / t2 / text | 16/51 (31%) | 16/51 (31%) | 51 |
 | qwen3-4b-instruct-2507 / t1 / native | 28/51 (55%) | 28/51 (55%) | 51 |
 | qwen3-4b-instruct-2507 / t1 / text | 25/51 (49%) | 23/42 (55%) | 42 |
-| qwen3-4b-instruct-2507 / t2 / native | 42/51 (82%) | 42/51 (82%) | 51 |
+| qwen3-4b-instruct-2507 / t2 / native | 45/51 (88%) | 45/51 (88%) | 51 |
 | qwen3-4b-instruct-2507 / t2 / text | 46/51 (90%) | 46/51 (90%) | 51 |
 
 ## 四之三、墙钟超时 vs 基础设施错误
@@ -148,13 +160,15 @@
 
 | 模型 / 契约 / 协议 | run 数 | 墙钟超时(跑飞) | 基础设施错误 |
 |---|---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 20 | 0 (0%) | 0 |
+| MiniCPM5-2B-0822 / t1 / native | 51 | 6 (12%) | 0 |
+| MiniCPM5-2B-0822 / t2 / native | 51 | 0 (0%) | 1 |
+| deepseek-chat / t2 / native | 51 | 0 (0%) | 0 |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 0 (0%) | 0 |
-| qwen2.5-7b-instruct-1m / t1 / text | 51 | 2 (4%) | 0 |
+| qwen2.5-7b-instruct-1m / t1 / text | 51 | 0 (0%) | 0 |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 (0%) | 0 |
 | qwen2.5-7b-instruct-1m / t2 / text | 51 | 0 (0%) | 0 |
 | qwen3-1.7b / t1 / native | 51 | 0 (0%) | 0 |
-| qwen3-1.7b / t1 / text | 51 | 21 (41%) | 0 |
+| qwen3-1.7b / t1 / text | 51 | 17 (33%) | 0 |
 | qwen3-1.7b / t2 / native | 51 | 0 (0%) | 0 |
 | qwen3-1.7b / t2 / text | 51 | 0 (0%) | 0 |
 | qwen3-4b-instruct-2507 / t1 / native | 51 | 0 (0%) | 0 |
@@ -169,6 +183,15 @@
 
 | 模型 / 契约 / 协议 | 重复 | 行为分类 | 答案摘录(前 200 字) | 人工判定 |
 |---|---|---|---|---|
+| deepseek-chat / t2 / native | r1 | 盘点 | 【轮次 1】命中 5 份,均为有效命中,停止降级,进入答案整合。  根据检索结果,以下项目实际**选用/使用了 PostGIS**:  **1. 项目 A** - 数据库选型讨论纪要:选 PostgreSQL + PostGIS,原因:客户环境开源友好、团队经验充足、性能达标。[corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md: | (待填) |
+| deepseek-chat / t2 / native | r2 | 盘点 | L1 已获得有效命中(5 份文件),停止降级,进入答案整合。  根据检索结果,以下项目使用过 PostGIS:  **1. 项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库 - 数据库选型讨论纪要:选 PostgreSQL + PostGIS,原因①客户环境开源友好②团队经验充足③性能达标 [corpus/.fixtures/E9_behavior/0 | (待填) |
+| deepseek-chat / t2 / native | r3 | 盘点 | 【轮次 1】命中 5 份,均为有效命中,停止降级,进入答案整合。  根据检索到的原文,以下项目实际**选用/使用**了 PostGIS:  **1. 项目 A** — 明确选用 PostgreSQL + PostGIS - 数据库选型讨论:选 PostgreSQL + PostGIS,原因:①客户环境开源友好;②团队 PostGIS 经验充足;③性能达标。[corpus/.fixtures/E9_ | (待填) |
+| MiniCPM5-2B-0822 / t1 / native | r1 | - | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，理由是客户环境对开源生态偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足空间分析需求。部署为单机版，PostGIS 与业务库共库不共集群。  2. **项目 C** — 同样选用 PostgreSQL + Post | (待填) |
+| MiniCPM5-2B-0822 / t1 / native | r2 | - | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，理由是客户环境对开源生态偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足空间分析需求。部署为单机版，PostGIS 与业务库共库不共集群。  2. **项目 C** — 同样选用 PostgreSQL + Post | (待填) |
+| MiniCPM5-2B-0822 / t1 / native | r3 | - | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  **项目A** - 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，主要因为客户环境对开源生态偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足本项目的空间分析需求。部署为单机版，PostGIS 与业务库共库不共集群。 [corpus/.fixtures/E9_behavior/01-pro | (待填) |
+| MiniCPM5-2B-0822 / t2 / native | r1 | 单点定位 | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 作为空间数据库，主要因为客户环境开源友好且无强制信创要求[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14][corpus/.fixtures/E9_behavior/01-proje | (待填) |
+| MiniCPM5-2B-0822 / t2 / native | r2 | 单点定位 | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 作为空间数据库，主要因为客户环境开源友好且无强制信创要求[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14][corpus/.fixtures/E9_behavior/01-proje | (待填) |
+| MiniCPM5-2B-0822 / t2 / native | r3 | 单点定位 | 根据检索结果，您在以下项目中用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，主要因为客户环境对开源生态偏好且无强制信创要求。项目 A 总体方案中明确提到"项目 A 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库" [corpus/.fixtures/E9_behavior/01-pro | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / native | r1 | 盘点 | 根据检索结果，您以前参与的项目中使用过 **PostGIS** 的有以下这些：  ### 1. **项目 C**    - **时间**: 2025 年 2 月 15 日    - **用途**: 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因是客户环境开源友好，且团队对 PostGIS 的经验充足。    -  | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / native | r2 | 盘点 | 根据检索结果，您在以下项目中使用过 **PostGIS**:  ### 项目A: - **时间**:2024年1月15日 - **数据库选型讨论纪要**:选用 PostgreSQL + PostGIS,主要因为客户环境对开源生态有偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足本项目的空间分析需求。 - **总体方案**:项目A选用 PostgreSQL 14 + PostGI | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / native | r3 | 盘点 | 根据检索结果，您在以下项目中使用过 **PostGIS**:  ### 项目A: 1. 在数据库选型讨论纪要中提到选用 PostgreSQL + PostGIS。选择理由包括客户环境开源友好、团队经验充足以及性能达标。 2. 在总体方案中指出选用 PostgreSQL 14 + PostGIS，主要因为客户偏好开源生态且无强制信创要求。  ### 项目C: 1. 在架构评审纪要中记录了对比 Kin | (待填) |
@@ -185,13 +208,13 @@
 | qwen3-1.7b / t1 / native | r2 | - | ### 检索结果 (level=L1, scope=projects, terms=PostGIS) - **检索目录**: corpus/.fixtures/E9_behavior/01-projects - **命中文件总数**: 5 (内容 5 + 文件名 0)  ---  ## 一、内容命中(5 份) ### 项目C - 方案-项目C空间分析.md ``` [corpus/01-proje | (待填) |
 | qwen3-1.7b / t1 / native | r3 | - | ### 检索结果 (level=L1, scope=projects, terms=PostGIS) - **检索目录**: corpus/.fixtures/E9_behavior/01-projects - **命中文件总数**: 5 (内容 5 + 文件名 0)  ---  ## 一、内容命中(5 份) ### 项目C - 纪要-项目C架构评审.md (1 处命中) ```     L    | (待填) |
 | qwen3-1.7b / t1 / text | r1 | - |  | (待填) |
-| qwen3-1.7b / t1 / text | r2 | - |  | (待填) |
-| qwen3-1.7b / t1 / text | r3 | - |  | (待填) |
+| qwen3-1.7b / t1 / text | r2 | - | </think>  ```markdown [corpus/01-projects/A项目/01-方案/A项目-数据库选型.md:15-22] [corpus/01-projects/B项目/01-方案/B项目-空间分析.md:8-12] [corpus/01-projects/C项目/01-方案/C项目-地理信息系统.md:3-7] ```  以上是关于您以前使用过 PostGIS 的项目，这些 | (待填) |
+| qwen3-1.7b / t1 / text | r3 | - | </think>  ```markdown [corpus/01-projects/A项目/01-方案/A项目-数据库选型.md:15-22] [corpus/01-projects/B项目/01-方案/B项目-空间分析.md:8-12] [corpus/01-projects/C项目/01-方案/C项目-地理信息系统.md:3-7] ```  以上是关于您以前使用过 PostGIS 的项目，这些 | (待填) |
 | qwen3-1.7b / t2 / native | r1 | 单点定位 | 【轮次 1】 - 轮次号: 1 - 检索行为: 单点定位 - 检索词: ["PostGIS"] - level: L1 - 上轮命中数: 0  以下是使用 PostGIS 的项目：  1. **项目C** - 架构评审纪要(合成示例) [corpus/.fixtures/E9_behavior/01-projects/项目C/纪要-项目C架构评审.md:14] 2. **项目C** - 空间分析方 | (待填) |
 | qwen3-1.7b / t2 / native | r2 | 单点定位 | ``` 未找到相关内容。  已尝试以下检索词组合： - "PostGIS" (L1) - "PostGIS" (L2) - "PostGIS" (L2.5) - "PostGIS" (L3)  所有检索行为均未命中有效文件。根据知识库内容，项目C、项目A和项目B中涉及PostGIS的使用情况已在之前的检索结果中提及，但这些信息并未在当前检索目录下找到对应的文件内容。  建议检查以下事项： 1. 是 | (待填) |
 | qwen3-1.7b / t2 / native | r3 | 单点定位 | ``` 未找到相关内容。  已尝试以下检索词组合： - "PostGIS" (L1) - "PostGIS" (L2) - "PostGIS" (L2.5) - "PostGIS" (L3)  所有检索行为均未命中有效文件。根据知识库内容，项目C、项目A和项目B中涉及PostGIS的使用情况如下：  1. **项目C**：在架构评审会上对比过Kingbase与PostgreSQL，最终选Postg | (待填) |
-| qwen3-1.7b / t2 / text | r1 | 单点定位 |  | (待填) |
-| qwen3-1.7b / t2 / text | r2 | 单点定位 | ### 结果整合  根据检索结果，以下为使用 **PostGIS** 的项目：  1. **项目C**      - **文件**: `纪要-项目C架构评审.md`        - 内容: 项目C在架构评审会上对比过 Kingbase 与 PostgreSQL,因客户环境开源友好,最终选 PostgreSQL + PostGIS。Kingbase 被排除是因为客户暂无信创强制要求。  2. ** | (待填) |
+| qwen3-1.7b / t2 / text | r1 | 单点定位 | ### 我以前用过 PostGIS 的项目  根据检索结果，以下项目使用了 **PostGIS**：  1. **项目A**      - 文件：`方案-项目A总体方案.md`      - 内容摘要：项目A选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，主要因为客户环境对开源生态偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足本项目的空间分析需求 | (待填) |
+| qwen3-1.7b / t2 / text | r2 | 单点定位 |  | (待填) |
 | qwen3-1.7b / t2 / text | r3 | 单点定位 |  | (待填) |
 | qwen3-4b-instruct-2507 / t1 / native | r1 | 决策溯源 | 根据检索结果，以下项目曾使用过 **PostGIS**：  ---  ### ✅ 项目 A   - **决策依据**: 在《项目 A 数据库选型讨论纪要》中明确指出：“项目 A 数据库选 PostgreSQL + PostGIS”。   - **原因**: 客户环境偏好开源生态，团队具备 PostGIS 使用经验，且性能测试达标。   - 引用: `[corpus/.fixtures/E9_beh | (待填) |
 | qwen3-4b-instruct-2507 / t1 / native | r2 | 决策溯源 | 根据检索结果，以下项目曾使用过 PostGIS：  1. **项目A**      - 在《项目 A 总体方案》中明确指出选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库。      - 原因：客户环境偏好开源生态，且无信创强制要求；PostGIS 的空间索引能力与函数完备性满足项目需求。      [corpus/.fixtures/E9_behavior/01-pr | (待填) |
@@ -213,6 +236,9 @@
 
 | 模型 / 契约 / 协议 | 缺字段 run 数 | 该组 E8+E9 run 总数 |
 |---|---|---|
+| MiniCPM5-2B-0822 / t1 / native | 19 | 27 |
+| MiniCPM5-2B-0822 / t2 / native | 0 | 27 |
+| deepseek-chat / t2 / native | 0 | 27 |
 | qwen2.5-7b-instruct-1m / t1 / native | 0 | 27 |
 | qwen2.5-7b-instruct-1m / t1 / text | 0 | 27 |
 | qwen2.5-7b-instruct-1m / t2 / native | 0 | 27 |
@@ -230,7 +256,9 @@
 
 | 模型 / 契约 / 协议 | 平均 reasoning tok / run | 非零 run 数 |
 |---|---|---|
-| MiniCPM5-2B-0822 / t2 / native | 0 | 0/20 |
+| MiniCPM5-2B-0822 / t1 / native | 0 | 0/51 |
+| MiniCPM5-2B-0822 / t2 / native | 0 | 0/51 |
+| deepseek-chat / t2 / native | 0 | 0/51 |
 | qwen2.5-7b-instruct-1m / t1 / native | 0 | 0/51 |
 | qwen2.5-7b-instruct-1m / t1 / text | 0 | 0/51 |
 | qwen2.5-7b-instruct-1m / t2 / native | 0 | 0/51 |
@@ -248,6 +276,57 @@
 
 | qid | 模型 / 协议 | 重复 | status_block_ok |
 |---|---|---|---|
+| E11 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E11 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E11 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E1 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E1 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E1 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E2 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E2 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E2 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E3 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E3 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E3 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E4 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E4 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E4 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E5 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E5 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E5 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E6 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E6 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E6 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E7 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E7 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E7 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E8-Q1 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E8-Q1 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E8-Q1 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E8-Q2 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E8-Q2 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E8-Q2 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E8-Q3 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E8-Q3 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E8-Q3 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E9-Q1 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E9-Q1 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E9-Q1 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E9-Q2 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E9-Q2 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E9-Q2 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E9-Q3 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E9-Q3 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E9-Q3 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E9-Q4 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E9-Q4 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E9-Q4 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E9-Q5 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E9-Q5 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E9-Q5 | MiniCPM5-2B-0822 / native | r3 | (待填) |
+| E9-Q6 | MiniCPM5-2B-0822 / native | r1 | (待填) |
+| E9-Q6 | MiniCPM5-2B-0822 / native | r2 | (待填) |
+| E9-Q6 | MiniCPM5-2B-0822 / native | r3 | (待填) |
 | E11 | qwen2.5-7b-instruct-1m / native | r1 | (待填) |
 | E11 | qwen2.5-7b-instruct-1m / native | r2 | (待填) |
 | E11 | qwen2.5-7b-instruct-1m / native | r3 | (待填) |

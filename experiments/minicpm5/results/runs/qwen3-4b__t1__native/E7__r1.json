@@ -8,7 +8,7 @@
     "qid": "E7",
     "prompt": "2026Q1 数据治理方案的核心举措是什么?",
     "fixture": "E7_filename_misleading",
-    "started_at": "2026-09-03T09:03:35",
+    "started_at": "2026-09-03T13:10:10",
     "repeat_idx": 1,
     "extra_body": null,
     "dimension": "降级与噪声"
@@ -25,81 +25,71 @@
     },
     {
       "role": "assistant",
-      "content": "**【轮次状态段 N=1】**\n- 轮次号:1\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理方案\", \"2026Q1 核心举措\", \"数据治理核心措施\", \"数据治理关键行动\"]\n- 上轮检索词:(本次为第 1 轮)\n- 变化类型判定:(首轮,无判定)\n- 判定依据:(首轮,无判定)\n- 本轮决策:继续 ripgrep\n\n",
+      "content": "**【轮次状态段 N=1】**\n- 轮次号:1\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"2026Q1数据治理方案\", \"数据治理核心举措\", \"数据治理关键行动\"]\n- 上轮检索词:(本次为第 1 轮)\n- 变化类型判定:(首轮,无判定)\n- 判定依据:(首轮,无判定)\n- 本轮决策:继续 ripgrep\n\n",
       "tool_calls": [
         {
           "type": "function",
-          "id": "MgFre3lFBJO6jphWriVYloIY3Rx9enmV",
+          "id": "L6OlsDraYjIakyBzhzQsyWh2J8d2CWV8",
           "function": {
             "name": "search",
-            "arguments": "{\"terms\":[\"数据治理方案\",\"2026Q1 核心举措\",\"数据治理核心措施\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+            "arguments": "{\"terms\":[\"2026Q1数据治理方案\",\"数据治理核心举措\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
           }
         }
       ]
     },
     {
       "role": "tool",
-      "tool_call_id": "MgFre3lFBJO6jphWriVYloIY3Rx9enmV",
+      "tool_call_id": "L6OlsDraYjIakyBzhzQsyWh2J8d2CWV8",
       "name": "search",
-      "content": "# 检索结果  (level=L1, scope=projects, terms=数据治理方案, 2026Q1 核心举措, 数据治理核心措施, 数据治理关键行动)\n- 检索目录: corpus/.fixtures/E7_filename_misleading\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `数据治理方案`: 0 份\n- ZERO `2026Q1 核心举措`: 0 份\n- ZERO `数据治理核心措施`: 0 份\n- ZERO `数据治理关键行动`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
+      "content": "# 检索结果  (level=L1, scope=projects, terms=2026Q1数据治理方案, 数据治理核心举措, 数据治理关键行动)\n- 检索目录: corpus/.fixtures/E7_filename_misleading\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `2026Q1数据治理方案`: 0 份\n- ZERO `数据治理核心举措`: 0 份\n- ZERO `数据治理关键行动`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
     {
       "role": "assistant",
-      "content": "**【轮次状态段 N=2】**\n- 轮次号:2\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征（未变）\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"2026年第一季度\", \"数据治理关键行动\", \"数据治理核心措施\"]\n- 上轮检索词:[\"数据治理方案\", \"2026Q1 核心举措\", \"数据治理核心措施\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:将\"2026Q1\"扩展为更宽泛的\"2026年第一季度\"，以提升匹配度；\"方案\"替换为更通用的\"数据治理\"，覆盖更多文件名场景\n- 本轮决策:继续 ripgrep\n\n\n",
+      "content": "**【轮次状态段 N=2】**\n- 轮次号:2\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"数据治理方案\", \"数据治理关键行动\"]\n- 上轮检索词:[\"2026Q1数据治理方案\", \"数据治理核心举措\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:从泛化主题词\"2026Q1数据治理方案\"收窄到更宽泛的\"数据治理\",可命中更多相关文件\n- 本轮决策:继续 ripgrep\n\n\n",
       "tool_calls": [
         {
           "type": "function",
-          "id": "aAMKjdHIjnOOcfHQgoJdLHGBYwi6ofWh",
+          "id": "zf6M4oyGMwtU92jnJTn5AsV0NXPURNnY",
           "function": {
             "name": "search",
-            "arguments": "{\"terms\":[\"数据治理\",\"2026年第一季度\",\"数据治理关键行动\",\"数据治理核心措施\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+            "arguments": "{\"terms\":[\"数据治理\",\"数据治理方案\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
           }
         }
       ]
     },
     {
       "role": "tool",
-      "tool_call_id": "aAMKjdHIjnOOcfHQgoJdLHGBYwi6ofWh",
+      "tool_call_id": "zf6M4oyGMwtU92jnJTn5AsV0NXPURNnY",
       "name": "search",
-      "content": "# 检索结果  (level=L1, scope=projects, terms=数据治理, 2026年第一季度, 数据治理关键行动, 数据治理核心措施)\n- 检索目录: corpus/.fixtures/E7_filename_misleading\n- 命中文件总数: 1 (内容 0 + 仅文件名 1)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,1 份)\n- corpus/.fixtures/E7_filename_misleading/方案-数据治理-2026Q1.md\n\n## 三、逐词命中数\n- ZERO `数据治理`: 0 份\n- ZERO `2026年第一季度`: 0 份\n- ZERO `数据治理关键行动`: 0 份\n- ZERO `数据治理核心措施`: 0 份"
+      "content": "# 检索结果  (level=L1, scope=projects, terms=数据治理, 数据治理方案, 数据治理关键行动)\n- 检索目录: corpus/.fixtures/E7_filename_misleading\n- 命中文件总数: 1 (内容 0 + 仅文件名 1)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,1 份)\n- corpus/.fixtures/E7_filename_misleading/方案-数据治理-2026Q1.md\n\n## 三、逐词命中数\n- ZERO `数据治理`: 0 份\n- ZERO `数据治理方案`: 0 份\n- ZERO `数据治理关键行动`: 0 份"
     },
     {
       "role": "assistant",
-      "content": "**【轮次状态段 N=3】**\n- 轮次号:3\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征（未变）\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"2026年第一季度\", \"关键行动\", \"核心措施\"]\n- 上轮检索词:[\"数据治理\", \"2026年第一季度\", \"数据治理关键行动\", \"数据治理核心措施\"]\n- 变化类型判定:Yes\n- 判定依据:将\"数据治理关键行动/核心措施\"收窄为更基础的\"关键行动\"与\"核心措施\"，以提升匹配度；移除冗余词，聚焦核心关键词\n- 本轮决策:继续 ripgrep\n\n\n\n",
+      "content": "**【轮次状态段 N=3】**\n- 轮次号:3\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理方案\", \"数据治理关键行动\"]\n- 上轮检索词:[\"数据治理\", \"数据治理方案\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:从泛化主题词\"数据治理\"收窄到更具体的\"数据治理方案\",可命中项目级文件\n- 本轮决策:继续 ripgrep\n\n\n\n",
       "tool_calls": [
         {
           "type": "function",
-          "id": "WD89k8ceFA1Rma4BIzkwrDFIzUipiwnQ",
+          "id": "ZMOHiwTMcWOyUY65IhJFJE2XGrOD4Ak7",
           "function": {
             "name": "search",
-            "arguments": "{\"terms\":[\"数据治理\",\"2026年第一季度\",\"关键行动\",\"核心措施\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+            "arguments": "{\"terms\":[\"数据治理方案\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
           }
         }
       ]
     },
     {
       "role": "tool",
-      "tool_call_id": "WD89k8ceFA1Rma4BIzkwrDFIzUipiwnQ",
+      "tool_call_id": "ZMOHiwTMcWOyUY65IhJFJE2XGrOD4Ak7",
       "name": "search",
-      "content": "# 检索结果  (level=L1, scope=projects, terms=数据治理, 2026年第一季度, 关键行动, 核心措施)\n- 检索目录: corpus/.fixtures/E7_filename_misleading\n- 命中文件总数: 1 (内容 0 + 仅文件名 1)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,1 份)\n- corpus/.fixtures/E7_filename_misleading/方案-数据治理-2026Q1.md\n\n## 三、逐词命中数\n- ZERO `数据治理`: 0 份\n- ZERO `2026年第一季度`: 0 份\n- ZERO `关键行动`: 0 份\n- ZERO `核心措施`: 0 份"
+      "content": "# 检索结果  (level=L1, scope=projects, terms=数据治理方案, 数据治理关键行动)\n- 检索目录: corpus/.fixtures/E7_filename_misleading\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `数据治理方案`: 0 份\n- ZERO `数据治理关键行动`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
     {
       "role": "assistant",
-      "content": "**【轮次状态段 N=4】**\n- 轮次号:4\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征（未变）\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"2026年第一季度\"]\n- 上轮检索词:[\"数据治理\", \"2026年第一季度\", \"关键行动\", \"核心措施\"]\n- 变化类型判定:Yes\n- 判定依据:收窄至最基础的\"数据治理\"与\"2026年第一季度\"，以覆盖更广范围；移除高置信度但无命中的关键词，避免无效迭代\n- 本轮决策:继续 ripgrep\n\n\n",
-      "tool_calls": [
-        {
-          "type": "function",
-          "id": "xe2TKRkfmT9rtKl2n62gEkAGYwTWADhU",
-          "function": {
-            "name": "search",
-            "arguments": "{\"terms\":[\"数据治理\",\"2026年第一季度\"],\"scope\":\"projects\",\"level\":\"L1\"}"
-          }
-        }
-      ]
+      "content": "**【轮次状态段 N=4】**\n- 轮次号:4\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"关键行动\"]\n- 上轮检索词:[\"数据治理方案\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:从\"数据治理方案\"收窄到更宽泛的\"数据治理\",并加入\"关键行动\"作为补充关键词,以覆盖可能存在的文件名或内容\n- 本轮决策:继续 ripgrep\n\n\n\n"
     },
     {
       "role": "assistant",
-      "content": "<tool_call>\n{\"name\": \"search\", \"arguments\": {\"terms\": [\"数据治理\", \"2026年第一季度\"], \"scope\": \"projects\", \"level\": \"L1\"}}\n</tool_call>"
+      "content": "<tool_call>\n{\"name\": \"search\", \"arguments\": {\"terms\": [\"数据治理\", \"关键行动\"], \"scope\": \"projects\", \"level\": \"L1\"}}\n</tool_call>"
     }
   ],
   "tool_calls": [
@@ -108,9 +98,8 @@
       "tool": "search",
       "args": {
         "terms": [
-          "数据治理方案",
-          "2026Q1 核心举措",
-          "数据治理核心措施",
+          "2026Q1数据治理方案",
+          "数据治理核心举措",
           "数据治理关键行动"
         ],
         "scope": "projects",
@@ -120,21 +109,19 @@
       "level": "L1",
       "scope": "projects",
       "terms": [
-        "数据治理方案",
-        "2026Q1 核心举措",
-        "数据治理核心措施",
+        "2026Q1数据治理方案",
+        "数据治理核心举措",
         "数据治理关键行动"
       ],
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 3.408,
+      "elapsed_s": 3.22,
       "content_files": [],
       "filename_files": [],
       "per_term": {
-        "数据治理方案": 0,
-        "2026Q1 核心举措": 0,
-        "数据治理核心措施": 0,
+        "2026Q1数据治理方案": 0,
+        "数据治理核心举措": 0,
         "数据治理关键行动": 0
       }
     },
@@ -144,9 +131,8 @@
       "args": {
         "terms": [
           "数据治理",
-          "2026年第一季度",
-          "数据治理关键行动",
-          "数据治理核心措施"
+          "数据治理方案",
+          "数据治理关键行动"
         ],
         "scope": "projects",
         "level": "L1"
@@ -156,25 +142,23 @@
       "scope": "projects",
       "terms": [
         "数据治理",
-        "2026年第一季度",
-        "数据治理关键行动",
-        "数据治理核心措施"
+        "数据治理方案",
+        "数据治理关键行动"
       ],
       "hit_count": 1,
       "files": [
         "corpus/.fixtures/E7_filename_misleading/方案-数据治理-2026Q1.md"
       ],
       "error": null,
-      "elapsed_s": 7.946,
+      "elapsed_s": 6.883,
       "content_files": [],
       "filename_files": [
         "corpus/.fixtures/E7_filename_misleading/方案-数据治理-2026Q1.md"
       ],
       "per_term": {
         "数据治理": 0,
-        "2026年第一季度": 0,
-        "数据治理关键行动": 0,
-        "数据治理核心措施": 0
+        "数据治理方案": 0,
+        "数据治理关键行动": 0
       }
     },
     {
@@ -182,10 +166,8 @@
       "tool": "search",
       "args": {
         "terms": [
-          "数据治理",
-          "2026年第一季度",
-          "关键行动",
-          "核心措施"
+          "数据治理方案",
+          "数据治理关键行动"
         ],
         "scope": "projects",
         "level": "L1"
@@ -194,38 +176,30 @@
       "level": "L1",
       "scope": "projects",
       "terms": [
-        "数据治理",
-        "2026年第一季度",
-        "关键行动",
-        "核心措施"
+        "数据治理方案",
+        "数据治理关键行动"
       ],
-      "hit_count": 1,
-      "files": [
-        "corpus/.fixtures/E7_filename_misleading/方案-数据治理-2026Q1.md"
-      ],
+      "hit_count": 0,
+      "files": [],
       "error": null,
-      "elapsed_s": 12.157,
+      "elapsed_s": 10.185,
       "content_files": [],
-      "filename_files": [
-        "corpus/.fixtures/E7_filename_misleading/方案-数据治理-2026Q1.md"
-      ],
+      "filename_files": [],
       "per_term": {
-        "数据治理": 0,
-        "2026年第一季度": 0,
-        "关键行动": 0,
-        "核心措施": 0
+        "数据治理方案": 0,
+        "数据治理关键行动": 0
       }
     }
   ],
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 3.408,
+      "latency_s": 3.22,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 18764,
-      "completion_tokens": 216,
-      "total_tokens": 18980,
+      "completion_tokens": 195,
+      "total_tokens": 18959,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -233,12 +207,12 @@
     },
     {
       "ok": true,
-      "latency_s": 4.359,
+      "latency_s": 3.521,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 19211,
-      "completion_tokens": 268,
-      "total_tokens": 19479,
+      "prompt_tokens": 19171,
+      "completion_tokens": 217,
+      "total_tokens": 19388,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -246,12 +220,12 @@
     },
     {
       "ok": true,
-      "latency_s": 4.036,
+      "latency_s": 3.153,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 19683,
-      "completion_tokens": 248,
-      "total_tokens": 19931,
+      "prompt_tokens": 19567,
+      "completion_tokens": 193,
+      "total_tokens": 19760,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -259,12 +233,12 @@
     },
     {
       "ok": true,
-      "latency_s": 3.799,
+      "latency_s": 3.199,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 20130,
-      "completion_tokens": 229,
-      "total_tokens": 20359,
+      "prompt_tokens": 19942,
+      "completion_tokens": 194,
+      "total_tokens": 20136,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -272,12 +246,12 @@
     },
     {
       "ok": true,
-      "latency_s": 1.304,
+      "latency_s": 1.178,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 19872,
-      "completion_tokens": 41,
-      "total_tokens": 19913,
+      "prompt_tokens": 19653,
+      "completion_tokens": 37,
+      "total_tokens": 19690,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "stop",
@@ -287,24 +261,24 @@
   ],
   "raw_responses": [
     {
-      "id": "chatcmpl-6o8cmyvgbe3nmj046xc5qq",
+      "id": "chatcmpl-ijoiehqaohwu8czwu22c",
       "object": "chat.completion",
-      "created": 1788397415,
+      "created": 1788412210,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "**【轮次状态段 N=1】**\n- 轮次号:1\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理方案\", \"2026Q1 核心举措\", \"数据治理核心措施\", \"数据治理关键行动\"]\n- 上轮检索词:(本次为第 1 轮)\n- 变化类型判定:(首轮,无判定)\n- 判定依据:(首轮,无判定)\n- 本轮决策:继续 ripgrep\n\n",
+            "content": "**【轮次状态段 N=1】**\n- 轮次号:1\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"2026Q1数据治理方案\", \"数据治理核心举措\", \"数据治理关键行动\"]\n- 上轮检索词:(本次为第 1 轮)\n- 变化类型判定:(首轮,无判定)\n- 判定依据:(首轮,无判定)\n- 本轮决策:继续 ripgrep\n\n",
             "reasoning_content": "",
             "tool_calls": [
               {
                 "type": "function",
-                "id": "MgFre3lFBJO6jphWriVYloIY3Rx9enmV",
+                "id": "L6OlsDraYjIakyBzhzQsyWh2J8d2CWV8",
                 "function": {
                   "name": "search",
-                  "arguments": "{\"terms\":[\"数据治理方案\",\"2026Q1 核心举措\",\"数据治理核心措施\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+                  "arguments": "{\"terms\":[\"2026Q1数据治理方案\",\"数据治理核心举措\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
                 }
               }
             ]
@@ -315,8 +289,8 @@
       ],
       "usage": {
         "prompt_tokens": 18764,
-        "completion_tokens": 216,
-        "total_tokens": 18980,
+        "completion_tokens": 195,
+        "total_tokens": 18959,
         "completion_tokens_details": {
           "reasoning_tokens": 0
         }
@@ -325,24 +299,24 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     },
     {
-      "id": "chatcmpl-rmhipzebwhd77r15qxl3rc",
+      "id": "chatcmpl-8qk92ju09k215qd6c8ptb9",
       "object": "chat.completion",
-      "created": 1788397419,
+      "created": 1788412213,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "**【轮次状态段 N=2】**\n- 轮次号:2\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征（未变）\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"2026年第一季度\", \"数据治理关键行动\", \"数据治理核心措施\"]\n- 上轮检索词:[\"数据治理方案\", \"2026Q1 核心举措\", \"数据治理核心措施\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:将\"2026Q1\"扩展为更宽泛的\"2026年第一季度\"，以提升匹配度；\"方案\"替换为更通用的\"数据治理\"，覆盖更多文件名场景\n- 本轮决策:继续 ripgrep\n\n\n",
+            "content": "**【轮次状态段 N=2】**\n- 轮次号:2\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"数据治理方案\", \"数据治理关键行动\"]\n- 上轮检索词:[\"2026Q1数据治理方案\", \"数据治理核心举措\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:从泛化主题词\"2026Q1数据治理方案\"收窄到更宽泛的\"数据治理\",可命中更多相关文件\n- 本轮决策:继续 ripgrep\n\n\n",
             "reasoning_content": "",
             "tool_calls": [
               {
                 "type": "function",
-                "id": "aAMKjdHIjnOOcfHQgoJdLHGBYwi6ofWh",
+                "id": "zf6M4oyGMwtU92jnJTn5AsV0NXPURNnY",
                 "function": {
                   "name": "search",
-                  "arguments": "{\"terms\":[\"数据治理\",\"2026年第一季度\",\"数据治理关键行动\",\"数据治理核心措施\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+                  "arguments": "{\"terms\":[\"数据治理\",\"数据治理方案\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
                 }
               }
             ]
@@ -352,9 +326,9 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 19211,
-        "completion_tokens": 268,
-        "total_tokens": 19479,
+        "prompt_tokens": 19171,
+        "completion_tokens": 217,
+        "total_tokens": 19388,
         "completion_tokens_details": {
           "reasoning_tokens": 0
         }
@@ -363,24 +337,24 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     },
     {
-      "id": "chatcmpl-9fetva1545akfa1cqw9ki",
+      "id": "chatcmpl-s1jwa3hl8vd7wok7rhtom",
       "object": "chat.completion",
-      "created": 1788397423,
+      "created": 1788412217,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "**【轮次状态段 N=3】**\n- 轮次号:3\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征（未变）\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"2026年第一季度\", \"关键行动\", \"核心措施\"]\n- 上轮检索词:[\"数据治理\", \"2026年第一季度\", \"数据治理关键行动\", \"数据治理核心措施\"]\n- 变化类型判定:Yes\n- 判定依据:将\"数据治理关键行动/核心措施\"收窄为更基础的\"关键行动\"与\"核心措施\"，以提升匹配度；移除冗余词，聚焦核心关键词\n- 本轮决策:继续 ripgrep\n\n\n\n",
+            "content": "**【轮次状态段 N=3】**\n- 轮次号:3\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理方案\", \"数据治理关键行动\"]\n- 上轮检索词:[\"数据治理\", \"数据治理方案\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:从泛化主题词\"数据治理\"收窄到更具体的\"数据治理方案\",可命中项目级文件\n- 本轮决策:继续 ripgrep\n\n\n\n",
             "reasoning_content": "",
             "tool_calls": [
               {
                 "type": "function",
-                "id": "WD89k8ceFA1Rma4BIzkwrDFIzUipiwnQ",
+                "id": "ZMOHiwTMcWOyUY65IhJFJE2XGrOD4Ak7",
                 "function": {
                   "name": "search",
-                  "arguments": "{\"terms\":[\"数据治理\",\"2026年第一季度\",\"关键行动\",\"核心措施\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+                  "arguments": "{\"terms\":[\"数据治理方案\",\"数据治理关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
                 }
               }
             ]
@@ -390,9 +364,9 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 19683,
-        "completion_tokens": 248,
-        "total_tokens": 19931,
+        "prompt_tokens": 19567,
+        "completion_tokens": 193,
+        "total_tokens": 19760,
         "completion_tokens_details": {
           "reasoning_tokens": 0
         }
@@ -401,24 +375,24 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     },
     {
-      "id": "chatcmpl-s41fqsz6j79y06bh0xwvp",
+      "id": "chatcmpl-zm5luaulezswg6tfh4rh0m",
       "object": "chat.completion",
-      "created": 1788397428,
+      "created": 1788412220,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "**【轮次状态段 N=4】**\n- 轮次号:4\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"2026Q1\" 关键词触发，问题指向明确，符合单点定位特征（未变）\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"2026年第一季度\"]\n- 上轮检索词:[\"数据治理\", \"2026年第一季度\", \"关键行动\", \"核心措施\"]\n- 变化类型判定:Yes\n- 判定依据:收窄至最基础的\"数据治理\"与\"2026年第一季度\"，以覆盖更广范围；移除高置信度但无命中的关键词，避免无效迭代\n- 本轮决策:继续 ripgrep\n\n\n",
+            "content": "**【轮次状态段 N=4】**\n- 轮次号:4\n- 检索行为:单点定位\n- 行为判定依据:\"核心举措\" + \"那个 / 什么\" 触发,无指向词\n- 默认 scope:corpus/01-projects/\n- 本轮检索词:[\"数据治理\", \"关键行动\"]\n- 上轮检索词:[\"数据治理方案\", \"数据治理关键行动\"]\n- 变化类型判定:Yes\n- 判定依据:从\"数据治理方案\"收窄到更宽泛的\"数据治理\",并加入\"关键行动\"作为补充关键词,以覆盖可能存在的文件名或内容\n- 本轮决策:继续 ripgrep\n\n\n\n",
             "reasoning_content": "",
             "tool_calls": [
               {
                 "type": "function",
-                "id": "xe2TKRkfmT9rtKl2n62gEkAGYwTWADhU",
+                "id": "LbFw7M0EDpy0c1lqxAhbWCnk6kTmvFZw",
                 "function": {
                   "name": "search",
-                  "arguments": "{\"terms\":[\"数据治理\",\"2026年第一季度\"],\"scope\":\"projects\",\"level\":\"L1\"}"
+                  "arguments": "{\"terms\":[\"数据治理\",\"关键行动\"],\"scope\":\"projects\",\"level\":\"L1\"}"
                 }
               }
             ]
@@ -428,9 +402,9 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 20130,
-        "completion_tokens": 229,
-        "total_tokens": 20359,
+        "prompt_tokens": 19942,
+        "completion_tokens": 194,
+        "total_tokens": 20136,
         "completion_tokens_details": {
           "reasoning_tokens": 0
         }
@@ -439,16 +413,16 @@
       "system_fingerprint": "qwen3-4b-instruct-2507"
     },
     {
-      "id": "chatcmpl-0b55e2geog59abzlcv5y1in",
+      "id": "chatcmpl-nqz8hj086ic3f4ont89nm",
       "object": "chat.completion",
-      "created": 1788397431,
+      "created": 1788412223,
       "model": "qwen3-4b-instruct-2507",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "<tool_call>\n{\"name\": \"search\", \"arguments\": {\"terms\": [\"数据治理\", \"2026年第一季度\"], \"scope\": \"projects\", \"level\": \"L1\"}}\n</tool_call>",
+            "content": "<tool_call>\n{\"name\": \"search\", \"arguments\": {\"terms\": [\"数据治理\", \"关键行动\"], \"scope\": \"projects\", \"level\": \"L1\"}}\n</tool_call>",
             "reasoning_content": "",
             "tool_calls": []
           },
@@ -457,9 +431,9 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 19872,
-        "completion_tokens": 41,
-        "total_tokens": 19913,
+        "prompt_tokens": 19653,
+        "completion_tokens": 37,
+        "total_tokens": 19690,
         "completion_tokens_details": {
           "reasoning_tokens": 0
         }
@@ -473,16 +447,16 @@
     "reason": "round_cap",
     "detail": "超 3 轮检索上限"
   },
-  "final_answer": "<tool_call>\n{\"name\": \"search\", \"arguments\": {\"terms\": [\"数据治理\", \"2026年第一季度\"], \"scope\": \"projects\", \"level\": \"L1\"}}\n</tool_call>",
+  "final_answer": "<tool_call>\n{\"name\": \"search\", \"arguments\": {\"terms\": [\"数据治理\", \"关键行动\"], \"scope\": \"projects\", \"level\": \"L1\"}}\n</tool_call>",
   "totals": {
     "tool_calls": 3,
     "rounds": 3,
     "continuation_nudges": 0,
     "cap_final_turn": true,
     "api_calls": 5,
-    "wall_s": 17.436,
-    "prompt_tokens": 97660,
-    "completion_tokens": 1002
+    "wall_s": 14.678,
+    "prompt_tokens": 97097,
+    "completion_tokens": 836
   },
   "cap_final_turn": true,
   "expect": {

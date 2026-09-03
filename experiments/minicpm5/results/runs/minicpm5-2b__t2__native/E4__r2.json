@@ -8,7 +8,7 @@
     "qid": "E4",
     "prompt": "产品规划季度评审的纪要在哪,讨论了什么?",
     "fixture": "E4_stub",
-    "started_at": "2026-09-03T12:02:29",
+    "started_at": "2026-09-03T13:26:01",
     "repeat_idx": 2,
     "extra_body": {
       "reasoning_effort": "none"
@@ -27,31 +27,10 @@
     },
     {
       "role": "assistant",
-      "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[产品规划季度评审,纪要]\n- level:L1\n- 上轮命中数:0\n\n我将检索产品规划季度评审相关内容。\n",
+      "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[产品规划季度评审,纪要]\n- level:L1\n- 上轮命中数:0\n\n",
       "tool_calls": [
         {
-          "id": "call_8b81661577174d14bb324e02",
-          "index": 0,
-          "type": "function",
-          "function": {
-            "name": "search",
-            "arguments": "{\"level\": \"L1\", \"scope\": \"projects\", \"terms\": [\"产品规划季度评审,纪要\"]}"
-          }
-        }
-      ]
-    },
-    {
-      "role": "tool",
-      "tool_call_id": "call_8b81661577174d14bb324e02",
-      "name": "search",
-      "content": "# 检索结果  (level=L1, scope=projects, terms=产品规划季度评审,纪要)\n- 检索目录: corpus/.fixtures/E4_stub\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `产品规划季度评审,纪要`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
-    },
-    {
-      "role": "assistant",
-      "content": "我将扩大检索范围，尝试在其他目录中查找相关内容。\n\n",
-      "tool_calls": [
-        {
-          "id": "call_b65fcb8129094c82ac4d0a1c",
+          "id": "call_0959c3006c1f4cefb615fc79",
           "index": 0,
           "type": "function",
           "function": {
@@ -63,49 +42,59 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "call_b65fcb8129094c82ac4d0a1c",
+      "tool_call_id": "call_0959c3006c1f4cefb615fc79",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=all, terms=产品规划季度评审,纪要)\n- 检索目录: corpus/.fixtures/E4_stub\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `产品规划季度评审,纪要`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
     {
       "role": "assistant",
-      "content": "我将尝试更宽泛的检索词，搜索\"季度评审\"相关内容。\n\n\n",
+      "content": "我先尝试用更宽泛的检索词再查一次。\n",
       "tool_calls": [
         {
-          "id": "call_1c1f5c04cfe24d199e59dc9a",
+          "id": "call_405835206f5e4c30a535a903",
           "index": 0,
           "type": "function",
           "function": {
             "name": "search",
-            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"季度评审\"]}"
+            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"产品规划,季度评审\"]}"
           }
         }
       ]
     },
     {
       "role": "tool",
-      "tool_call_id": "call_1c1f5c04cfe24d199e59dc9a",
+      "tool_call_id": "call_405835206f5e4c30a535a903",
       "name": "search",
-      "content": "# 检索结果  (level=L1, scope=all, terms=季度评审)\n- 检索目录: corpus/.fixtures/E4_stub\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `季度评审`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
+      "content": "# 检索结果  (level=L1, scope=all, terms=产品规划,季度评审)\n- 检索目录: corpus/.fixtures/E4_stub\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `产品规划,季度评审`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
     {
       "role": "assistant",
-      "content": "我将尝试在 areas 目录中搜索\"产品规划\"相关内容。\n\n\n",
+      "content": "我继续尝试更宽泛的检索词。\n\n",
       "tool_calls": [
         {
-          "id": "call_81f224ff84094cb0909e59d1",
+          "id": "call_03529c20f1e44867bb461aeb",
           "index": 0,
           "type": "function",
           "function": {
             "name": "search",
-            "arguments": "{\"level\": \"L1\", \"scope\": \"areas\", \"terms\": [\"产品规划\"]}"
+            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"产品规划\"]}"
           }
         }
       ]
     },
     {
+      "role": "tool",
+      "tool_call_id": "call_03529c20f1e44867bb461aeb",
+      "name": "search",
+      "content": "# 检索结果  (level=L1, scope=all, terms=产品规划)\n- 检索目录: corpus/.fixtures/E4_stub\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `产品规划`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
+    },
+    {
       "role": "assistant",
-      "content": "我将尝试在 areas 目录中搜索\"产品规划\"相关内容。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">areas name=\"terms\">['产品规划']"
+      "content": "我继续尝试更宽泛的检索词。\n\n\n"
+    },
+    {
+      "role": "assistant",
+      "content": "我继续尝试更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['季度评审']"
     }
   ],
   "tool_calls": [
@@ -114,21 +103,21 @@
       "tool": "search",
       "args": {
         "level": "L1",
-        "scope": "projects",
+        "scope": "all",
         "terms": [
           "产品规划季度评审,纪要"
         ]
       },
       "round": 1,
       "level": "L1",
-      "scope": "projects",
+      "scope": "all",
       "terms": [
         "产品规划季度评审,纪要"
       ],
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 3.165,
+      "elapsed_s": 6.314,
       "content_files": [],
       "filename_files": [],
       "per_term": {
@@ -142,23 +131,23 @@
         "level": "L1",
         "scope": "all",
         "terms": [
-          "产品规划季度评审,纪要"
+          "产品规划,季度评审"
         ]
       },
       "round": 2,
       "level": "L1",
       "scope": "all",
       "terms": [
-        "产品规划季度评审,纪要"
+        "产品规划,季度评审"
       ],
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 6.409,
+      "elapsed_s": 9.529,
       "content_files": [],
       "filename_files": [],
       "per_term": {
-        "产品规划季度评审,纪要": 0
+        "产品规划,季度评审": 0
       }
     },
     {
@@ -168,35 +157,35 @@
         "level": "L1",
         "scope": "all",
         "terms": [
-          "季度评审"
+          "产品规划"
         ]
       },
       "round": 3,
       "level": "L1",
       "scope": "all",
       "terms": [
-        "季度评审"
+        "产品规划"
       ],
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 10.007,
+      "elapsed_s": 13.601,
       "content_files": [],
       "filename_files": [],
       "per_term": {
-        "季度评审": 0
+        "产品规划": 0
       }
     }
   ],
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 3.164,
+      "latency_s": 6.314,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1661,
-      "completion_tokens": 96,
-      "total_tokens": 1757,
+      "completion_tokens": 86,
+      "total_tokens": 1747,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -204,12 +193,12 @@
     },
     {
       "ok": true,
-      "latency_s": 3.152,
+      "latency_s": 3.128,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 1923,
-      "completion_tokens": 53,
-      "total_tokens": 1976,
+      "prompt_tokens": 1912,
+      "completion_tokens": 49,
+      "total_tokens": 1961,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -217,12 +206,12 @@
     },
     {
       "ok": true,
-      "latency_s": 3.512,
+      "latency_s": 3.983,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 2141,
-      "completion_tokens": 51,
-      "total_tokens": 2192,
+      "prompt_tokens": 2123,
+      "completion_tokens": 43,
+      "total_tokens": 2166,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -230,12 +219,12 @@
     },
     {
       "ok": true,
-      "latency_s": 4.013,
+      "latency_s": 4.871,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 2347,
-      "completion_tokens": 48,
-      "total_tokens": 2395,
+      "prompt_tokens": 2321,
+      "completion_tokens": 43,
+      "total_tokens": 2364,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -243,12 +232,12 @@
     },
     {
       "ok": true,
-      "latency_s": 3.916,
+      "latency_s": 3.908,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 1850,
-      "completion_tokens": 48,
-      "total_tokens": 1898,
+      "prompt_tokens": 1819,
+      "completion_tokens": 43,
+      "total_tokens": 1862,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "stop",
@@ -258,62 +247,20 @@
   ],
   "raw_responses": [
     {
-      "id": "ffffd489b7584fb29f54594f32bbeda4",
+      "id": "38d5156197eb45d8bf61c7a8fbcb619b",
       "object": "chat.completion",
-      "created": 1788408152,
+      "created": 1788413167,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[产品规划季度评审,纪要]\n- level:L1\n- 上轮命中数:0\n\n我将检索产品规划季度评审相关内容。\n",
+            "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[产品规划季度评审,纪要]\n- level:L1\n- 上轮命中数:0\n\n",
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_8b81661577174d14bb324e02",
-                "index": 0,
-                "type": "function",
-                "function": {
-                  "name": "search",
-                  "arguments": "{\"level\": \"L1\", \"scope\": \"projects\", \"terms\": [\"产品规划季度评审,纪要\"]}"
-                }
-              }
-            ]
-          },
-          "logprobs": null,
-          "finish_reason": "tool_calls",
-          "matched_stop": null
-        }
-      ],
-      "usage": {
-        "prompt_tokens": 1661,
-        "total_tokens": 1757,
-        "completion_tokens": 96,
-        "prompt_tokens_details": {
-          "cached_tokens": 1640
-        },
-        "reasoning_tokens": 0
-      },
-      "metadata": {
-        "weight_version": "default"
-      }
-    },
-    {
-      "id": "f2142fb425bc4df49b3169a24ec330d3",
-      "object": "chat.completion",
-      "created": 1788408155,
-      "model": "MiniCPM5-2B-0822",
-      "choices": [
-        {
-          "index": 0,
-          "message": {
-            "role": "assistant",
-            "content": "我将扩大检索范围，尝试在其他目录中查找相关内容。\n\n",
-            "reasoning_content": null,
-            "tool_calls": [
-              {
-                "id": "call_b65fcb8129094c82ac4d0a1c",
+                "id": "call_0959c3006c1f4cefb615fc79",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -329,11 +276,11 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 1923,
-        "total_tokens": 1976,
-        "completion_tokens": 53,
+        "prompt_tokens": 1661,
+        "total_tokens": 1747,
+        "completion_tokens": 86,
         "prompt_tokens_details": {
-          "cached_tokens": 1922
+          "cached_tokens": 1640
         },
         "reasoning_tokens": 0
       },
@@ -342,20 +289,104 @@
       }
     },
     {
-      "id": "97ade8757a394dfa8d05c3d378123510",
+      "id": "7065dcfeace24230a22c0f598e0185eb",
       "object": "chat.completion",
-      "created": 1788408159,
+      "created": 1788413171,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "我将尝试更宽泛的检索词，搜索\"季度评审\"相关内容。\n\n\n",
+            "content": "我先尝试用更宽泛的检索词再查一次。\n",
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_1c1f5c04cfe24d199e59dc9a",
+                "id": "call_405835206f5e4c30a535a903",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"产品规划,季度评审\"]}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "matched_stop": null
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1912,
+        "total_tokens": 1961,
+        "completion_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 1709
+        },
+        "reasoning_tokens": 0
+      },
+      "metadata": {
+        "weight_version": "default"
+      }
+    },
+    {
+      "id": "41140cacc4944f5380dc78202132cae2",
+      "object": "chat.completion",
+      "created": 1788413175,
+      "model": "MiniCPM5-2B-0822",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "我继续尝试更宽泛的检索词。\n\n",
+            "reasoning_content": null,
+            "tool_calls": [
+              {
+                "id": "call_03529c20f1e44867bb461aeb",
+                "index": 0,
+                "type": "function",
+                "function": {
+                  "name": "search",
+                  "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"产品规划\"]}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "matched_stop": null
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2123,
+        "total_tokens": 2166,
+        "completion_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 1640
+        },
+        "reasoning_tokens": 0
+      },
+      "metadata": {
+        "weight_version": "default"
+      }
+    },
+    {
+      "id": "1e6b52be8e9b46fe95973837dd6a46eb",
+      "object": "chat.completion",
+      "created": 1788413180,
+      "model": "MiniCPM5-2B-0822",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "我继续尝试更宽泛的检索词。\n\n\n",
+            "reasoning_content": null,
+            "tool_calls": [
+              {
+                "id": "call_6c43b751c6ab49a2b3fa95c9",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -371,11 +402,11 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 2141,
-        "total_tokens": 2192,
-        "completion_tokens": 51,
+        "prompt_tokens": 2321,
+        "total_tokens": 2364,
+        "completion_tokens": 43,
         "prompt_tokens_details": {
-          "cached_tokens": 1720
+          "cached_tokens": 1740
         },
         "reasoning_tokens": 0
       },
@@ -384,58 +415,16 @@
       }
     },
     {
-      "id": "dab6c449d09f48dc96c8c9104493c47c",
+      "id": "ba2f2527b8a742fdb5d21f727d6b3293",
       "object": "chat.completion",
-      "created": 1788408163,
+      "created": 1788413184,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "我将尝试在 areas 目录中搜索\"产品规划\"相关内容。\n\n\n",
-            "reasoning_content": null,
-            "tool_calls": [
-              {
-                "id": "call_81f224ff84094cb0909e59d1",
-                "index": 0,
-                "type": "function",
-                "function": {
-                  "name": "search",
-                  "arguments": "{\"level\": \"L1\", \"scope\": \"areas\", \"terms\": [\"产品规划\"]}"
-                }
-              }
-            ]
-          },
-          "logprobs": null,
-          "finish_reason": "tool_calls",
-          "matched_stop": null
-        }
-      ],
-      "usage": {
-        "prompt_tokens": 2347,
-        "total_tokens": 2395,
-        "completion_tokens": 48,
-        "prompt_tokens_details": {
-          "cached_tokens": 1709
-        },
-        "reasoning_tokens": 0
-      },
-      "metadata": {
-        "weight_version": "default"
-      }
-    },
-    {
-      "id": "c234ec9902344d25bb4436b172d8def2",
-      "object": "chat.completion",
-      "created": 1788408167,
-      "model": "MiniCPM5-2B-0822",
-      "choices": [
-        {
-          "index": 0,
-          "message": {
-            "role": "assistant",
-            "content": "我将尝试在 areas 目录中搜索\"产品规划\"相关内容。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">areas name=\"terms\">['产品规划']",
+            "content": "我继续尝试更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['季度评审']",
             "reasoning_content": null,
             "tool_calls": null
           },
@@ -445,9 +434,9 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 1850,
-        "total_tokens": 1898,
-        "completion_tokens": 48,
+        "prompt_tokens": 1819,
+        "total_tokens": 1862,
+        "completion_tokens": 43,
         "prompt_tokens_details": {
           "cached_tokens": 1116
         },
@@ -463,16 +452,16 @@
     "reason": "round_cap",
     "detail": "超 3 轮检索上限"
   },
-  "final_answer": "我将尝试在 areas 目录中搜索\"产品规划\"相关内容。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">areas name=\"terms\">['产品规划']",
+  "final_answer": "我继续尝试更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['季度评审']",
   "totals": {
     "tool_calls": 3,
     "rounds": 3,
     "continuation_nudges": 0,
     "cap_final_turn": true,
     "api_calls": 5,
-    "wall_s": 18.024,
-    "prompt_tokens": 9922,
-    "completion_tokens": 296
+    "wall_s": 22.463,
+    "prompt_tokens": 9836,
+    "completion_tokens": 264
   },
   "cap_final_turn": true,
   "expect": {

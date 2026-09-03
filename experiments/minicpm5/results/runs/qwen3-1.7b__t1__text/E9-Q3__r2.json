@@ -8,7 +8,7 @@
     "qid": "E9-Q3",
     "prompt": "为什么项目 B 选 Kingbase",
     "fixture": "E9_behavior",
-    "started_at": "2026-09-03T11:43:46",
+    "started_at": "2026-09-03T12:53:04",
     "repeat_idx": 2,
     "extra_body": {
       "reasoning_effort": "none"
@@ -30,7 +30,7 @@
   "api_calls": [
     {
       "ok": false,
-      "latency_s": 120.017,
+      "latency_s": 120.014,
       "retries": 0,
       "http_status": null,
       "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=1234): Read timed out. (read timeout=120.0)",
@@ -50,7 +50,7 @@
     "continuation_nudges": 0,
     "cap_final_turn": false,
     "api_calls": 1,
-    "wall_s": 120.017,
+    "wall_s": 120.014,
     "prompt_tokens": 0,
     "completion_tokens": 0
   },

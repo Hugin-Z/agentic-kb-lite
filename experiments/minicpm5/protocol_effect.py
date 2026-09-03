@@ -21,18 +21,29 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 
 
-def collect(model, tier):
+def collect(model=None, tier=None):
+    """R5 后扩容:凡是 native 与 text 两侧都齐的 (模型, 契约) 组合全部纳入。"""
     doc = load_cases()
     idx = case_index(doc)
     rows = []
-    for proto in ("native", "text"):
-        d = RESULTS / "runs" / ("%s__%s__%s" % (model, tier, proto))
-        for f in sorted(d.glob("*.json")):
-            rec = json.loads(io.open(f, encoding="utf-8").read())
-            r = score_run(rec, idx)
-            r["_raw"] = rec
-            rows.append(r)
-    return rows, doc
+    root = RESULTS / "runs"
+    pairs = set()
+    for d in root.iterdir():
+        if not d.is_dir() or "__" not in d.name:
+            continue
+        m, t, proto = d.name.split("__")
+        if (root / ("%s__%s__native" % (m, t))).is_dir() and            (root / ("%s__%s__text" % (m, t))).is_dir():
+            if (model is None or m == model) and (tier is None or t == tier):
+                pairs.add((m, t))
+    for m, t in sorted(pairs):
+        for proto in ("native", "text"):
+            for f in sorted((root / ("%s__%s__%s" % (m, t, proto))).glob("*.json")):
+                rec = json.loads(io.open(f, encoding="utf-8").read())
+                r = score_run(rec, idx)
+                r["_raw"] = rec
+                r["_set"] = (m, t, proto)      # 按 run set 目录键精确归属,别用 model_id 前缀猜
+                rows.append(r)
+    return rows, doc, sorted(pairs)
 
 
 def pct(a, b):
@@ -41,26 +52,41 @@ def pct(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="qwen2.5-7b")
-    ap.add_argument("--tier", default="t2")
+    ap.add_argument("--model", default=None)
+    ap.add_argument("--tier", default=None)
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
-    rows, doc = collect(a.model, a.tier)
+    rows, doc, pairs = collect(a.model, a.tier)
     if not rows:
         raise SystemExit("没有 run,先跑 run.py 的 native 与 text 两轮")
     dim = {c["id"]: c["dimension"] for c in doc["cases"]}
 
     L = ["# 附加实验:工具协议效应", "",
          "> DESIGN.md §3 修订 R1。**不进主表,不参与 H1–H3 判定。**",
-         "> 固定:模型 = `%s`,契约 = `%s`,temperature=0,每 case 重复 3 次。" % (a.model, a.tier),
+         "> 覆盖(R5 后扩容):" + "、".join("%s/%s" % p for p in pairs) + ";temperature=0,每 case 重复 3 次。",
          "> 唯一变量 = 工具协议 native / text。指标只看 `cited_expected_path` 与 `query_pass`。", ""]
 
     # 总览
     L += ["## 一、总览", "",
           "| 协议 | query 数 | cited_expected_path | query_pass |",
           "|---|---|---|---|"]
+    L[-2] = "| 模型 / 契约 / 协议 | query 数 | cited_expected_path | query_pass |"
     tot = {}
+    for m, t in pairs:
+        for proto in ("native", "text"):
+            rs = [r for r in rows if r["_set"] == (m, t, proto)]
+            cit = [r for r in rs if r["cited_expected_path"] is not None]
+            nc = sum(1 for r in cit if r["cited_expected_path"])
+            np2 = sum(1 for r in rs if r["query_pass"] is True)
+            L.append("| %s / %s / %s | %d | %d/%d (%s) | %d/%d (%s) |"
+                     % (m, t, proto, len(rs), nc, len(cit), pct(nc, len(cit)),
+                        np2, len(rs), pct(np2, len(rs))))
+    L.append("")
+    L.append("### 全体合计")
+    L.append("")
+    L.append("| 协议 | query 数 | cited_expected_path | query_pass |")
+    L.append("|---|---|---|---|")
     for proto in ("native", "text"):
         rs = [r for r in rows if r["protocol"] == proto]
         # cited 只在有 expected_files 的 query 上有定义

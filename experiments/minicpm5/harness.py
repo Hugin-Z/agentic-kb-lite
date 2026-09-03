@@ -57,6 +57,45 @@ _CITE_RE = re.compile(r"\[[^\]\n]*?:\d+")
 _REFUSE_RE = re.compile(r"未找到|没有找到|未命中|无法确认|不确定|未收录|无相关|没有相关")
 
 
+def sanitize_for_final_turn(messages):
+    """撞上限后补最终回合前,清掉「有 tool_calls 却没有对应 tool 回复」的残缺结构。
+
+    成因:上限是在「已追加带 tool_calls 的 assistant 消息、但工具还没执行完」时触发的。
+    一条 assistant 可能带多个 tool_calls 而只有前几个拿到了回复(批量执行到一半撞上限)。
+    OpenAI 兼容 API 对此的严格程度不一:LM Studio / modelbest 放行,DeepSeek 直接 400
+    `insufficient tool messages following tool_calls message`。
+
+    处理:只保留**已被应答**的 tool_call;一个都没应答就去掉 tool_calls 字段、保留 content;
+    content 也空则整条丢弃。不注入任何合成 tool 回复 —— 那等于给模型提示。
+    """
+    out = []
+    for i, m in enumerate(messages):
+        if m.get("role") != "assistant" or not m.get("tool_calls"):
+            out.append(m)
+            continue
+        answered = set()
+        for nxt in messages[i + 1:]:
+            if nxt.get("role") != "tool":
+                break
+            if nxt.get("tool_call_id"):
+                answered.add(nxt["tool_call_id"])
+        kept = [tc for tc in m["tool_calls"] if tc.get("id") in answered]
+        if len(kept) == len(m["tool_calls"]):
+            out.append(m)
+        elif kept:
+            m2 = dict(m)
+            m2["tool_calls"] = kept
+            out.append(m2)
+        else:
+            m2 = dict(m)
+            m2.pop("tool_calls", None)
+            if (m2.get("content") or "").strip():
+                out.append(m2)
+    # 丢掉开头就没有归属的孤儿 tool 消息(理论上不会出现,保险)
+    return [m for m in out
+            if not (m.get("role") == "tool" and not m.get("tool_call_id"))]
+
+
 def is_bare_state_block(content):
     """判断这段 content 是不是「仅状态段」——即模型写完状态段就停了,还没给答案。
 
@@ -602,8 +641,15 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
     # 状态段,模型根本没拿到出答案的机会。这里补一次请求:native 传 tools=None,
     # text 不再执行任何工具块;**不追加任何指导语**,契约里已经写了该怎么做。
     if rec["termination"]["reason"] in ("round_cap", "tool_cap"):
+        # 撞上限时循环是在「已追加带 tool_calls 的 assistant 消息、但还没执行工具」处 break 的,
+        # history 于是以「有 tool_calls 却无对应 tool 回复」结尾。OpenAI 兼容 API 对此的严格程度
+        # 不一:LM Studio / modelbest 放行,DeepSeek 直接 400
+        # (insufficient tool messages following tool_calls message)。
+        # 这里剥掉那条悬空的 tool_calls、保留模型说过的 content —— 那些调用本就没执行过,
+        # 不该留在 history 里。不注入合成 tool 回复(那等于给提示)。
+        final_msgs = sanitize_for_final_turn(messages)
         data, call_rec = chat(cfg["base_url"], cfg.get("api_key"), cfg["model_id"],
-                              messages, tools=None,
+                              final_msgs, tools=None,
                               timeout=max(10, MAX_WALL_SECONDS - elapsed() + 30),
                               extra=cfg.get("extra_body"))
         call_rec["seq"] = seq
@@ -614,7 +660,8 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
             rec["raw_responses"].append(data)
             m2 = (data.get("choices") or [{}])[0].get("message", {}) or {}
             c2 = m2.get("content") or ""
-            messages.append({"role": "assistant", "content": c2})
+            final_msgs.append({"role": "assistant", "content": c2})
+            messages = final_msgs
             rec["final_answer"] = c2
             rec["cap_final_turn"] = True
         else:

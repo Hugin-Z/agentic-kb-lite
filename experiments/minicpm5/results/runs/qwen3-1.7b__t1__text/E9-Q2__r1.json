@@ -8,7 +8,7 @@
     "qid": "E9-Q2",
     "prompt": "我以前哪些项目用过 PostGIS",
     "fixture": "E9_behavior",
-    "started_at": "2026-09-03T11:35:46",
+    "started_at": "2026-09-03T12:49:00",
     "repeat_idx": 1,
     "extra_body": {
       "reasoning_effort": "none"
@@ -30,7 +30,7 @@
   "api_calls": [
     {
       "ok": false,
-      "latency_s": 120.03,
+      "latency_s": 120.003,
       "retries": 0,
       "http_status": null,
       "error": "ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=1234): Read timed out. (read timeout=120.0)",
@@ -50,7 +50,7 @@
     "continuation_nudges": 0,
     "cap_final_turn": false,
     "api_calls": 1,
-    "wall_s": 120.03,
+    "wall_s": 120.003,
     "prompt_tokens": 0,
     "completion_tokens": 0
   },

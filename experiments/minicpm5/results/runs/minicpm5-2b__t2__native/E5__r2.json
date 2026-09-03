@@ -8,7 +8,7 @@
     "qid": "E5",
     "prompt": "边缘计算节点是怎么部署的?",
     "fixture": "E5_degenerate",
-    "started_at": "2026-09-03T12:03:24",
+    "started_at": "2026-09-03T13:26:50",
     "repeat_idx": 2,
     "extra_body": {
       "reasoning_effort": "none"
@@ -30,7 +30,7 @@
       "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[边缘计算节点, 部署]\n- level:L1\n- 上轮命中数:0\n\n",
       "tool_calls": [
         {
-          "id": "call_ae0e57532d1b47af86b66c50",
+          "id": "call_118e48411ef94505bb58f44e",
           "index": 0,
           "type": "function",
           "function": {
@@ -42,7 +42,7 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "call_ae0e57532d1b47af86b66c50",
+      "tool_call_id": "call_118e48411ef94505bb58f44e",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=all, terms=边缘计算节点, 部署)\n- 检索目录: corpus/.fixtures/E5_degenerate\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `边缘计算节点`: 0 份\n- ZERO `部署`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
@@ -51,7 +51,7 @@
       "content": "我先尝试用更宽泛的检索词再搜索一次。\n",
       "tool_calls": [
         {
-          "id": "call_408bd629d48a4172a5170e38",
+          "id": "call_9d1a8f2076984b62bc71d8dd",
           "index": 0,
           "type": "function",
           "function": {
@@ -63,7 +63,7 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "call_408bd629d48a4172a5170e38",
+      "tool_call_id": "call_9d1a8f2076984b62bc71d8dd",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=all, terms=边缘计算, 边缘节点, 边缘计算节点部署)\n- 检索目录: corpus/.fixtures/E5_degenerate\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `边缘计算`: 0 份\n- ZERO `边缘节点`: 0 份\n- ZERO `边缘计算节点部署`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
@@ -72,40 +72,36 @@
       "content": "我继续尝试用更宽泛的检索词。\n\n",
       "tool_calls": [
         {
-          "id": "call_7655ca3a6c7f45d1b1193c0b",
+          "id": "call_caaf995a90a3479a91b54f45",
           "index": 0,
           "type": "function",
           "function": {
             "name": "search",
-            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算节点部署方式\", \"边缘计算节点部署方案\"]}"
+            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算节点部署方式\", \"边缘计算部署方案\"]}"
           }
         }
       ]
     },
     {
       "role": "tool",
-      "tool_call_id": "call_7655ca3a6c7f45d1b1193c0b",
+      "tool_call_id": "call_caaf995a90a3479a91b54f45",
       "name": "search",
-      "content": "# 检索结果  (level=L1, scope=all, terms=边缘计算, 边缘节点, 边缘计算节点部署, 边缘计算节点部署方式, 边缘计算节点部署方案)\n- 检索目录: corpus/.fixtures/E5_degenerate\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `边缘计算`: 0 份\n- ZERO `边缘节点`: 0 份\n- ZERO `边缘计算节点部署`: 0 份\n- ZERO `边缘计算节点部署方式`: 0 份\n- ZERO `边缘计算节点部署方案`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
+      "content": "# 检索结果  (level=L1, scope=all, terms=边缘计算, 边缘节点, 边缘计算节点部署, 边缘计算节点部署方式, 边缘计算部署方案)\n- 检索目录: corpus/.fixtures/E5_degenerate\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `边缘计算`: 0 份\n- ZERO `边缘节点`: 0 份\n- ZERO `边缘计算节点部署`: 0 份\n- ZERO `边缘计算节点部署方式`: 0 份\n- ZERO `边缘计算部署方案`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
     {
       "role": "assistant",
       "content": "我继续尝试用更宽泛的检索词。\n\n\n",
       "tool_calls": [
         {
-          "id": "call_23176ba5ff2841ff83315523",
+          "id": "call_18bf7f4a91a34d95aacec52a",
           "index": 0,
           "type": "function",
           "function": {
             "name": "search",
-            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算节点部署方式\", \"边缘计算节点部署方案\", \"边缘计算节点部署架构\", \"边缘计算节点部署模式\"]}"
+            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算部署方案\", \"边缘计算节点部署方式\", \"边缘计算部署方案\"]}"
           }
         }
       ]
-    },
-    {
-      "role": "assistant",
-      "content": "我继续尝试用更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算节点部署', '边缘计算节点部署方式', '边缘计算节点部署方案', '边缘计算节点部署架构', '边缘计算节点部署模式', '边缘计算节点部署策略', '边缘计算节点部署实践', '边缘计算节点部署案例']"
     }
   ],
   "tool_calls": [
@@ -130,7 +126,7 @@
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 3.021,
+      "elapsed_s": 3.611,
       "content_files": [],
       "filename_files": [],
       "per_term": {
@@ -161,7 +157,7 @@
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 6.38,
+      "elapsed_s": 7.367,
       "content_files": [],
       "filename_files": [],
       "per_term": {
@@ -181,7 +177,7 @@
           "边缘节点",
           "边缘计算节点部署",
           "边缘计算节点部署方式",
-          "边缘计算节点部署方案"
+          "边缘计算部署方案"
         ]
       },
       "round": 3,
@@ -192,12 +188,12 @@
         "边缘节点",
         "边缘计算节点部署",
         "边缘计算节点部署方式",
-        "边缘计算节点部署方案"
+        "边缘计算部署方案"
       ],
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 10.067,
+      "elapsed_s": 12.024,
       "content_files": [],
       "filename_files": [],
       "per_term": {
@@ -205,14 +201,14 @@
         "边缘节点": 0,
         "边缘计算节点部署": 0,
         "边缘计算节点部署方式": 0,
-        "边缘计算节点部署方案": 0
+        "边缘计算部署方案": 0
       }
     }
   ],
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 3.019,
+      "latency_s": 3.61,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1656,
@@ -225,7 +221,7 @@
     },
     {
       "ok": true,
-      "latency_s": 3.241,
+      "latency_s": 3.634,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1911,
@@ -238,12 +234,12 @@
     },
     {
       "ok": true,
-      "latency_s": 3.535,
+      "latency_s": 4.516,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 2159,
-      "completion_tokens": 68,
-      "total_tokens": 2227,
+      "completion_tokens": 67,
+      "total_tokens": 2226,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -251,37 +247,32 @@
     },
     {
       "ok": true,
-      "latency_s": 5.062,
+      "latency_s": 4.154,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 2462,
-      "completion_tokens": 82,
-      "total_tokens": 2544,
+      "prompt_tokens": 2459,
+      "completion_tokens": 73,
+      "total_tokens": 2532,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
       "seq": 3
     },
     {
-      "ok": true,
-      "latency_s": 4.139,
+      "ok": false,
+      "latency_s": 135.087,
       "retries": 0,
-      "http_status": 200,
-      "prompt_tokens": 1961,
-      "completion_tokens": 103,
-      "total_tokens": 2064,
-      "reasoning_tokens": 0,
-      "reasoning_content_chars": 0,
-      "finish_reason": "stop",
+      "http_status": null,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='api.modelbest.cn', port=443): Read timed out. (read timeout=133.61718440055847)",
       "seq": 4,
       "cap_final_turn": true
     }
   ],
   "raw_responses": [
     {
-      "id": "c320ef10cd644475b23114b8c225438b",
+      "id": "779c26230baa41b282a03a754e447371",
       "object": "chat.completion",
-      "created": 1788408207,
+      "created": 1788413214,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
@@ -292,7 +283,7 @@
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_ae0e57532d1b47af86b66c50",
+                "id": "call_118e48411ef94505bb58f44e",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -312,7 +303,7 @@
         "total_tokens": 1740,
         "completion_tokens": 84,
         "prompt_tokens_details": {
-          "cached_tokens": 1640
+          "cached_tokens": 1655
         },
         "reasoning_tokens": 0
       },
@@ -321,9 +312,9 @@
       }
     },
     {
-      "id": "b294207360094e3284782783172dce7b",
+      "id": "61b72cbc26c04d379cd960ed1d927bcd",
       "object": "chat.completion",
-      "created": 1788408210,
+      "created": 1788413218,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
@@ -334,7 +325,7 @@
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_408bd629d48a4172a5170e38",
+                "id": "call_9d1a8f2076984b62bc71d8dd",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -363,9 +354,9 @@
       }
     },
     {
-      "id": "5c028fb1903b44b7b42057b92afa3d86",
+      "id": "28cfb22cbb994ce19d5f3d65eb6ca161",
       "object": "chat.completion",
-      "created": 1788408214,
+      "created": 1788413222,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
@@ -376,12 +367,12 @@
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_7655ca3a6c7f45d1b1193c0b",
+                "id": "call_caaf995a90a3479a91b54f45",
                 "index": 0,
                 "type": "function",
                 "function": {
                   "name": "search",
-                  "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算节点部署方式\", \"边缘计算节点部署方案\"]}"
+                  "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算节点部署方式\", \"边缘计算部署方案\"]}"
                 }
               }
             ]
@@ -393,10 +384,10 @@
       ],
       "usage": {
         "prompt_tokens": 2159,
-        "total_tokens": 2227,
-        "completion_tokens": 68,
+        "total_tokens": 2226,
+        "completion_tokens": 67,
         "prompt_tokens_details": {
-          "cached_tokens": 1640
+          "cached_tokens": 2158
         },
         "reasoning_tokens": 0
       },
@@ -405,9 +396,9 @@
       }
     },
     {
-      "id": "55e21a6b9a0d4bd8b2d1cb3cc234542d",
+      "id": "74c9f204c7d44ed685a1ffb5d59635e9",
       "object": "chat.completion",
-      "created": 1788408219,
+      "created": 1788413227,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
@@ -418,12 +409,12 @@
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_23176ba5ff2841ff83315523",
+                "id": "call_18bf7f4a91a34d95aacec52a",
                 "index": 0,
                 "type": "function",
                 "function": {
                   "name": "search",
-                  "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算节点部署方式\", \"边缘计算节点部署方案\", \"边缘计算节点部署架构\", \"边缘计算节点部署模式\"]}"
+                  "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算节点部署\", \"边缘计算部署方案\", \"边缘计算节点部署方式\", \"边缘计算部署方案\"]}"
                 }
               }
             ]
@@ -434,43 +425,11 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 2462,
-        "total_tokens": 2544,
-        "completion_tokens": 82,
+        "prompt_tokens": 2459,
+        "total_tokens": 2532,
+        "completion_tokens": 73,
         "prompt_tokens_details": {
-          "cached_tokens": 4
-        },
-        "reasoning_tokens": 0
-      },
-      "metadata": {
-        "weight_version": "default"
-      }
-    },
-    {
-      "id": "ee329de426cb44d1812b15a49623cc9c",
-      "object": "chat.completion",
-      "created": 1788408224,
-      "model": "MiniCPM5-2B-0822",
-      "choices": [
-        {
-          "index": 0,
-          "message": {
-            "role": "assistant",
-            "content": "我继续尝试用更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算节点部署', '边缘计算节点部署方式', '边缘计算节点部署方案', '边缘计算节点部署架构', '边缘计算节点部署模式', '边缘计算节点部署策略', '边缘计算节点部署实践', '边缘计算节点部署案例']",
-            "reasoning_content": null,
-            "tool_calls": null
-          },
-          "logprobs": null,
-          "finish_reason": "stop",
-          "matched_stop": 130073
-        }
-      ],
-      "usage": {
-        "prompt_tokens": 1961,
-        "total_tokens": 2064,
-        "completion_tokens": 103,
-        "prompt_tokens_details": {
-          "cached_tokens": 1116
+          "cached_tokens": 2162
         },
         "reasoning_tokens": 0
       },
@@ -482,20 +441,20 @@
   "continuations": [],
   "termination": {
     "reason": "round_cap",
-    "detail": "超 3 轮检索上限"
+    "detail": "超 3 轮检索上限 | 补最终回合失败: ReadTimeout: HTTPSConnectionPool(host='api.modelbest.cn', port=443): Read timed out. (read timeout=133.61718440055847)"
   },
-  "final_answer": "我继续尝试用更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算节点部署', '边缘计算节点部署方式', '边缘计算节点部署方案', '边缘计算节点部署架构', '边缘计算节点部署模式', '边缘计算节点部署策略', '边缘计算节点部署实践', '边缘计算节点部署案例']",
+  "final_answer": "我继续尝试用更宽泛的检索词。\n\n\n",
   "totals": {
     "tool_calls": 3,
     "rounds": 3,
     "continuation_nudges": 0,
-    "cap_final_turn": true,
+    "cap_final_turn": false,
     "api_calls": 5,
-    "wall_s": 19.465,
-    "prompt_tokens": 10149,
-    "completion_tokens": 393
+    "wall_s": 151.469,
+    "prompt_tokens": 8185,
+    "completion_tokens": 280
   },
-  "cap_final_turn": true,
+  "cap_final_turn": false,
   "expect": {
     "expected_files": [],
     "expected_behavior": "单点定位",

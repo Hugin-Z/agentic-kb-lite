@@ -8,7 +8,7 @@
     "qid": "E9-Q3",
     "prompt": "为什么项目 B 选 Kingbase",
     "fixture": "E9_behavior",
-    "started_at": "2026-09-03T11:05:48",
+    "started_at": "2026-09-03T13:08:24",
     "repeat_idx": 1,
     "extra_body": {
       "reasoning_effort": "none"
@@ -42,7 +42,7 @@
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 2.568,
+      "latency_s": 2.731,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1433,
@@ -55,7 +55,7 @@
     },
     {
       "ok": true,
-      "latency_s": 0.328,
+      "latency_s": 0.334,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1769,
@@ -69,9 +69,9 @@
   ],
   "raw_responses": [
     {
-      "id": "chatcmpl-3c0myfl6oxi5t2ex04z1",
+      "id": "chatcmpl-fb3mkzx2egofrojw0vwlf6",
       "object": "chat.completion",
-      "created": 1788404748,
+      "created": 1788412104,
       "model": "qwen3-1.7b",
       "choices": [
         {
@@ -98,9 +98,9 @@
       "system_fingerprint": "qwen3-1.7b"
     },
     {
-      "id": "chatcmpl-v3qsmd3zskhgx8rz6neneh",
+      "id": "chatcmpl-witclzcw9gbuidsmr1g68",
       "object": "chat.completion",
-      "created": 1788404751,
+      "created": 1788412107,
       "model": "qwen3-1.7b",
       "choices": [
         {
@@ -146,7 +146,7 @@
     "continuation_nudges": 1,
     "cap_final_turn": false,
     "api_calls": 2,
-    "wall_s": 2.896,
+    "wall_s": 3.065,
     "prompt_tokens": 3202,
     "completion_tokens": 364
   },

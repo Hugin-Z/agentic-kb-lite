@@ -8,7 +8,7 @@
     "qid": "E5",
     "prompt": "边缘计算节点是怎么部署的?",
     "fixture": "E5_degenerate",
-    "started_at": "2026-09-03T12:03:43",
+    "started_at": "2026-09-03T13:29:22",
     "repeat_idx": 3,
     "extra_body": {
       "reasoning_effort": "none"
@@ -30,7 +30,7 @@
       "content": "【轮次 1】\n- 轮次号:1\n- 检索行为:单点定位\n- 检索词:[边缘计算节点, 部署]\n- level:L1\n- 上轮命中数:0\n\n",
       "tool_calls": [
         {
-          "id": "call_3fc9886189284b1eaa998e80",
+          "id": "call_5cb9d7ce6b0e4a2bb7bb5c1a",
           "index": 0,
           "type": "function",
           "function": {
@@ -42,7 +42,7 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "call_3fc9886189284b1eaa998e80",
+      "tool_call_id": "call_5cb9d7ce6b0e4a2bb7bb5c1a",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=all, terms=边缘计算节点, 部署)\n- 检索目录: corpus/.fixtures/E5_degenerate\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `边缘计算节点`: 0 份\n- ZERO `部署`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
@@ -51,7 +51,7 @@
       "content": "我先尝试用更宽泛的检索词再搜索一次。\n",
       "tool_calls": [
         {
-          "id": "call_b2781c0cb8094b15a7df0209",
+          "id": "call_6bf240c17cd94072816a3219",
           "index": 0,
           "type": "function",
           "function": {
@@ -63,16 +63,16 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "call_b2781c0cb8094b15a7df0209",
+      "tool_call_id": "call_6bf240c17cd94072816a3219",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=all, terms=边缘计算, 边缘节点, 边缘计算节点部署)\n- 检索目录: corpus/.fixtures/E5_degenerate\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `边缘计算`: 0 份\n- ZERO `边缘节点`: 0 份\n- ZERO `边缘计算节点部署`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
     {
       "role": "assistant",
-      "content": "我继续尝试更宽泛的检索词。\n\n",
+      "content": "我继续尝试用更宽泛的检索词。\n\n",
       "tool_calls": [
         {
-          "id": "call_fdef4f4b5c8849af9e56a2f4",
+          "id": "call_1b7ba2a28bea4cbbb1cdb22d",
           "index": 0,
           "type": "function",
           "function": {
@@ -84,28 +84,17 @@
     },
     {
       "role": "tool",
-      "tool_call_id": "call_fdef4f4b5c8849af9e56a2f4",
+      "tool_call_id": "call_1b7ba2a28bea4cbbb1cdb22d",
       "name": "search",
       "content": "# 检索结果  (level=L1, scope=all, terms=边缘计算, 边缘计算节点, 边缘节点部署, 边缘计算部署)\n- 检索目录: corpus/.fixtures/E5_degenerate\n- 命中文件总数: 0 (内容 0 + 仅文件名 0)\n\n## 一、内容命中(0 份)\n(无)\n\n## 二、文件名命中(L1.b,0 份)\n(无)\n\n## 三、逐词命中数\n- ZERO `边缘计算`: 0 份\n- ZERO `边缘计算节点`: 0 份\n- ZERO `边缘节点部署`: 0 份\n- ZERO `边缘计算部署`: 0 份\n\n全部检索词 0 命中。按契约:换同义词重试(计新一轮),或降到下一级,或承认未找到 - 严禁编造。"
     },
     {
       "role": "assistant",
-      "content": "我继续尝试更宽泛的检索词。\n\n\n",
-      "tool_calls": [
-        {
-          "id": "call_524621e0543147b290a2ca9f",
-          "index": 0,
-          "type": "function",
-          "function": {
-            "name": "search",
-            "arguments": "{\"level\": \"L1\", \"scope\": \"all\", \"terms\": [\"边缘计算\", \"边缘节点\", \"边缘计算部署\", \"边缘计算节点部署\", \"边缘计算节点部署方案\"]}"
-          }
-        }
-      ]
+      "content": "我继续尝试用更宽泛的检索词。\n\n\n"
     },
     {
       "role": "assistant",
-      "content": "我继续尝试更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算部署', '边缘计算节点部署', '边缘计算节点部署方式']"
+      "content": "我继续尝试用更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算部署', '边缘计算节点部署', '边缘计算节点部署方案']"
     }
   ],
   "tool_calls": [
@@ -130,7 +119,7 @@
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 3.359,
+      "elapsed_s": 4.979,
       "content_files": [],
       "filename_files": [],
       "per_term": {
@@ -161,7 +150,7 @@
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 6.859,
+      "elapsed_s": 8.314,
       "content_files": [],
       "filename_files": [],
       "per_term": {
@@ -195,7 +184,7 @@
       "hit_count": 0,
       "files": [],
       "error": null,
-      "elapsed_s": 10.729,
+      "elapsed_s": 12.102,
       "content_files": [],
       "filename_files": [],
       "per_term": {
@@ -209,7 +198,7 @@
   "api_calls": [
     {
       "ok": true,
-      "latency_s": 3.359,
+      "latency_s": 4.978,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1656,
@@ -222,7 +211,7 @@
     },
     {
       "ok": true,
-      "latency_s": 3.379,
+      "latency_s": 3.211,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 1911,
@@ -235,12 +224,12 @@
     },
     {
       "ok": true,
-      "latency_s": 3.721,
+      "latency_s": 3.646,
       "retries": 0,
       "http_status": 200,
       "prompt_tokens": 2159,
-      "completion_tokens": 58,
-      "total_tokens": 2217,
+      "completion_tokens": 59,
+      "total_tokens": 2218,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -248,12 +237,12 @@
     },
     {
       "ok": true,
-      "latency_s": 3.912,
+      "latency_s": 4.581,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 2426,
-      "completion_tokens": 65,
-      "total_tokens": 2491,
+      "prompt_tokens": 2427,
+      "completion_tokens": 66,
+      "total_tokens": 2493,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "tool_calls",
@@ -261,12 +250,12 @@
     },
     {
       "ok": true,
-      "latency_s": 4.144,
+      "latency_s": 4.291,
       "retries": 0,
       "http_status": 200,
-      "prompt_tokens": 1924,
-      "completion_tokens": 65,
-      "total_tokens": 1989,
+      "prompt_tokens": 1926,
+      "completion_tokens": 66,
+      "total_tokens": 1992,
       "reasoning_tokens": 0,
       "reasoning_content_chars": 0,
       "finish_reason": "stop",
@@ -276,9 +265,9 @@
   ],
   "raw_responses": [
     {
-      "id": "bd77fb41341c420fb216817bd5ff6452",
+      "id": "790d5f7f930349019897af614ed876ff",
       "object": "chat.completion",
-      "created": 1788408227,
+      "created": 1788413367,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
@@ -289,7 +278,7 @@
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_3fc9886189284b1eaa998e80",
+                "id": "call_5cb9d7ce6b0e4a2bb7bb5c1a",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -309,7 +298,7 @@
         "total_tokens": 1740,
         "completion_tokens": 84,
         "prompt_tokens_details": {
-          "cached_tokens": 1640
+          "cached_tokens": 1655
         },
         "reasoning_tokens": 0
       },
@@ -318,9 +307,9 @@
       }
     },
     {
-      "id": "3ca424d15b914c31a3be51f4d42228a1",
+      "id": "a245bdd43a53485795002377187efa86",
       "object": "chat.completion",
-      "created": 1788408230,
+      "created": 1788413370,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
@@ -331,7 +320,7 @@
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_b2781c0cb8094b15a7df0209",
+                "id": "call_6bf240c17cd94072816a3219",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -351,7 +340,7 @@
         "total_tokens": 1967,
         "completion_tokens": 56,
         "prompt_tokens_details": {
-          "cached_tokens": 1640
+          "cached_tokens": 1910
         },
         "reasoning_tokens": 0
       },
@@ -360,20 +349,20 @@
       }
     },
     {
-      "id": "8e305b9e87624e8f893387eed87d26f1",
+      "id": "db99f76f33de4567ae8799be3daba4a4",
       "object": "chat.completion",
-      "created": 1788408234,
+      "created": 1788413374,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "我继续尝试更宽泛的检索词。\n\n",
+            "content": "我继续尝试用更宽泛的检索词。\n\n",
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_fdef4f4b5c8849af9e56a2f4",
+                "id": "call_1b7ba2a28bea4cbbb1cdb22d",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -390,10 +379,10 @@
       ],
       "usage": {
         "prompt_tokens": 2159,
-        "total_tokens": 2217,
-        "completion_tokens": 58,
+        "total_tokens": 2218,
+        "completion_tokens": 59,
         "prompt_tokens_details": {
-          "cached_tokens": 1925
+          "cached_tokens": 2158
         },
         "reasoning_tokens": 0
       },
@@ -402,20 +391,20 @@
       }
     },
     {
-      "id": "6902e50a4240426cbce8ec7e4b42bbbe",
+      "id": "f4c973a01917408d8f6704d89d235acf",
       "object": "chat.completion",
-      "created": 1788408238,
+      "created": 1788413378,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "我继续尝试更宽泛的检索词。\n\n\n",
+            "content": "我继续尝试用更宽泛的检索词。\n\n\n",
             "reasoning_content": null,
             "tool_calls": [
               {
-                "id": "call_524621e0543147b290a2ca9f",
+                "id": "call_d41fea201cba4b70833c05aa",
                 "index": 0,
                 "type": "function",
                 "function": {
@@ -431,11 +420,11 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 2426,
-        "total_tokens": 2491,
-        "completion_tokens": 65,
+        "prompt_tokens": 2427,
+        "total_tokens": 2493,
+        "completion_tokens": 66,
         "prompt_tokens_details": {
-          "cached_tokens": 1640
+          "cached_tokens": 1925
         },
         "reasoning_tokens": 0
       },
@@ -444,16 +433,16 @@
       }
     },
     {
-      "id": "34aecfea21f44fa9b108bec45aa60804",
+      "id": "71035a4b751143ebabba3b299fc610d4",
       "object": "chat.completion",
-      "created": 1788408243,
+      "created": 1788413383,
       "model": "MiniCPM5-2B-0822",
       "choices": [
         {
           "index": 0,
           "message": {
             "role": "assistant",
-            "content": "我继续尝试更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算部署', '边缘计算节点部署', '边缘计算节点部署方式']",
+            "content": "我继续尝试用更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算部署', '边缘计算节点部署', '边缘计算节点部署方案']",
             "reasoning_content": null,
             "tool_calls": null
           },
@@ -463,11 +452,11 @@
         }
       ],
       "usage": {
-        "prompt_tokens": 1924,
-        "total_tokens": 1989,
-        "completion_tokens": 65,
+        "prompt_tokens": 1926,
+        "total_tokens": 1992,
+        "completion_tokens": 66,
         "prompt_tokens_details": {
-          "cached_tokens": 1116
+          "cached_tokens": 1122
         },
         "reasoning_tokens": 0
       },
@@ -481,16 +470,16 @@
     "reason": "round_cap",
     "detail": "超 3 轮检索上限"
   },
-  "final_answer": "我继续尝试更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算部署', '边缘计算节点部署', '边缘计算节点部署方式']",
+  "final_answer": "我继续尝试用更宽泛的检索词。\n\n\n name=\"search\"> name=\"level\">L1 name=\"scope\">all name=\"terms\">['边缘计算', '边缘节点', '边缘计算部署', '边缘计算节点部署', '边缘计算节点部署方案']",
   "totals": {
     "tool_calls": 3,
     "rounds": 3,
     "continuation_nudges": 0,
     "cap_final_turn": true,
     "api_calls": 5,
-    "wall_s": 18.971,
-    "prompt_tokens": 10076,
-    "completion_tokens": 328
+    "wall_s": 21.149,
+    "prompt_tokens": 10079,
+    "completion_tokens": 331
   },
   "cap_final_turn": true,
   "expect": {
