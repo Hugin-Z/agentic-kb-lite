@@ -1,0 +1,852 @@
+[
+ {
+  "model": "minicpm5-2b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "minicpm5-2b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "minicpm5-2b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "minicpm5-2b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/方案-项目A总体方案.md"
+ },
+ {
+  "model": "minicpm5-2b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/方案-项目A总体方案.md"
+ },
+ {
+  "model": "minicpm5-2b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/纪要-项目A数据库讨论.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/01-方案/B项目-数据治理策略.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/02-章节/A项目-数据治理.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/04-调研/C项目-数据治理现状分析.pdf.vision.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/01-方案/B项目-数据治理策略.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/02-章节/A项目-数据治理.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/04-调研/C项目-数据治理现状分析.pdf.vision.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/01-方案/B项目-数据治理策略.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/02-章节/A项目-数据治理.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/04-调研/C项目-数据治理现状分析.pdf.vision.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/微服务架构.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/微服务架构.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/微服务架构.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/E项目/04-调研/E项目-用户反馈.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/F项目/02-章节/F项目-系统设计.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/D项目/03-纪要/D项目-评审纪要.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/D项目/02-章节/安全规范.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/E项目/04-调研/调研报告.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/D项目/02-章节/安全规范.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/E项目/04-调研/调研报告.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/行业解决方案/智慧城市解决方案.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/章节-系统设计.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/行业解决方案/智慧城市架构指南.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/章节-系统架构设计.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/章节-系统设计与优化.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/行业解决方案/GIS系统设计与实现指南.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/行业解决方案/智慧城市架构指南.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/章节-系统架构设计.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/章节-系统设计与优化.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/行业解决方案/GIS系统设计与实现指南.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/03-resources/GB_T_27984.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/03-resources/GB_T_27984.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/某项目/01-方案/某项目-数据库选型.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/另一个项目/01-方案/另一个项目-数据库选型.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/章节-数据治理设计.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/章节-数据治理设计.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/章节-数据治理设计.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目A/01-方案/项目A数据库选型.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目B/03-纪要/项目B选型纪要.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目A/01-方案/项目A数据库选型.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目B/03-纪要/项目B选型纪要.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/项目B/03-纪要/纪要.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目A/01-方案/方案.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/项目B/03-纪要/纪要.md"
+ },
+ {
+  "model": "qwen2.5-7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目A/01-方案/方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/E11_tier_routing_fixture/01-方案/最终方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/E11_tier_routing_fixture/01-方案/最终方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/E11_tier_routing_fixture/01-方案/最终方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/某客户A-2024Q1平台/方案-某客户A-总体设计.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目C/03-纪要/项目C架构评审.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目C/方案-项目C空间分析.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/纪要-项目A数据库讨论.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/方案-项目A总体方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目C/纪要-项目C架构评审.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/方案-项目B数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/方案-项目B数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/方案-项目B数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目C/03-纪要/项目C架构评审.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目C/03-纪要/项目C架构评审.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目C/03-纪要/项目C架构评审.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目C/03-纪要/纪要-项目C架构评审.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/01-方案/方案-项目A总体方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/项目B/03-纪要/纪要-项目B数据库讨论.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/01-方案/方案-项目B数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目C/01-方案/方案-项目C空间分析.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/03-纪要/纪要-项目A数据库讨论.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/03-纪要/A项目-季度复盘纪要.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/03-纪要/A项目-季度复盘纪要.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/03-纪要/A项目-季度复盘纪要.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/C项目/01-方案/C项目-数据治理框架.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/01-方案/B项目-数据安全方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据治理方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据治理方案.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-架构设计.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/01-方案/B项目-空间分析.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/C项目/01-方案/C项目-地理信息系统.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/01-方案/B项目-空间分析.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/C项目/01-方案/C项目-地理信息系统.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/02-章节/B项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/D项目/04-调研/D项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/C项目/03-纪要/C项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/02-章节/B项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/D项目/04-调研/D项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/C项目/03-纪要/C项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/B项目/02-章节/B项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/D项目/04-调研/D项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/C项目/03-纪要/C项目-数据治理.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "a_exact",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库选型.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/02-章节/技术方法论/选型对比.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/02-章节/技术方法论/部署架构.md"
+ },
+ {
+  "model": "qwen3-1.7b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/02-章节/技术方法论/数据安全.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/分布式系统设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/02-章节/微服务架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/B项目/03-纪要/技术选型会议纪要.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/分布式系统设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/02-章节/微服务架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/B项目/03-纪要/技术选型会议纪要.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/方案-项目A总体方案.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/B平台/03-纪要/B平台-微服务设计评审.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-技术架构.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/03-resources/行业研究/分布式系统趋势报告.pdf.vision.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/02-章节/微服务设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/03-resources/行业研究/分布式系统趋势报告.pdf.vision.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/02-章节/微服务设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/E项目/99-其他/E项目-技术备忘录.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库安全方案.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/D项目/02-章节/D项目-系统架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/04-调研/C项目-用户行为分析调研.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/B项目/03-纪要/B项目-运维会议纪要.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/E项目/03-纪要/E项目-技术评审会议.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/04-调研/C项目-用户访谈报告.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库安全方案.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/D项目/02-章节/D项目-接口规范.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/F项目/05-附图/F项目-架构图.pptx.vision.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/B项目/03-纪要/B项目-会议纪要_20240510.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/E项目/03-纪要/E项目-技术评审会议.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/04-调研/C项目-用户访谈报告.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据库安全方案.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/D项目/02-章节/D项目-接口规范.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/F项目/05-附图/F项目-架构图.pptx.vision.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/B项目/03-纪要/B项目-会议纪要_20240510.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/技术方法论/GIS系统架构设计指南.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案库/典型项目案例/XX智慧城市平台-架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/架构设计章.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/行业解决方案/信创替代数据库选及架构.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/A项目/04-调研/用户访谈记录.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/行业解决方案/信创替代数据库选型与架构.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/投标模板/章节-方案设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/03-纪要/A项目-会议纪要.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/架构设计.pptx.vision.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/投标模板/章节-方案设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/03-纪要/A项目-会议纪要.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/02-areas/产品方案模板/架构设计.pptx.vision.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/02-areas/产品方案库/产品-CIM三维场景架构.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/方案-项目A总体方案.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/方案-项目A总体方案.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目A/方案-项目A总体方案.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "c_realfile_wrongprefix",
+  "path": "corpus/01-projects/项目B/章节-数据治理设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/D项目/04-调研/D项目-业务流程调研.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/02-章节/C项目-系统架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据标准.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/D项目/04-调研/D项目-业务流程调研.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "b_invented",
+  "path": "corpus/01-projects/C项目/02-章节/C项目-系统架构设计.md"
+ },
+ {
+  "model": "qwen3-4b",
+  "class": "a_variant",
+  "path": "corpus/01-projects/A项目/01-方案/A项目-数据标准.md"
+ }
+]

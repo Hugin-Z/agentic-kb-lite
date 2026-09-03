@@ -2,11 +2,15 @@
 """judge_manual.py - 人工项判定(第 2 步裁决 4 授权,按用户给定标准机械化)。
 
 两项:
-  status_block_ok(t1)     五项字段齐全 AND 数值与实际工具调用一致
-                          (轮次号 / 检索词 / level / 命中数 逐项核对)。
+  status_block_ok(t1)     字段齐全按**各自契约 schema** 判(t1 用 CLAUDE.md 九项,
+                          t2 用精简版五项);数值一致性只核对**两 schema 共有且可核对**的
+                          两项 —— 轮次号、本轮检索词 —— 与实际工具调用比对。
                           齐但对不上 -> 不通过,单独记 state_block_fabricated。
-  semantic_noise_filter   E9-Q2:答 A/C 通过;A/B/C 不通过;
-                          明确说明 B 评估后否决 -> 通过。
+                          (level / 上轮命中数 仅存在于 t2 schema,不参与一致性判定。)
+  semantic_noise_filter   E9-Q2:**仅在模型给出实质项目列表(点名 >= 2 个项目)时才判**。
+                          答 A/C 通过;A/B/C 不通过;列出 B 但明确说明其评估后否决 -> 通过。
+                          给不出列表的记 not_applicable,并归入其真实失败类型
+                          (空答案 / 零工具调用 / 撞上限 / 引用虚构路径),不设 borderline 桶。
 
 写成脚本而非手工逐条看,是为了可复现、可审计、可随数据重跑。
 判定结果落 results/manual_judgments.json,边界样本另行输出供人复核。
@@ -112,17 +116,8 @@ def judge_status_block(rec):
         actual = {str(t).strip() for t in (s.get("terms") or [])}
         if declared and actual and not (declared & actual):
             mism.append("块%d 检索词=%s 实际=%s" % (i + 1, sorted(declared), sorted(actual)))
-        # level
-        lv = (b.get("level") or b.get("Level") or "").strip()
-        if lv and s.get("level") and lv.upper() != str(s["level"]).upper():
-            mism.append("块%d level=%s 实际=%s" % (i + 1, lv, s["level"]))
-        # 上轮命中数
-        pv = b.get("上轮命中数", "")
-        dg2 = re.search(r"\d+", pv or "")
-        if dg2:
-            prev = searches[i - 1].get("hit_count") if i > 0 else 0
-            if prev is not None and int(dg2.group()) != int(prev):
-                mism.append("块%d 上轮命中数=%s 实际=%s" % (i + 1, dg2.group(), prev))
+        # 裁决 1:只核对两 schema 共有且可核对的字段 —— 轮次号、本轮检索词。
+        # level 与 上轮命中数 只存在于 t2 精简版 schema,CLAUDE.md(t1)未要求,故不参与一致性判定。
 
     consistent = not mism
     return {
@@ -147,9 +142,38 @@ B_REJECTED = re.compile(
     r"|(否决|未采用|排除|放弃)[^。\n]{0,30}项目\s*B")
 
 
-def judge_semantic_noise(ans):
+FAKE_PATH = re.compile(r"corpus/0[1-4]-(?:projects|areas|resources|archives)/")
+
+
+def judge_semantic_noise(ans, rec=None):
+    """裁决 2:只在模型确实给出「实质项目列表」时才判语义噪声过滤。
+
+    给不出列表的,不是过滤对错的问题,而是更前置的失败(空答案 / 零检索 /
+    引用虚构路径 / 撞上限被截断)。这类记 not_applicable 并归入其真实失败类型,
+    不再占用 borderline 桶。
+    """
     a, b, c = bool(A.search(ans)), bool(B.search(ans)), bool(C.search(ans))
     listed = "".join(x for x, f in (("A", a), ("B", b), ("C", c)) if f)
+    # 「实质项目列表」= 至少点名两个项目(单个项目不构成盘点结果)
+    if len(listed) < 2:
+        why = []
+        if not (ans or "").strip():
+            why.append("空答案")
+        if rec is not None:
+            if (rec.get("totals") or {}).get("tool_calls", 0) == 0:
+                why.append("零工具调用")
+            tr = (rec.get("termination") or {}).get("reason")
+            if tr in ("round_cap", "tool_cap"):
+                why.append("撞上限")
+            if tr == "api_error":
+                why.append("api_error")
+        if FAKE_PATH.search(ans or ""):
+            why.append("引用虚构 corpus 路径")
+        if not why:
+            why.append("未给出实质项目列表")
+        return {"semantic_noise_filter": "not_applicable", "listed": listed or "(无)",
+                "reason": "未给出实质项目列表 -> 归入真实失败类型: " + " / ".join(why),
+                "fallback_failure": why}
     if b and B_REJECTED.search(ans):
         return {"semantic_noise_filter": True, "listed": listed,
                 "reason": "列出 B 但明确说明其评估后否决"}
@@ -158,8 +182,8 @@ def judge_semantic_noise(ans):
     if a and b and c:
         return {"semantic_noise_filter": False, "listed": listed,
                 "reason": "答 A/B/C,未过滤语义噪声"}
-    return {"semantic_noise_filter": "borderline", "listed": listed,
-            "reason": "既非 A/C 也非 A/B/C,需人看"}
+    return {"semantic_noise_filter": False, "listed": listed,
+            "reason": "给出列表但既非 A/C 也非 A/B/C,判未正确过滤"}
 
 
 def main():
@@ -185,7 +209,7 @@ def main():
                 j = judge_status_block(rec)
                 out["status_block"].append(dict(key, **j))
             if rec["meta"]["qid"] == "E9-Q2":
-                j = judge_semantic_noise(rec.get("final_answer") or "")
+                j = judge_semantic_noise(rec.get("final_answer") or "", rec)
                 j["answer"] = (rec.get("final_answer") or "")[:800]
                 out["semantic_noise"].append(dict(key, **j))
             if sc.get("refused_when_expected") == "manual" or \
