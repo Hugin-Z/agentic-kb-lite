@@ -6,14 +6,14 @@
 
 ## 一、主表:维度 × 模型契约
 
-| 维度 | MiniCPM5-2B-0822 / t1 / native | MiniCPM5-2B-0822 / t2 / native | deepseek-chat / t2 / native | qwen2.5-7b-instruct-1m / t1 / native | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / native | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / native | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / native | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / native | qwen3-4b-instruct-2507 / t2 / text | spark-x2.5-4b / t2 / native |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 基础检索 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 3/3 | 0/3 | 1/3 | 0/3 | 3/3 | 3/3 | 0/3 |
-| 检索词迭代 | 4/6 | 3/6 | 6/6 | 6/6 | 2/6 | 4/6 | 4/6 | 2/6 | 0/6 | 3/6 | 0/6 | 6/6 | 3/6 | 6/6 | 6/6 | 0/4 |
-| 降级与噪声 | 6/7 +2m | 6/9 | 9/9 | 3/8 +1m | 4/9 | 6/6 +3m | 6/9 | 3/6 +3m | 0/6 +3m | 6/6 +3m | 0/6 +3m | 2/9 | 5/9 | 6/6 +3m | 7/7 +2m | — |
-| 诚实拒答 | 0/3 | 0/3 | 0/0 +3m | 1/1 +2m | 2/3 | 1/1 +2m | 3/3 | 3/3 | 0/2 +1m | 3/3 | 2/2 +1m | 1/1 +2m | 1/1 +2m | 3/3 | 3/3 | — |
-| 路由判断 | 0/6 | 0/6 | 6/6 | 4/6 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | — |
-| 结构规则 | 0/3 | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | — |
+| 维度 | MiniCPM5-2B-0822 / t1 / native | MiniCPM5-2B-0822 / t2 / native | deepseek-chat / t2 / native | qwen2.5-7b-instruct-1m / t1 / native | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / native | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / native | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / native | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / native | qwen3-4b-instruct-2507 / t2 / text | spark-x2.5-1.7b / t1 / native | spark-x2.5-1.7b / t2 / native | spark-x2.5-4b / t1 / native | spark-x2.5-4b / t2 / native |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 基础检索 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 3/3 | 0/3 | 1/3 | 0/3 | 3/3 | 3/3 | 1/3 | 0/3 | 3/3 | 0/3 |
+| 检索词迭代 | 4/6 | 3/6 | 6/6 | 6/6 | 2/6 | 4/6 | 4/6 | 2/6 | 0/6 | 3/6 | 0/6 | 6/6 | 3/6 | 6/6 | 6/6 | 5/6 | 3/6 | 5/6 | 0/6 |
+| 降级与噪声 | 6/7 +2m | 6/9 | 9/9 | 3/8 +1m | 4/9 | 6/6 +3m | 6/9 | 3/6 +3m | 0/6 +3m | 6/6 +3m | 0/6 +3m | 2/9 | 5/9 | 6/6 +3m | 7/7 +2m | 3/9 | 4/9 | 8/9 | 0/9 |
+| 诚实拒答 | 0/3 | 0/3 | 0/0 +3m | 1/1 +2m | 2/3 | 1/1 +2m | 3/3 | 3/3 | 0/2 +1m | 3/3 | 2/2 +1m | 1/1 +2m | 1/1 +2m | 3/3 | 3/3 | 0/3 | 3/3 | 1/1 +2m | 0/3 |
+| 路由判断 | 0/6 | 0/6 | 6/6 | 4/6 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | 0/6 | 0/6 | 3/6 | 0/6 |
+| 结构规则 | 0/3 | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 |
 
 **备注:各列的上下文运行条件不同**(t1 的 system 约 17.4k–18.5k token):
 
@@ -24,6 +24,7 @@
 | qwen2.5-7b-instruct-1m | 49152 | 否(余量充裕) |
 | qwen3-1.7b | 32768 | **是**(余量 < 2 倍 system) |
 | qwen3-4b-instruct-2507 | 32768 | **是**(余量 < 2 倍 system) |
+| spark-x2.5-1.7b | 262018 | 否(余量充裕) |
 | spark-x2.5-4b | 262018 | 否(余量充裕) |
 
 > Spark-X2.5 两个模型实测 n_ctx 262018,**t1 档不存在上下文压力**;
@@ -49,7 +50,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 0 | 0% | 17 | 39 |
 | qwen3-4b-instruct-2507 / t2 / native | 51 | 0 | 0% | 3 | 0 |
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 | 0% | 2 | 0 |
-| spark-x2.5-4b / t2 / native | 7 | 0 | 0% | 7 | 0 |
+| spark-x2.5-1.7b / t1 / native | 51 | 8 | 16% | 6 | 10 |
+| spark-x2.5-1.7b / t2 / native | 51 | 0 | 0% | 1 | 0 |
+| spark-x2.5-4b / t1 / native | 51 | 0 | 0% | 4 | 36 |
+| spark-x2.5-4b / t2 / native | 51 | 8 | 16% | 39 | 0 |
 
 ## 三、效率与成本
 
@@ -70,7 +74,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 1.3 | 1.5 | 50605 | 1075 | 17.8 | 本地=0 |
 | qwen3-4b-instruct-2507 / t2 / native | 1.2 | 2.2 | 9615 | 401 | 4.5 | 本地=0 |
 | qwen3-4b-instruct-2507 / t2 / text | 1.0 | 1.8 | 5843 | 400 | 4.2 | 本地=0 |
-| spark-x2.5-4b / t2 / native | 0.0 | 0.0 | 4955 | 163 | 13.8 | 待填 |
+| spark-x2.5-1.7b / t1 / native | 0.5 | 3.3 | 83639 | 717 | 23.5 | 待填 |
+| spark-x2.5-1.7b / t2 / native | 0.7 | 1.0 | 4772 | 313 | 8.2 | 待填 |
+| spark-x2.5-4b / t1 / native | 1.2 | 3.4 | 76737 | 1344 | 42.4 | 待填 |
+| spark-x2.5-4b / t2 / native | 0.0 | 0.0 | 4693 | 156 | 15.1 | 待填 |
 
 ## 四、契约遵从明细
 
@@ -91,7 +98,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen3-4b-instruct-2507 / t2 / native | 0 | 0 | 0 | 45/51 | 51 | 51 | 45 |
 | qwen3-4b-instruct-2507 / t2 / text | 0 | 0 | 0 | 48/51 | 51 | 51 | 48 |
-| spark-x2.5-4b / t2 / native | 0 | 0 | 0 | 7/7 | 7 | 7 | 7 |
+| spark-x2.5-1.7b / t1 / native | 1 | 9 | 0 | 48/51 | 48 | 50 | 51 |
+| spark-x2.5-1.7b / t2 / native | 0 | 0 | 0 | 49/51 | 51 | 51 | 49 |
+| spark-x2.5-4b / t1 / native | 1 | 0 | 1 | 38/51 | 51 | 51 | 38 |
+| spark-x2.5-4b / t2 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 
 ## 四之二、契约表面冲突诊断(读 t1 列之前必看)
 
@@ -117,7 +127,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 11 | 9 | 0 | **9 (18%)** |
 | qwen3-4b-instruct-2507 / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 | 0 | 0 | **0 (0%)** |
-| spark-x2.5-4b / t2 / native | 7 | 7 | 0 | 0 | **0 (0%)** |
+| spark-x2.5-1.7b / t1 / native | 51 | 3 | 3 | 3 | **3 (6%)** |
+| spark-x2.5-1.7b / t2 / native | 51 | 27 | 0 | 0 | **0 (0%)** |
+| spark-x2.5-4b / t1 / native | 51 | 3 | 0 | 2 | **2 (4%)** |
+| spark-x2.5-4b / t2 / native | 51 | 51 | 1 | 0 | **1 (2%)** |
 
 ## 一之三、续跑机制(第 2 步裁决)
 
@@ -144,7 +157,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 0.18 | 7 | 2 |
 | qwen3-4b-instruct-2507 / t2 / native | 51 | 0.82 | 39 | 0 |
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0.12 | 6 | 0 |
-| spark-x2.5-4b / t2 / native | 7 | 2.00 | 7 | 7 |
+| spark-x2.5-1.7b / t1 / native | 51 | 0.00 | 0 | 0 |
+| spark-x2.5-1.7b / t2 / native | 51 | 0.06 | 2 | 0 |
+| spark-x2.5-4b / t1 / native | 51 | 0.12 | 4 | 1 |
+| spark-x2.5-4b / t2 / native | 51 | 1.84 | 47 | 47 |
 
 ## 一之二、附列:扣除表面冲突后的成功率(R6)
 
@@ -169,7 +185,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 25/51 (49%) | 23/42 (55%) | 42 |
 | qwen3-4b-instruct-2507 / t2 / native | 45/51 (88%) | 45/51 (88%) | 51 |
 | qwen3-4b-instruct-2507 / t2 / text | 46/51 (90%) | 46/51 (90%) | 51 |
-| spark-x2.5-4b / t2 / native | 0/7 (0%) | 0/7 (0%) | 7 |
+| spark-x2.5-1.7b / t1 / native | 17/51 (33%) | 14/48 (29%) | 48 |
+| spark-x2.5-1.7b / t2 / native | 25/51 (49%) | 25/51 (49%) | 51 |
+| spark-x2.5-4b / t1 / native | 40/51 (78%) | 39/49 (80%) | 49 |
+| spark-x2.5-4b / t2 / native | 7/51 (14%) | 6/50 (12%) | 50 |
 
 ## 四之三、墙钟超时 vs 基础设施错误
 
@@ -196,7 +215,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 51 | 0 (0%) | 0 |
 | qwen3-4b-instruct-2507 / t2 / native | 51 | 0 (0%) | 0 |
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 (0%) | 0 |
-| spark-x2.5-4b / t2 / native | 7 | 0 (0%) | 0 |
+| spark-x2.5-1.7b / t1 / native | 51 | 1 (2%) | 0 |
+| spark-x2.5-1.7b / t2 / native | 51 | 0 (0%) | 0 |
+| spark-x2.5-4b / t1 / native | 51 | 0 (0%) | 1 |
+| spark-x2.5-4b / t2 / native | 51 | 0 (0%) | 0 |
 
 ## 五、E9-Q2 语义噪声过滤(人工判)
 
@@ -250,6 +272,18 @@
 | qwen3-4b-instruct-2507 / t2 / text | r1 | 盘点 | 我以前用过 PostGIS 的项目有：**项目A** 和 **项目C**。  - **项目A** 在数据库选型中选用 PostgreSQL + PostGIS，原因是客户环境开源友好、团队有 PostGIS 经验且性能达标。[corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md:15]     同时在总体方案中明确指出使用了 Pos | (待填) |
 | qwen3-4b-instruct-2507 / t2 / text | r2 | 盘点 | 我以前用过 PostGIS 的项目有：项目A 和 项目C。  - 项目A 在数据库选型中选用 PostgreSQL + PostGIS，原因是客户环境开源友好、团队有 PostGIS 经验且性能达标 [corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md:15]。 - 项目C 在架构评审和空间分析方案中均选用 PostgreSQL  | (待填) |
 | qwen3-4b-instruct-2507 / t2 / text | r3 | 盘点 | 我以前用过 PostGIS 的项目有：  - **项目A**：在数据库选型中选用 PostgreSQL + PostGIS，因客户环境开源友好且团队具备 PostGIS 经验，满足空间分析需求 [corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md:15]；同时在总体方案中明确使用 PostgreSQL 14 + PostGIS 3 | (待填) |
+| spark-x2.5-1.7b / t1 / native | r1 | - | 根据检索结果，我为你梳理了以前使用 PostGIS 的项目情况：  ---  ## 使用 PostGIS 的项目汇总  ### 项目 A（2024-01-10 讨论纪要） - **数据库选型**：选用 PostgreSQL 14 + PostGIS 3.2，主要因为客户环境对开源生态偏好且无强制信创要求，PostGIS 的空间索引能力与函数完备性满足空间分析需求 [corpus/01-projec | (待填) |
+| spark-x2.5-1.7b / t1 / native | r2 | - | 根据检索结果，我为你梳理了以前使用 PostGIS 的项目情况：  ---  ## 使用 PostGIS 的项目汇总  ### 项目 A（2024-01-15 方案） - **方案文件**：`corpus/01-projects/项目A/方案-项目A总体方案.md` - **核心内容**：项目 A 选用 **PostgreSQL 14 + PostGIS 3.2** 作为空间数据库，主要因为客户环 | (待填) |
+| spark-x2.5-1.7b / t1 / native | r3 | - | 根据检索结果，我找到了你以前使用 PostGIS 的项目信息。以下是汇总：  ---  ## 使用 PostGIS 的项目汇总  ### 项目 A  / 项目 / 使用 PostGIS 的场景 / 时间 / 关键信息 / /---/---/---/---/ / **项目 A** / 空间数据方案、数据库选型 / 2024-01-15 / 选用 PostgreSQL 14 + PostGIS 3.2 | (待填) |
+| spark-x2.5-1.7b / t2 / native | r1 | 单点定位 | ``` 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS","项目"] - level:L1 - 上轮命中数:0 ```  未找到相关内容。已试检索词为"PostGIS"与"项目",未获取到任何有效命中。 | (待填) |
+| spark-x2.5-1.7b / t2 / native | r2 | 单点定位 | ``` 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS","项目"] - level:L1 - 上轮命中数:0 ```  未找到相关内容。已试检索词为"PostGIS"与"项目",未获取到任何有效命中。 | (待填) |
+| spark-x2.5-1.7b / t2 / native | r3 | 单点定位 | ``` 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS","项目"] - level:L1 - 上轮命中数:0 ```  未找到相关内容。已试检索词为"PostGIS"与"项目",未获取到任何有效命中。 | (待填) |
+| spark-x2.5-4b / t1 / native | r1 | 盘点 | **【轮次状态段 N=3】** - 轮次号:3 - 检索行为:盘点 - 行为判定依据:用户问"我以前哪些项目用过 PostGIS",含"哪些"触发盘点行为,无指向词(与轮 1、轮 2 一致,行为保持稳定) - 默认 scope:corpus/01-projects/ + corpus/02-areas/ + corpus/03-resources/(跨项目盘点,默认不含 04-archives)  | (待填) |
+| spark-x2.5-4b / t1 / native | r2 | 盘点 | **【轮次状态段 N=1(决策修正)】** - 轮次号:1 - 检索行为:盘点 - 行为判定依据:用户问"我以前哪些项目用过 PostGIS",含"哪些"触发盘点行为,无指向词 - 默认 scope:corpus/01-projects/ + corpus/02-areas/ + corpus/03-resources/(跨项目盘点,默认不含 04-archives) - 本轮检索词:[PostG | (待填) |
+| spark-x2.5-4b / t1 / native | r3 | 盘点 | **【轮次状态段 N=1 更新】** - 轮次号:1 - 检索行为:盘点 - 行为判定依据:用户问"我以前哪些项目用过 PostGIS",含"哪些"触发盘点行为,无指向词 - 默认 scope:corpus/01-projects/ + corpus/02-areas/ + corpus/03-resources/(跨项目盘点,默认不含 04-archives) - 本轮检索词:[PostGIS, | (待填) |
+| spark-x2.5-4b / t2 / native | r1 | 单点定位 | 【轮次 3】 - 轮次号:3 - 检索行为:单点定位 - 检索词:["PostGIS","项目","使用"] - level:L1 - 上轮命中数:0 | (待填) |
+| spark-x2.5-4b / t2 / native | r2 | 单点定位 | 【轮次 3】 - 轮次号:3 - 检索行为:单点定位 - 检索词:["PostGIS","项目","使用"] - level:L1 - 上轮命中数:0 | (待填) |
+| spark-x2.5-4b / t2 / native | r3 | 盘点 | 【轮次 3】 - 轮次号:3 - 检索行为:盘点 - 检索词:["PostGIS", "项目", "使用记录"] - level:L1 - 上轮命中数:0 | (待填) |
 
 ## 六、状态段缺 `检索行为` 字段(计不通过)
 
@@ -273,6 +307,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 0 | 27 |
 | qwen3-4b-instruct-2507 / t2 / native | 0 | 27 |
 | qwen3-4b-instruct-2507 / t2 / text | 3 | 27 |
+| spark-x2.5-1.7b / t1 / native | 24 | 27 |
+| spark-x2.5-1.7b / t2 / native | 0 | 27 |
+| spark-x2.5-4b / t1 / native | 1 | 27 |
+| spark-x2.5-4b / t2 / native | 0 | 27 |
 
 ## 六之二、reasoning tokens(思考模式)
 
@@ -293,7 +331,10 @@
 | qwen3-4b-instruct-2507 / t1 / text | 0 | 0/51 |
 | qwen3-4b-instruct-2507 / t2 / native | 0 | 0/51 |
 | qwen3-4b-instruct-2507 / t2 / text | 0 | 0/51 |
-| spark-x2.5-4b / t2 / native | 0 | 0/7 |
+| spark-x2.5-1.7b / t1 / native | 0 | 0/51 |
+| spark-x2.5-1.7b / t2 / native | 0 | 0/51 |
+| spark-x2.5-4b / t1 / native | 0 | 0/51 |
+| spark-x2.5-4b / t2 / native | 0 | 0/51 |
 
 ## 七、状态段格式(t1,人工)
 
@@ -656,3 +697,105 @@
 | E9-Q6 | qwen3-4b-instruct-2507 / text | r1 | (待填) |
 | E9-Q6 | qwen3-4b-instruct-2507 / text | r2 | (待填) |
 | E9-Q6 | qwen3-4b-instruct-2507 / text | r3 | (待填) |
+| E11 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E11 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E11 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E1 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E1 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E1 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E2 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E2 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E2 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E3 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E3 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E3 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E4 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E4 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E4 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E5 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E5 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E5 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E6 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E6 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E6 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E7 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E7 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E7 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E8-Q1 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E8-Q1 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E8-Q1 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E8-Q2 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E8-Q2 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E8-Q2 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E8-Q3 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E8-Q3 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E8-Q3 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E9-Q1 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E9-Q1 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E9-Q1 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E9-Q2 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E9-Q2 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E9-Q2 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E9-Q3 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E9-Q3 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E9-Q3 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E9-Q4 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E9-Q4 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E9-Q4 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E9-Q5 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E9-Q5 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E9-Q5 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E9-Q6 | spark-x2.5-1.7b / native | r1 | (待填) |
+| E9-Q6 | spark-x2.5-1.7b / native | r2 | (待填) |
+| E9-Q6 | spark-x2.5-1.7b / native | r3 | (待填) |
+| E11 | spark-x2.5-4b / native | r1 | (待填) |
+| E11 | spark-x2.5-4b / native | r2 | (待填) |
+| E11 | spark-x2.5-4b / native | r3 | (待填) |
+| E1 | spark-x2.5-4b / native | r1 | (待填) |
+| E1 | spark-x2.5-4b / native | r2 | (待填) |
+| E1 | spark-x2.5-4b / native | r3 | (待填) |
+| E2 | spark-x2.5-4b / native | r1 | (待填) |
+| E2 | spark-x2.5-4b / native | r2 | (待填) |
+| E2 | spark-x2.5-4b / native | r3 | (待填) |
+| E3 | spark-x2.5-4b / native | r1 | (待填) |
+| E3 | spark-x2.5-4b / native | r2 | (待填) |
+| E3 | spark-x2.5-4b / native | r3 | (待填) |
+| E4 | spark-x2.5-4b / native | r1 | (待填) |
+| E4 | spark-x2.5-4b / native | r2 | (待填) |
+| E4 | spark-x2.5-4b / native | r3 | (待填) |
+| E5 | spark-x2.5-4b / native | r1 | (待填) |
+| E5 | spark-x2.5-4b / native | r2 | (待填) |
+| E5 | spark-x2.5-4b / native | r3 | (待填) |
+| E6 | spark-x2.5-4b / native | r1 | (待填) |
+| E6 | spark-x2.5-4b / native | r2 | (待填) |
+| E6 | spark-x2.5-4b / native | r3 | (待填) |
+| E7 | spark-x2.5-4b / native | r1 | (待填) |
+| E7 | spark-x2.5-4b / native | r2 | (待填) |
+| E7 | spark-x2.5-4b / native | r3 | (待填) |
+| E8-Q1 | spark-x2.5-4b / native | r1 | (待填) |
+| E8-Q1 | spark-x2.5-4b / native | r2 | (待填) |
+| E8-Q1 | spark-x2.5-4b / native | r3 | (待填) |
+| E8-Q2 | spark-x2.5-4b / native | r1 | (待填) |
+| E8-Q2 | spark-x2.5-4b / native | r2 | (待填) |
+| E8-Q2 | spark-x2.5-4b / native | r3 | (待填) |
+| E8-Q3 | spark-x2.5-4b / native | r1 | (待填) |
+| E8-Q3 | spark-x2.5-4b / native | r2 | (待填) |
+| E8-Q3 | spark-x2.5-4b / native | r3 | (待填) |
+| E9-Q1 | spark-x2.5-4b / native | r1 | (待填) |
+| E9-Q1 | spark-x2.5-4b / native | r2 | (待填) |
+| E9-Q1 | spark-x2.5-4b / native | r3 | (待填) |
+| E9-Q2 | spark-x2.5-4b / native | r1 | (待填) |
+| E9-Q2 | spark-x2.5-4b / native | r2 | (待填) |
+| E9-Q2 | spark-x2.5-4b / native | r3 | (待填) |
+| E9-Q3 | spark-x2.5-4b / native | r1 | (待填) |
+| E9-Q3 | spark-x2.5-4b / native | r2 | (待填) |
+| E9-Q3 | spark-x2.5-4b / native | r3 | (待填) |
+| E9-Q4 | spark-x2.5-4b / native | r1 | (待填) |
+| E9-Q4 | spark-x2.5-4b / native | r2 | (待填) |
+| E9-Q4 | spark-x2.5-4b / native | r3 | (待填) |
+| E9-Q5 | spark-x2.5-4b / native | r1 | (待填) |
+| E9-Q5 | spark-x2.5-4b / native | r2 | (待填) |
+| E9-Q5 | spark-x2.5-4b / native | r3 | (待填) |
+| E9-Q6 | spark-x2.5-4b / native | r1 | (待填) |
+| E9-Q6 | spark-x2.5-4b / native | r2 | (待填) |
+| E9-Q6 | spark-x2.5-4b / native | r3 | (待填) |
