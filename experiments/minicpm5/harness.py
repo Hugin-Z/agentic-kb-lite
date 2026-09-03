@@ -596,11 +596,41 @@ def run_query(cfg, system_prompt, query, tools_obj, protocol, tier):
         if stop:
             break
 
+    # ---- 撞上限后补一轮「无工具」的最终回合(第 2 步裁决)----
+    # 契约 §2 步骤 6a 明写:「已达硬上限(轮 = 3 或工具调用累计 = 12)且仍 0 命中,
+    # 明确告知'未找到相关内容'」。原实现撞上限即静默终止,final_answer 回落成之前的
+    # 状态段,模型根本没拿到出答案的机会。这里补一次请求:native 传 tools=None,
+    # text 不再执行任何工具块;**不追加任何指导语**,契约里已经写了该怎么做。
+    if rec["termination"]["reason"] in ("round_cap", "tool_cap"):
+        data, call_rec = chat(cfg["base_url"], cfg.get("api_key"), cfg["model_id"],
+                              messages, tools=None,
+                              timeout=max(10, MAX_WALL_SECONDS - elapsed() + 30),
+                              extra=cfg.get("extra_body"))
+        call_rec["seq"] = seq
+        call_rec["cap_final_turn"] = True
+        rec["api_calls"].append(call_rec)
+        seq += 1
+        if call_rec.get("ok"):
+            rec["raw_responses"].append(data)
+            m2 = (data.get("choices") or [{}])[0].get("message", {}) or {}
+            c2 = m2.get("content") or ""
+            messages.append({"role": "assistant", "content": c2})
+            rec["final_answer"] = c2
+            rec["cap_final_turn"] = True
+        else:
+            rec["cap_final_turn"] = False
+            rec["termination"]["detail"] = ((rec["termination"].get("detail") or "")
+                                            + " | 补最终回合失败: "
+                                            + str(call_rec.get("error"))[:200])
+    else:
+        rec["cap_final_turn"] = False
+
     rec["messages"] = messages
     rec["totals"] = {
         "tool_calls": tool_calls,
         "rounds": rounds,
         "continuation_nudges": nudges,
+        "cap_final_turn": rec["cap_final_turn"],
         "api_calls": len(rec["api_calls"]),
         "wall_s": round(elapsed(), 3),
         "prompt_tokens": sum(c.get("prompt_tokens") or 0 for c in rec["api_calls"]),

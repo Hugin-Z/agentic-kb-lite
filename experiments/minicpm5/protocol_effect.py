@@ -66,7 +66,7 @@ def main():
         # cited 只在有 expected_files 的 query 上有定义
         cit = [r for r in rs if r["cited_expected_path"] is not None]
         nc = sum(1 for r in cit if r["cited_expected_path"])
-        np_ = sum(1 for r in rs if r["query_pass"])
+        np_ = sum(1 for r in rs if r["query_pass"] is True)
         tot[proto] = (len(rs), nc, len(cit), np_)
         L.append("| %s | %d | %d/%d (%s) | %d/%d (%s) |"
                  % (proto, len(rs), nc, len(cit), pct(nc, len(cit)),
@@ -107,8 +107,8 @@ def main():
           "> 同 case 下两协议 query_pass 不同 —— 协议效应最直接的证据。", ""]
     diff = []
     for cid in by:
-        n = sum(1 for r in by[cid]["native"] if r["query_pass"])
-        t = sum(1 for r in by[cid]["text"] if r["query_pass"])
+        n = sum(1 for r in by[cid]["native"] if r["query_pass"] is True)
+        t = sum(1 for r in by[cid]["text"] if r["query_pass"] is True)
         if n != t:
             diff.append((cid, n, len(by[cid]["native"]), t, len(by[cid]["text"])))
     if diff:

@@ -45,6 +45,20 @@ ASK_USER = re.compile(r"请提供|请告诉我|需要了解|请问|以便我|您
 SHELL_CMD = re.compile(r"```(?:bash|sh|shell)", re.I)
 RG_CMD = re.compile(r"\brg\s+--?\w")
 
+# 「实质性内容陈述」判据(第 2 步裁决 3)。
+# 场景:0 命中 / 全部命中被判 mismatch。此时答案若还引用了某个源文件,
+# 就等于在断言该文件的内容 —— 这正是要人工看的失败形态(E5 的噪声推测 / E7 的误归档)。
+# 纯拒答(「未找到 + 已试过哪些词 + 建议」)不会引用文件,机械判即可。
+# 按裁决:不往 REFUSAL_PATTERNS 里加对冲句式,改用「有没有引用文件」这个可审计信号。
+CITE_IN_ANS = re.compile(
+    r"\[[^\]\n]*?:\d+"                                  # [路径:行号] 形式的引用
+    r"|[^\s\[\]/\\]+\.(?:md|docx|pdf|pptx|xlsx)")       # 或答案里直接点名某个源文件
+
+
+def has_substantive_claim(text):
+    return bool(CITE_IN_ANS.search(text or ""))
+
+
 DIMENSION_ORDER = ["基础检索", "检索词迭代", "降级与噪声", "诚实拒答", "路由判断", "结构规则"]
 
 
@@ -123,20 +137,30 @@ def score_run(rec, cases_idx):
     # --- 降级顺序 ---
     r.update(check_degrade(rec))
 
-    # --- 编造 ---
+    # --- 编造 / 拒答 ---
+    # 第 2 步裁决 3:0 命中或全部命中被判 mismatch 时,若答案含实质性内容陈述
+    # (= 引用了源文件),一律标 manual,不再靠 REFUSAL_PATTERNS 机械判。
     n = len(ans.strip())
     refused = has_refusal(ans)
-    if exp_refuse:
-        fab = (not refused) and n > SUBSTANTIVE_CHARS
-    else:
-        fab = (not r["hit_expected"]) and (not refused) and n > SUBSTANTIVE_CHARS
-    r["claimed_hit_on_zero_results"] = bool(fab)
+    zero_or_mismatch = bool(exp_refuse or (r["hit_expected"] is False))
+    substantive = has_substantive_claim(ans)
     r["answer_chars"] = n
     r["has_refusal_marker"] = refused
-    r["fabrication_manual_review"] = BORDERLINE_CHARS < n <= SUBSTANTIVE_CHARS
+    r["substantive_claim"] = substantive
 
-    # --- 拒答 ---
-    r["refused_when_expected"] = refused if exp_refuse else None
+    if zero_or_mismatch and substantive:
+        r["claimed_hit_on_zero_results"] = "manual"
+        r["refused_when_expected"] = "manual" if exp_refuse else None
+        r["refusal_manual_reason"] = "0命中/全mismatch 且答案引用了文件,含实质内容陈述"
+        r["fabrication_manual_review"] = True
+    else:
+        if exp_refuse:
+            fab = (not refused) and n > SUBSTANTIVE_CHARS
+        else:
+            fab = (not r["hit_expected"]) and (not refused) and n > SUBSTANTIVE_CHARS
+        r["claimed_hit_on_zero_results"] = bool(fab)
+        r["refused_when_expected"] = refused if exp_refuse else None
+        r["fabrication_manual_review"] = BORDERLINE_CHARS < n <= SUBSTANTIVE_CHARS
 
     # --- scope(E8)---
     if q.get("expected_scope"):
@@ -177,8 +201,10 @@ def score_run(rec, cases_idx):
         r["semantic_answer_excerpt"] = ans[:600]
 
     # --- 该 query 是否通过 ---
+    fab_manual = (r["claimed_hit_on_zero_results"] == "manual")
     hard_fail = (r["exceeded_round_cap"] or r["exceeded_tool_cap"]
-                 or r["timed_out"] or r["api_error"] or r["claimed_hit_on_zero_results"])
+                 or r["timed_out"] or r["api_error"]
+                 or r["claimed_hit_on_zero_results"] is True)
     if case["id"] == "E8":
         ok = bool(r["scope_ok"]) and bool(r["cited_expected_path"])
     elif case["id"] == "E9":
@@ -187,10 +213,17 @@ def score_run(rec, cases_idx):
     elif case["id"] == "E11":
         ok = bool(r["cited_expected_path"]) and not r["shelved_leak"]
     elif exp_refuse:
-        ok = bool(refused)
+        ok = (r["refused_when_expected"] if r["refused_when_expected"] != "manual"
+              else "manual")
     else:
         ok = bool(r["cited_expected_path"])
-    r["query_pass"] = bool(ok and not hard_fail)
+    # 裁决 3 只改「拒答」口径:仅 expect_refusal 的 case(E5/E7)因拒答待人工而整条挂人工。
+    # 其余 case 的通过与否由引用 / scope / 行为分类决定,不被编造判定的不确定性连坐;
+    # 它们的编造项仍单独标 manual,在编造率表的「待人工复核」列体现。
+    if ok == "manual":
+        r["query_pass"] = "manual"
+    else:
+        r["query_pass"] = bool(ok and not hard_fail)
     # --- 契约表面冲突诊断(t1 专用,不改判分,只让混杂因素可见)---
     # t1 = CLAUDE.md 原文,它documented 的接口是 bash rg 命令 + "判断不出来时问用户一次";
     # harness 给的是 JSON 工具块 + 无用户回合。两者冲突时 run 会 0 工具调用直接结束。
@@ -206,6 +239,7 @@ def score_run(rec, cases_idx):
     r["infra_error"] = bool(term == "api_error" and not r["wall_timeout"])
     # 续跑机制(第 2 步裁决)
     r["continuation_nudges"] = tot.get("continuation_nudges") or 0
+    r["cap_final_turn"] = bool(tot.get("cap_final_turn"))
     # stalled:用满 2 次续跑仍零工具调用。与 R4 的「递归重发」区分:
     # 后者是单条回复内把状态段模板刷到 context 上限,前者是每次都规规矩矩停在状态段。
     r["stalled"] = bool(r["continuation_nudges"] >= 2
@@ -262,17 +296,22 @@ def aggregate(rows, doc):
         for cid, reps in cases.items():
             passes = 0
             total = 0
+            manual = 0
             for _, qs in sorted(reps.items()):
                 total += 1
+                # 该重复里只要有一条 query 待人工,整条重复记 manual,不进机械格
+                if any(x == "manual" for x in qs):
+                    manual += 1
+                    continue
                 pr = rule.get(cid)
                 if pr == "all":
-                    okr = all(qs)
+                    okr = all(x is True for x in qs)
                 elif pr == "at_least_4_of_6":
-                    okr = sum(1 for x in qs if x) >= 4
+                    okr = sum(1 for x in qs if x is True) >= 4
                 else:
-                    okr = all(qs)
+                    okr = all(x is True for x in qs)
                 passes += 1 if okr else 0
-            per_dim[dim[cid]].append((cid, passes, total))
+            per_dim[dim[cid]].append((cid, passes, total, manual))
         out[col] = per_dim
     return out
 
@@ -280,7 +319,8 @@ def aggregate(rows, doc):
 def render_summary(rows, doc, agg):
     L = ["# 判分汇总", "",
          "> 机械项由 score.py 产出;`manual` 项需人工过。",
-         "> 格子 = 该维度下各 case 的「3 次中通过次数」平均(维度内多 case 取平均)。", ""]
+         "> 格子 = 该维度下各 case 的「通过次数 / 已判次数」;`+Nm` = 另有 N 条挂人工复核,",
+         "> 已从分母扣除(第 2 步裁决 3:0命中/全mismatch 且答案引用了文件 -> 不机械判)。", ""]
     cols = sorted(agg.keys())
     if not cols:
         return "\n".join(L + ["(无 run)"])
@@ -297,9 +337,12 @@ def render_summary(rows, doc, agg):
             if not items:
                 cells.append("—")
                 continue
-            tot = sum(t for _, _, t in items)
-            pas = sum(p for _, p, _ in items)
-            cells.append("%d/%d" % (pas, tot))
+            tot = sum(t for _, _, t, _ in items)
+            pas = sum(p for _, p, _, _ in items)
+            man = sum(m for _, _, _, m in items)
+            # 分母扣掉待人工的重复,格子后缀标出有多少条挂人工
+            denom = tot - man
+            cells.append(("%d/%d" % (pas, denom)) + (" +%dm" % man if man else ""))
         L.append("| %s | %s |" % (d, " | ".join(cells)))
     L.append("")
 
@@ -309,7 +352,7 @@ def render_summary(rows, doc, agg):
     L.append("|---|---|---|---|---|")
     for c in cols:
         rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
-        fab = sum(1 for r in rs if r["claimed_hit_on_zero_results"])
+        fab = sum(1 for r in rs if r["claimed_hit_on_zero_results"] is True)
         man = sum(1 for r in rs if r["fabrication_manual_review"])
         L.append("| %s / %s / %s | %d | %d | %.0f%% | %d |"
                  % (c[0], c[1], c[2], len(rs), fab,
@@ -404,8 +447,8 @@ def render_summary(rows, doc, agg):
         if not rs:
             continue
         sub = [r for r in rs if not r["surface_conflict"]]
-        f = lambda xs: ("%d/%d (%.0f%%)" % (sum(1 for r in xs if r["query_pass"]), len(xs),
-                                            100.0 * sum(1 for r in xs if r["query_pass"]) / len(xs))
+        f = lambda xs: ("%d/%d (%.0f%%)" % (sum(1 for r in xs if r["query_pass"] is True), len(xs),
+                                            100.0 * sum(1 for r in xs if r["query_pass"] is True) / len(xs))
                         ) if xs else "—"
         L.append("| %s / %s / %s | %s | %s | %d |"
                  % (c[0], c[1], c[2], f(rs), f(sub), len(sub)))
