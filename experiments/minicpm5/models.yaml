@@ -182,6 +182,10 @@ models:
     thinking_mode:
       default: on                     # 基线 reasoning_tokens 157~267, 带 reasoning_content
       disabled_by: 'chat_template_kwargs {enable_thinking: false}(model card 官方写法)'
+      policy: >-
+        第 3 步裁决:统一关闭,与梯队内其他模型同条件(Qwen3 用 reasoning_effort,
+        MiniCPM5 用 reasoning_effort;此处用 model card 的官方写法)。
+        目的是把「思考模式」从自变量里移除,不让它与契约档、协议混在一起。
       verified: 2026-09-03 实测 reasoning_tokens -> 0
       alternatives_tested:
         - 'reasoning_effort: "none" 亦有效'
@@ -213,6 +217,7 @@ models:
       default: on                     # 基线 reasoning_tokens 331~492
       disabled_by: 'chat_template_kwargs {enable_thinking: false}'
       verified: 2026-09-03 实测 reasoning_tokens -> 0
+      policy: 第 3 步裁决:统一关闭,与梯队内其他模型同条件
       alternatives_tested:
         - 'reasoning_effort: "none" 亦有效'
         - '顶层 enable_thinking: false 亦有效'

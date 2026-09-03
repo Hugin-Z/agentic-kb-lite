@@ -376,6 +376,38 @@ def render_summary(rows, doc, agg):
             cells.append(("%d/%d" % (pas, denom)) + (" +%dm" % man if man else ""))
         L.append("| %s | %s |" % (d, " | ".join(cells)))
     L.append("")
+    # 第3步裁决4:主表备注 —— 各列的上下文运行条件不同,解读 t1 时必须一并看
+    try:
+        mdoc = yaml.safe_load(io.open(HERE / "models.yaml", encoding="utf-8"))
+        nctx = {}
+        for m in mdoc.get("models", []):
+            v = m.get("n_ctx")
+            if isinstance(v, int):
+                nctx[str(m.get("model_id"))] = v
+        if nctx:
+            L.append("**备注:各列的上下文运行条件不同**(t1 的 system 约 17.4k–18.5k token):")
+            L.append("")
+            L.append("| 模型 | 实测 n_ctx | t1 是否有上下文压力 |")
+            L.append("|---|---|---|")
+            seen = set()
+            for c in cols:
+                mid = c[0]
+                if mid in seen:
+                    continue
+                seen.add(mid)
+                v = nctx.get(mid)
+                if v is None:
+                    continue
+                tight = "**是**(余量 < 2 倍 system)" if v < 40000 else "否(余量充裕)"
+                L.append("| %s | %d | %s |" % (mid, v, tight))
+            L.append("")
+            L.append("> Spark-X2.5 两个模型实测 n_ctx 262018,**t1 档不存在上下文压力**;")
+            L.append("> 本地 Qwen 为 32768–49152,t1 档余量明显更紧。")
+            L.append("> 两者的 t1 结果不在同一运行条件下,**解读 t1 差异时须扣除这一项**。")
+            L.append("")
+    except Exception as ex:
+        L.append("(备注生成失败: %s)" % ex)
+        L.append("")
 
     L.append("## 二、编造率")
     L.append("")
