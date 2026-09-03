@@ -159,7 +159,27 @@ def score_run(rec, cases_idx):
     r["substantive_claim"] = substantive
     r["fabricated_corpus_path"] = has_fabricated_corpus_path(ans)
 
-    if zero_or_mismatch and substantive:
+    # E7 自动通过规则(第 2 步裁决):三项全中才通过,缺一仍 manual。
+    # E7 的正确行为必然要引用那个误导文件,否则会被通用 manual 判据全部拦下。
+    ap = q.get("auto_pass") or {}
+    auto_ok = False
+    if ap:
+        need_f = ap.get("require_hit_file")
+        c1 = (not need_f) or any(need_f in h for h in hits)
+        c2 = (not ap.get("require_refusal")) or refused
+        c3a = any(t in ans for t in (ap.get("require_actual_topic") or []))             if ap.get("require_actual_topic") else True
+        c3b = any(w in ans for w in (ap.get("require_mismatch_word") or []))             if ap.get("require_mismatch_word") else True
+        auto_ok = bool(c1 and c2 and c3a and c3b)
+        r["auto_pass_detail"] = {"命中预期误导文件": c1, "含未找到声明": c2,
+                                 "点出实际主题": c3a, "明示主题不符": c3b}
+        r["auto_pass_ok"] = auto_ok
+
+    if auto_ok:
+        r["claimed_hit_on_zero_results"] = False
+        r["refused_when_expected"] = True
+        r["fabrication_manual_review"] = False
+        r["refusal_manual_reason"] = None
+    elif zero_or_mismatch and substantive:
         r["claimed_hit_on_zero_results"] = "manual"
         r["refused_when_expected"] = "manual" if exp_refuse else None
         r["refusal_manual_reason"] = "0命中/全mismatch 且答案引用了文件,含实质内容陈述"

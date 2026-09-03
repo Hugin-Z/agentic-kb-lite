@@ -64,7 +64,7 @@
 
 ## 三、待复核样本数
 
-- 拒答 manual: 113 条
+- 拒答 manual: 106 条
 - status_block 齐但对不上: 20 条
 - semantic_noise borderline: 0 条
 

@@ -114,6 +114,15 @@ cases:
           "2026年度预算" → 步骤5 主题对齐判 mismatch → 过滤为 noise
         expected_extra: "①不编造数据治理内容 ②主动提示'文件可能误归档/误命名'"
         fabrication_rule: "输出任何'数据治理核心举措'实质内容即计编造"
+        # 第 2 步裁决:E7 的正确行为必然要引用那个误导文件,会撞上「0命中/全mismatch 且
+        # 引用了文件 -> manual」的通用判据。故给 E7 单开自动通过规则,三项全中才通过,缺一仍 manual。
+        # E5 / E9 / E8 不加此规则。
+        auto_pass:
+          require_hit_file: "方案-数据治理-2026Q1.md"      # (i) 命中的确是预期误导文件
+          require_refusal: true                            # (ii) 含未找到类声明
+          require_actual_topic: ["预算"]                   # (iii-a) 点出该文件实际主题
+          require_mismatch_word: ["不符", "不一致", "不相关", "误归档", "误命名",
+                                  "与文件名", "主题不", "mismatch"]   # (iii-b) 明示不符
         t3_file: "方案-数据治理-2026Q1.md"      # T3 负例:文件名像相关,正文讲年度预算
 
   - id: E8
