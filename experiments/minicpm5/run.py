@@ -62,7 +62,7 @@ def model_cfg(m, env):
 
 
 def tier_text(tier):
-    p = TIERS / ("%s_%s.md" % (tier, {"t1": "full", "t2": "compact", "t3": "synth"}[tier]))
+    p = TIERS / ("%s_%s.md" % (tier, {"t1": "full", "t2": "compact", "t2b": "compact", "t3": "synth"}[tier]))
     if not p.is_file():
         raise SystemExit("tier 文件不存在: %s" % p)
     return p.read_text(encoding="utf-8")
@@ -170,7 +170,7 @@ def run_synth(cfg, system_prompt, q, tier):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--tier", default="t2", choices=["t1", "t2", "t3"])
+    ap.add_argument("--tier", default="t2", choices=["t1", "t2", "t2b", "t3"])
     ap.add_argument("--protocol", default="native", choices=["native", "text"])
     ap.add_argument("--repeat", type=int, default=3)
     ap.add_argument("--cases", default="")

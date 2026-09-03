@@ -401,6 +401,12 @@ def render_summary(rows, doc, agg):
                 tight = "**是**(余量 < 2 倍 system)" if v < 40000 else "否(余量充裕)"
                 L.append("| %s | %d | %s |" % (mid, v, tight))
             L.append("")
+            L.append("")
+            L.append("**t2 列的契约版本不一致**:四个 API 模型(Spark-4B / Spark-1.7B /")
+            L.append("MiniCPM5-2B / DeepSeek)另跑了 **t2b**(状态段加第六项『本轮决策』);")
+            L.append("本地三个模型(qwen2.5-7b / qwen3-4b / qwen3-1.7b)**仍为 t2a**,未跑 t2b。")
+            L.append("**t2a 与 t2b 两列不可直接比**,对照见 `results/ablation-t2.md`。")
+            L.append("")
             L.append("> Spark-X2.5 两个模型实测 n_ctx 262018,**t1 档不存在上下文压力**;")
             L.append("> 本地 Qwen 为 32768–49152,t1 档余量明显更紧。")
             L.append("> 两者的 t1 结果不在同一运行条件下,**解读 t1 差异时须扣除这一项**。")
