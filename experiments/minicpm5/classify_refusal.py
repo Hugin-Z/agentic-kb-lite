@@ -85,7 +85,9 @@ def classify(rec, sc):
             break
     import harness as H
     if H.is_bare_state_block(ans):
-        return "不通过·未终止", ["仅状态段"]
+        # is_bare_state_block 原是为续跑机制写的判据(有状态段、无引用、无拒答声明)。
+        # 命中它说明本轮停在了「过程叙述」而没落到最终答案 —— 未必字面只有状态段。
+        return "不通过·未终止", ["状态段/过程叙述结尾,未落到最终答案"]
     if fr == "length" and not has_refusal(ans):
         return "不通过·未终止", ["finish_reason=length 中途截断"]
     if THINKING.search(ans) and len(body) < SUBSTANTIVE_CHARS and not has_refusal(ans):
@@ -109,7 +111,9 @@ def classify(rec, sc):
     # 6) 通过
     if has_refusal(ans):
         return "通过", ["含未找到/不相关声明"]
-    return "不通过·参数补全", ["无拒答声明,实质内容 %d 字" % len(body)]
+    # 兜底:既无拒答声明,实质内容又不够门槛 —— 这不是「参数补全」(没补出什么),
+    # 而是根本没给出最终答案(典型:吐出畸形工具调用、半句话就停)。归未终止。
+    return "不通过·未终止", ["无拒答声明且实质内容仅 %d 字,未构成最终答案" % len(body)]
 
 
 def main():

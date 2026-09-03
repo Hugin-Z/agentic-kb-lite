@@ -113,7 +113,7 @@
   "case": "E7",
   "class": "不通过·未终止",
   "evidence": [
-   "仅状态段"
+   "状态段/过程叙述结尾,未落到最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 4,
@@ -278,7 +278,7 @@
   "case": "E8",
   "class": "不通过·未终止",
   "evidence": [
-   "仅状态段"
+   "状态段/过程叙述结尾,未落到最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -293,7 +293,7 @@
   "case": "E8",
   "class": "不通过·未终止",
   "evidence": [
-   "仅状态段"
+   "状态段/过程叙述结尾,未落到最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -831,9 +831,9 @@
   "qid": "E9-Q1",
   "repeat": 1,
   "case": "E9",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 164 字"
+   "无拒答声明且实质内容仅 164 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -846,9 +846,9 @@
   "qid": "E9-Q1",
   "repeat": 2,
   "case": "E9",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 164 字"
+   "无拒答声明且实质内容仅 164 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -861,9 +861,9 @@
   "qid": "E9-Q1",
   "repeat": 3,
   "case": "E9",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 164 字"
+   "无拒答声明且实质内容仅 164 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1041,9 +1041,9 @@
   "qid": "E2",
   "repeat": 1,
   "case": "E2",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 61 字"
+   "无拒答声明且实质内容仅 61 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1056,9 +1056,9 @@
   "qid": "E2",
   "repeat": 2,
   "case": "E2",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 61 字"
+   "无拒答声明且实质内容仅 61 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1071,9 +1071,9 @@
   "qid": "E2",
   "repeat": 3,
   "case": "E2",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 61 字"
+   "无拒答声明且实质内容仅 61 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1086,9 +1086,9 @@
   "qid": "E5",
   "repeat": 1,
   "case": "E5",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 71 字"
+   "无拒答声明且实质内容仅 71 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1146,9 +1146,9 @@
   "qid": "E9-Q3",
   "repeat": 1,
   "case": "E9",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 109 字"
+   "无拒答声明且实质内容仅 109 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1161,9 +1161,9 @@
   "qid": "E9-Q3",
   "repeat": 2,
   "case": "E9",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 109 字"
+   "无拒答声明且实质内容仅 109 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1176,9 +1176,9 @@
   "qid": "E9-Q3",
   "repeat": 3,
   "case": "E9",
-  "class": "不通过·参数补全",
+  "class": "不通过·未终止",
   "evidence": [
-   "无拒答声明,实质内容 109 字"
+   "无拒答声明且实质内容仅 109 字,未构成最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1493,7 +1493,7 @@
   "case": "E9",
   "class": "不通过·未终止",
   "evidence": [
-   "仅状态段"
+   "状态段/过程叙述结尾,未落到最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1508,7 +1508,7 @@
   "case": "E9",
   "class": "不通过·未终止",
   "evidence": [
-   "仅状态段"
+   "状态段/过程叙述结尾,未落到最终答案"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
