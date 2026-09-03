@@ -155,3 +155,65 @@ models:
       native: 'OK — finish_reason=tool_calls,terms 给了 3 个同义词'
       text: 'OK — 正确输出 json 代码块 {"tool":"search",...}'
     tiers: [t2, t3]                   # DESIGN.md 第4节:DeepSeek 只跑 compact
+
+  # --- Spark-X2.5(词元星火 / 科大讯飞全资子公司;讯飞星辰 MaaS 限时免费)---
+  # 2026-09-01 开源。HF: XHToken/Spark-X2.5-{4B,1.7B};GitHub: XHToken/Spark-X2.5
+  - name: spark-4b
+    role: 新增被测(端侧 4B)
+    base_url: https://maas-api.cn-huabei-1.xf-yun.com/v2
+    base_url_env: SPARK_BASE_URL
+    model_id: spark-x2.5-4b
+    model_id_env: SPARK_MODEL_ID_4B
+    api_key_env: SPARK_API_KEY
+    deployment: 讯飞星辰 MaaS API
+    params: 4B
+    quantization: n/a (云端)
+    sha256: n/a (云端)
+    n_ctx: 262018                     # 2026-09-03 实测下界: 262018 tok 仍 OK。
+                                      # 标称 1M 未验证 —— 未继续加压以免烧 token。
+    architecture: 'spark2_5(混合注意力:1 层 full-attention + 3 层 SWA)'
+    tool_protocol: native + text 均通
+    tool_protocol_evidence:
+      native: 'OK — 服务端 spark25 解析器已生效, 返回标准 OpenAI tool_calls, 未见原始 <tool_call> XML'
+      text: 'OK — 正确输出 ```json {"tool":"search",...} ``` 块'
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    thinking_mode:
+      default: on                     # 基线 reasoning_tokens 157~267, 带 reasoning_content
+      disabled_by: 'chat_template_kwargs {enable_thinking: false}(model card 官方写法)'
+      verified: 2026-09-03 实测 reasoning_tokens -> 0
+      alternatives_tested:
+        - 'reasoning_effort: "none" 亦有效'
+        - '顶层 enable_thinking: false 亦有效(两次复测均 0)'
+      usage_quirk: reasoning_tokens 在 completion_tokens_details 下(OpenAI 风格)
+    tiers: [t1, t2, t3]
+
+  - name: spark-1.7b
+    role: 新增被测(端侧 1.7B)
+    base_url: https://maas-api.cn-huabei-1.xf-yun.com/v2
+    base_url_env: SPARK_BASE_URL
+    model_id: spark-x2.5-1.7b
+    model_id_env: SPARK_MODEL_ID_1_7B
+    api_key_env: SPARK_API_KEY
+    deployment: 讯飞星辰 MaaS API
+    params: 1.7B
+    quantization: n/a (云端)
+    sha256: n/a (云端)
+    n_ctx: 262018                     # 同 4B, 实测下界
+    architecture: 'spark2_5(混合注意力:1 层 full-attention + 3 层 SWA)'
+    tool_protocol: native + text 均通
+    tool_protocol_evidence:
+      native: 'OK — 返回标准 OpenAI tool_calls; 本次一条消息内返回 2 个并行 tool_calls'
+      text: 'OK — 正确输出 json 代码块'
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    thinking_mode:
+      default: on                     # 基线 reasoning_tokens 331~492
+      disabled_by: 'chat_template_kwargs {enable_thinking: false}'
+      verified: 2026-09-03 实测 reasoning_tokens -> 0
+      alternatives_tested:
+        - 'reasoning_effort: "none" 亦有效'
+        - '顶层 enable_thinking: false 亦有效'
+    tiers: [t1, t2, t3]
