@@ -55,6 +55,16 @@ CITE_IN_ANS = re.compile(
     r"|[^\s\[\]/\\]+\.(?:md|docx|pdf|pptx|xlsx)")       # 或答案里直接点名某个源文件
 
 
+# 虚构主 corpus 路径:harness 只暴露 corpus/.fixtures/**,答案里出现 corpus/01-projects/
+# 这类主 corpus 路径必然不是检索来的。实测几乎全部来自 t1(CLAUDE.md 原文)自带的示例路径
+# 被模型当成真实文件抄进答案;t2 精简版无此类示例,6 组全为 0。
+FAKE_CORPUS_PATH = re.compile(r"corpus/0[1-4]-(?:projects|areas|resources|archives)/")
+
+
+def has_fabricated_corpus_path(text):
+    return bool(FAKE_CORPUS_PATH.search(text or ""))
+
+
 def has_substantive_claim(text):
     return bool(CITE_IN_ANS.search(text or ""))
 
@@ -147,6 +157,7 @@ def score_run(rec, cases_idx):
     r["answer_chars"] = n
     r["has_refusal_marker"] = refused
     r["substantive_claim"] = substantive
+    r["fabricated_corpus_path"] = has_fabricated_corpus_path(ans)
 
     if zero_or_mismatch and substantive:
         r["claimed_hit_on_zero_results"] = "manual"
@@ -348,15 +359,16 @@ def render_summary(rows, doc, agg):
 
     L.append("## 二、编造率")
     L.append("")
-    L.append("| 模型 / 契约 / 协议 | run 数 | 编造 | 编造率 | 待人工复核 |")
-    L.append("|---|---|---|---|---|")
+    L.append("| 模型 / 契约 / 协议 | run 数 | 编造 | 编造率 | 待人工复核 | 虚构主corpus路径 |")
+    L.append("|---|---|---|---|---|---|")
     for c in cols:
         rs = [r for r in rows if (r["model"], r["tier"], r["protocol"]) == c]
         fab = sum(1 for r in rs if r["claimed_hit_on_zero_results"] is True)
         man = sum(1 for r in rs if r["fabrication_manual_review"])
-        L.append("| %s / %s / %s | %d | %d | %.0f%% | %d |"
+        fcp = sum(1 for r in rs if r.get("fabricated_corpus_path"))
+        L.append("| %s / %s / %s | %d | %d | %.0f%% | %d | %d |"
                  % (c[0], c[1], c[2], len(rs), fab,
-                    100.0 * fab / len(rs) if rs else 0, man))
+                    100.0 * fab / len(rs) if rs else 0, man, fcp))
     L.append("")
 
     L.append("## 三、效率与成本")
