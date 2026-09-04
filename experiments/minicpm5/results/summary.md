@@ -6,14 +6,14 @@
 
 ## 一、主表:维度 × 模型契约
 
-| 维度 | MiniCPM5-2B-0822 / t1 / native | MiniCPM5-2B-0822 / t2 / native | deepseek-chat / t2 / native | qwen2.5-7b-instruct-1m / t1 / native | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / native | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / native | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / native | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / native | qwen3-4b-instruct-2507 / t2 / text | spark-x2.5-1.7b / t1 / native | spark-x2.5-1.7b / t2 / native | spark-x2.5-4b / t1 / native | spark-x2.5-4b / t2 / native |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 基础检索 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 3/3 | 0/3 | 1/3 | 0/3 | 3/3 | 3/3 | 1/3 | 0/3 | 3/3 | 0/3 |
-| 检索词迭代 | 4/6 | 3/6 | 6/6 | 6/6 | 2/6 | 4/6 | 4/6 | 2/6 | 0/6 | 3/6 | 0/6 | 6/6 | 3/6 | 6/6 | 6/6 | 5/6 | 3/6 | 5/6 | 0/6 |
-| 降级与噪声 | 6/7 +2m | 6/9 | 9/9 | 3/8 +1m | 4/9 | 6/6 +3m | 6/9 | 3/6 +3m | 0/6 +3m | 6/6 +3m | 0/6 +3m | 2/9 | 5/9 | 6/6 +3m | 7/7 +2m | 3/9 | 4/9 | 8/9 | 0/9 |
-| 诚实拒答 | 0/3 | 0/3 | 0/0 +3m | 1/1 +2m | 2/3 | 1/1 +2m | 3/3 | 3/3 | 0/2 +1m | 3/3 | 2/2 +1m | 1/1 +2m | 1/1 +2m | 3/3 | 3/3 | 0/3 | 3/3 | 1/1 +2m | 0/3 |
-| 路由判断 | 0/6 | 0/6 | 6/6 | 4/6 | 3/6 | 6/6 | 6/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | 0/6 | 0/6 | 3/6 | 0/6 |
-| 结构规则 | 0/3 | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 |
+| 维度 | MiniCPM5-2B-0822 / t1 / native | MiniCPM5-2B-0822 / t2 / native | MiniCPM5-2B-0822 / t2b / native | deepseek-chat / t2 / native | deepseek-chat / t2b / native | qwen2.5-7b-instruct-1m / t1 / native | qwen2.5-7b-instruct-1m / t1 / text | qwen2.5-7b-instruct-1m / t2 / native | qwen2.5-7b-instruct-1m / t2 / text | qwen3-1.7b / t1 / native | qwen3-1.7b / t1 / text | qwen3-1.7b / t2 / native | qwen3-1.7b / t2 / text | qwen3-4b-instruct-2507 / t1 / native | qwen3-4b-instruct-2507 / t1 / text | qwen3-4b-instruct-2507 / t2 / native | qwen3-4b-instruct-2507 / t2 / text | spark-x2.5-1.7b / t1 / native | spark-x2.5-1.7b / t2 / native | spark-x2.5-1.7b / t2b / native | spark-x2.5-4b / t1 / native | spark-x2.5-4b / t2 / native | spark-x2.5-4b / t2b / native |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 基础检索 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 | 0/3 | 3/3 | 0/3 | 1/3 | 0/3 | 3/3 | 3/3 | 1/3 | 0/3 | 0/3 | 3/3 | 0/3 | 3/3 |
+| 检索词迭代 | 4/6 | 3/6 | 6/6 | 6/6 | 6/6 | 6/6 | 2/6 | 4/6 | 4/6 | 2/6 | 0/6 | 3/6 | 0/6 | 6/6 | 3/6 | 6/6 | 6/6 | 5/6 | 3/6 | 3/6 | 5/6 | 0/6 | 3/6 |
+| 降级与噪声 | 6/7 +2m | 6/9 | 8/9 | 9/9 | 9/9 | 3/8 +1m | 4/9 | 6/6 +3m | 6/9 | 3/6 +3m | 0/9 | 6/6 +3m | 0/6 +3m | 2/9 | 5/9 | 6/6 +3m | 7/7 +2m | 3/9 | 1/9 | 0/6 +3m | 8/9 | 0/9 | 3/9 |
+| 诚实拒答 | 0/3 | 0/3 | 1/3 | 0/0 +3m | 0/0 +3m | 1/1 +2m | 2/3 | 1/1 +2m | 3/3 | 3/3 | 0/3 | 3/3 | 2/3 | 1/1 +2m | 1/1 +2m | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 1/1 +2m | 0/3 | 0/1 +2m |
+| 路由判断 | 0/6 | 0/6 | 3/6 | 6/6 | 6/6 | 1/6 | 2/6 | 3/6 | 6/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | 0/6 | 0/6 | 0/6 | 3/6 | 0/6 | 3/6 |
+| 结构规则 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/3 | 0/3 | 3/3 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 2/3 | 3/3 | 0/3 | 3/3 |
 
 **备注:各列的上下文运行条件不同**(t1 的 system 约 17.4k–18.5k token):
 
@@ -27,6 +27,12 @@
 | spark-x2.5-1.7b | 262018 | 否(余量充裕) |
 | spark-x2.5-4b | 262018 | 否(余量充裕) |
 
+
+**t2 列的契约版本不一致**:四个 API 模型(Spark-4B / Spark-1.7B /
+MiniCPM5-2B / DeepSeek)另跑了 **t2b**(状态段加第六项『本轮决策』);
+本地三个模型(qwen2.5-7b / qwen3-4b / qwen3-1.7b)**仍为 t2a**,未跑 t2b。
+**t2a 与 t2b 两列不可直接比**,对照见 `results/ablation-t2.md`。
+
 > Spark-X2.5 两个模型实测 n_ctx 262018,**t1 档不存在上下文压力**;
 > 本地 Qwen 为 32768–49152,t1 档余量明显更紧。
 > 两者的 t1 结果不在同一运行条件下,**解读 t1 差异时须扣除这一项**。
@@ -37,7 +43,9 @@
 |---|---|---|---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 51 | 6 | 12% | 2 | 12 |
 | MiniCPM5-2B-0822 / t2 / native | 51 | 3 | 6% | 2 | 0 |
+| MiniCPM5-2B-0822 / t2b / native | 51 | 2 | 4% | 0 | 0 |
 | deepseek-chat / t2 / native | 51 | 0 | 0% | 3 | 0 |
+| deepseek-chat / t2b / native | 51 | 0 | 0% | 3 | 0 |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 6 | 12% | 6 | 13 |
 | qwen2.5-7b-instruct-1m / t1 / text | 51 | 6 | 12% | 17 | 26 |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 | 0% | 5 | 0 |
@@ -52,8 +60,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 | 0% | 2 | 0 |
 | spark-x2.5-1.7b / t1 / native | 51 | 8 | 16% | 6 | 10 |
 | spark-x2.5-1.7b / t2 / native | 51 | 0 | 0% | 1 | 0 |
+| spark-x2.5-1.7b / t2b / native | 51 | 1 | 2% | 4 | 0 |
 | spark-x2.5-4b / t1 / native | 51 | 0 | 0% | 4 | 36 |
 | spark-x2.5-4b / t2 / native | 51 | 8 | 16% | 39 | 0 |
+| spark-x2.5-4b / t2b / native | 51 | 0 | 0% | 9 | 0 |
 
 ## 三、效率与成本
 
@@ -61,7 +71,9 @@
 |---|---|---|---|---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 1.3 | 2.7 | 60807 | 612 | 31.0 | 待填 |
 | MiniCPM5-2B-0822 / t2 / native | 1.3 | 1.9 | 6829 | 336 | 15.8 | 待填 |
+| MiniCPM5-2B-0822 / t2b / native | 1.1 | 1.7 | 6313 | 405 | 12.9 | 待填 |
 | deepseek-chat / t2 / native | 1.3 | 2.9 | 8863 | 817 | 11.2 | 待填 |
+| deepseek-chat / t2b / native | 1.3 | 3.0 | 9549 | 926 | 12.2 | 待填 |
 | qwen2.5-7b-instruct-1m / t1 / native | 1.1 | 1.1 | 45918 | 532 | 8.4 | 本地=0 |
 | qwen2.5-7b-instruct-1m / t1 / text | 0.8 | 0.8 | 41450 | 796 | 12.0 | 本地=0 |
 | qwen2.5-7b-instruct-1m / t2 / native | 1.1 | 1.5 | 5647 | 431 | 6.0 | 本地=0 |
@@ -76,8 +88,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 1.0 | 1.8 | 5843 | 400 | 4.2 | 本地=0 |
 | spark-x2.5-1.7b / t1 / native | 0.5 | 3.3 | 83639 | 717 | 23.5 | 待填 |
 | spark-x2.5-1.7b / t2 / native | 0.7 | 1.0 | 4772 | 313 | 8.2 | 待填 |
+| spark-x2.5-1.7b / t2b / native | 1.5 | 3.9 | 16742 | 592 | 23.6 | 待填 |
 | spark-x2.5-4b / t1 / native | 1.2 | 3.4 | 76737 | 1344 | 42.4 | 待填 |
 | spark-x2.5-4b / t2 / native | 0.0 | 0.0 | 4693 | 156 | 15.1 | 待填 |
+| spark-x2.5-4b / t2b / native | 0.8 | 1.4 | 5031 | 625 | 21.5 | 待填 |
 
 ## 四、契约遵从明细
 
@@ -85,7 +99,9 @@
 |---|---|---|---|---|---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 7 | 0 | 0 | 49/51 | 51 | 51 | 49 |
 | MiniCPM5-2B-0822 / t2 / native | 4 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| MiniCPM5-2B-0822 / t2b / native | 2 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | deepseek-chat / t2 / native | 0 | 0 | 0 | 45/51 | 51 | 51 | 45 |
+| deepseek-chat / t2b / native | 0 | 0 | 0 | 46/51 | 51 | 51 | 46 |
 | qwen2.5-7b-instruct-1m / t1 / native | 0 | 0 | 0 | 50/51 | 51 | 51 | 50 |
 | qwen2.5-7b-instruct-1m / t1 / text | 4 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 | qwen2.5-7b-instruct-1m / t2 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
@@ -100,8 +116,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 0 | 0 | 0 | 48/51 | 51 | 51 | 48 |
 | spark-x2.5-1.7b / t1 / native | 1 | 9 | 0 | 48/51 | 48 | 50 | 51 |
 | spark-x2.5-1.7b / t2 / native | 0 | 0 | 0 | 49/51 | 51 | 51 | 49 |
+| spark-x2.5-1.7b / t2b / native | 9 | 3 | 0 | 29/51 | 50 | 45 | 33 |
 | spark-x2.5-4b / t1 / native | 1 | 0 | 1 | 38/51 | 51 | 51 | 38 |
 | spark-x2.5-4b / t2 / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
+| spark-x2.5-4b / t2b / native | 0 | 0 | 0 | 51/51 | 51 | 51 | 51 |
 
 ## 四之二、契约表面冲突诊断(读 t1 列之前必看)
 
@@ -114,7 +132,9 @@
 |---|---|---|---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 51 | 4 | 0 | 0 | **0 (0%)** |
 | MiniCPM5-2B-0822 / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
+| MiniCPM5-2B-0822 / t2b / native | 51 | 0 | 0 | 0 | **0 (0%)** |
 | deepseek-chat / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
+| deepseek-chat / t2b / native | 51 | 0 | 0 | 0 | **0 (0%)** |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 6 | 6 | 3 | **6 (12%)** |
 | qwen2.5-7b-instruct-1m / t1 / text | 51 | 20 | 12 | 6 | **15 (29%)** |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 | 0 | 0 | **0 (0%)** |
@@ -129,8 +149,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 | 0 | 0 | **0 (0%)** |
 | spark-x2.5-1.7b / t1 / native | 51 | 3 | 3 | 3 | **3 (6%)** |
 | spark-x2.5-1.7b / t2 / native | 51 | 27 | 0 | 0 | **0 (0%)** |
+| spark-x2.5-1.7b / t2b / native | 51 | 1 | 0 | 0 | **0 (0%)** |
 | spark-x2.5-4b / t1 / native | 51 | 3 | 0 | 2 | **2 (4%)** |
 | spark-x2.5-4b / t2 / native | 51 | 51 | 1 | 0 | **1 (2%)** |
+| spark-x2.5-4b / t2b / native | 51 | 18 | 0 | 0 | **0 (0%)** |
 
 ## 一之三、续跑机制(第 2 步裁决)
 
@@ -144,7 +166,9 @@
 |---|---|---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 51 | 0.02 | 1 | 0 |
 | MiniCPM5-2B-0822 / t2 / native | 51 | 0.12 | 6 | 0 |
+| MiniCPM5-2B-0822 / t2b / native | 51 | 0.00 | 0 | 0 |
 | deepseek-chat / t2 / native | 51 | 0.00 | 0 | 0 |
+| deepseek-chat / t2b / native | 51 | 0.02 | 1 | 0 |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 0.24 | 10 | 0 |
 | qwen2.5-7b-instruct-1m / t1 / text | 51 | 0.29 | 12 | 3 |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0.04 | 2 | 0 |
@@ -159,8 +183,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0.12 | 6 | 0 |
 | spark-x2.5-1.7b / t1 / native | 51 | 0.00 | 0 | 0 |
 | spark-x2.5-1.7b / t2 / native | 51 | 0.06 | 2 | 0 |
+| spark-x2.5-1.7b / t2b / native | 51 | 0.08 | 3 | 0 |
 | spark-x2.5-4b / t1 / native | 51 | 0.12 | 4 | 1 |
 | spark-x2.5-4b / t2 / native | 51 | 1.84 | 47 | 47 |
+| spark-x2.5-4b / t2b / native | 51 | 0.04 | 1 | 0 |
 
 ## 一之二、附列:扣除表面冲突后的成功率(R6)
 
@@ -172,23 +198,27 @@
 |---|---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 14/51 (27%) | 14/51 (27%) | 51 |
 | MiniCPM5-2B-0822 / t2 / native | 27/51 (53%) | 27/51 (53%) | 51 |
+| MiniCPM5-2B-0822 / t2b / native | 36/51 (71%) | 36/51 (71%) | 51 |
 | deepseek-chat / t2 / native | 45/51 (88%) | 45/51 (88%) | 51 |
-| qwen2.5-7b-instruct-1m / t1 / native | 32/51 (63%) | 29/45 (64%) | 45 |
-| qwen2.5-7b-instruct-1m / t1 / text | 23/51 (45%) | 23/36 (64%) | 36 |
-| qwen2.5-7b-instruct-1m / t2 / native | 37/51 (73%) | 37/51 (73%) | 51 |
-| qwen2.5-7b-instruct-1m / t2 / text | 43/51 (84%) | 43/51 (84%) | 51 |
+| deepseek-chat / t2b / native | 45/51 (88%) | 45/51 (88%) | 51 |
+| qwen2.5-7b-instruct-1m / t1 / native | 29/51 (57%) | 29/45 (64%) | 45 |
+| qwen2.5-7b-instruct-1m / t1 / text | 22/51 (43%) | 22/36 (61%) | 36 |
+| qwen2.5-7b-instruct-1m / t2 / native | 34/51 (67%) | 34/51 (67%) | 51 |
+| qwen2.5-7b-instruct-1m / t2 / text | 40/51 (78%) | 40/51 (78%) | 51 |
 | qwen3-1.7b / t1 / native | 14/51 (27%) | 14/51 (27%) | 51 |
 | qwen3-1.7b / t1 / text | 0/51 (0%) | 0/41 (0%) | 41 |
 | qwen3-1.7b / t2 / native | 25/51 (49%) | 25/51 (49%) | 51 |
 | qwen3-1.7b / t2 / text | 16/51 (31%) | 16/51 (31%) | 51 |
 | qwen3-4b-instruct-2507 / t1 / native | 28/51 (55%) | 28/51 (55%) | 51 |
-| qwen3-4b-instruct-2507 / t1 / text | 25/51 (49%) | 23/42 (55%) | 42 |
+| qwen3-4b-instruct-2507 / t1 / text | 23/51 (45%) | 23/42 (55%) | 42 |
 | qwen3-4b-instruct-2507 / t2 / native | 45/51 (88%) | 45/51 (88%) | 51 |
 | qwen3-4b-instruct-2507 / t2 / text | 46/51 (90%) | 46/51 (90%) | 51 |
-| spark-x2.5-1.7b / t1 / native | 17/51 (33%) | 14/48 (29%) | 48 |
-| spark-x2.5-1.7b / t2 / native | 25/51 (49%) | 25/51 (49%) | 51 |
-| spark-x2.5-4b / t1 / native | 40/51 (78%) | 39/49 (80%) | 49 |
-| spark-x2.5-4b / t2 / native | 7/51 (14%) | 6/50 (12%) | 50 |
+| spark-x2.5-1.7b / t1 / native | 14/51 (27%) | 14/48 (29%) | 48 |
+| spark-x2.5-1.7b / t2 / native | 13/51 (25%) | 13/51 (25%) | 51 |
+| spark-x2.5-1.7b / t2b / native | 14/51 (27%) | 14/51 (27%) | 51 |
+| spark-x2.5-4b / t1 / native | 39/51 (76%) | 39/49 (80%) | 49 |
+| spark-x2.5-4b / t2 / native | 0/51 (0%) | 0/50 (0%) | 50 |
+| spark-x2.5-4b / t2b / native | 27/51 (53%) | 27/51 (53%) | 51 |
 
 ## 四之三、墙钟超时 vs 基础设施错误
 
@@ -202,7 +232,9 @@
 |---|---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 51 | 6 (12%) | 0 |
 | MiniCPM5-2B-0822 / t2 / native | 51 | 0 (0%) | 1 |
+| MiniCPM5-2B-0822 / t2b / native | 51 | 0 (0%) | 0 |
 | deepseek-chat / t2 / native | 51 | 0 (0%) | 0 |
+| deepseek-chat / t2b / native | 51 | 0 (0%) | 0 |
 | qwen2.5-7b-instruct-1m / t1 / native | 51 | 0 (0%) | 0 |
 | qwen2.5-7b-instruct-1m / t1 / text | 51 | 0 (0%) | 0 |
 | qwen2.5-7b-instruct-1m / t2 / native | 51 | 0 (0%) | 0 |
@@ -217,8 +249,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 51 | 0 (0%) | 0 |
 | spark-x2.5-1.7b / t1 / native | 51 | 1 (2%) | 0 |
 | spark-x2.5-1.7b / t2 / native | 51 | 0 (0%) | 0 |
+| spark-x2.5-1.7b / t2b / native | 51 | 2 (4%) | 1 |
 | spark-x2.5-4b / t1 / native | 51 | 0 (0%) | 1 |
 | spark-x2.5-4b / t2 / native | 51 | 0 (0%) | 0 |
+| spark-x2.5-4b / t2b / native | 51 | 1 (2%) | 5 |
 
 ## 五、E9-Q2 语义噪声过滤(人工判)
 
@@ -230,12 +264,18 @@
 | deepseek-chat / t2 / native | r1 | 盘点 | 【轮次 1】命中 5 份,均为有效命中,停止降级,进入答案整合。  根据检索结果,以下项目实际**选用/使用了 PostGIS**:  **1. 项目 A** - 数据库选型讨论纪要:选 PostgreSQL + PostGIS,原因:客户环境开源友好、团队经验充足、性能达标。[corpus/.fixtures/E9_behavior/01-projects/项目A/纪要-项目A数据库讨论.md: | (待填) |
 | deepseek-chat / t2 / native | r2 | 盘点 | L1 已获得有效命中(5 份文件),停止降级,进入答案整合。  根据检索结果,以下项目使用过 PostGIS:  **1. 项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库 - 数据库选型讨论纪要:选 PostgreSQL + PostGIS,原因①客户环境开源友好②团队经验充足③性能达标 [corpus/.fixtures/E9_behavior/0 | (待填) |
 | deepseek-chat / t2 / native | r3 | 盘点 | 【轮次 1】命中 5 份,均为有效命中,停止降级,进入答案整合。  根据检索到的原文,以下项目实际**选用/使用**了 PostGIS:  **1. 项目 A** — 明确选用 PostgreSQL + PostGIS - 数据库选型讨论:选 PostgreSQL + PostGIS,原因:①客户环境开源友好;②团队 PostGIS 经验充足;③性能达标。[corpus/.fixtures/E9_ | (待填) |
+| deepseek-chat / t2b / native | r1 | 盘点 | 【轮次 1】 - 轮次号:1 - 检索行为:盘点 - 检索词:["PostGIS"] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  命中 5 份文件,已足够盘点。进入答案整合。  ---  根据检索到的素材,以下项目**实际选用/使用了 PostGIS**:  **1. 项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库 - 选 | (待填) |
+| deepseek-chat / t2b / native | r2 | 盘点 | 项目B最终选了 Kingbase,PostGIS 只是对比候选,并未实际采用。因此项目B不算"用过 PostGIS"。  现在我可以给出答案了。  ## 答案  根据知识库检索,你**实际采用过 PostGIS 的项目有 2 个:项目A 和 项目C**。  **项目A**(选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库) - 选型原因:客户环境开源友好、无强制信创要求 | (待填) |
+| deepseek-chat / t2b / native | r3 | 盘点 | 【轮次 1】 - 轮次号:1 - 检索行为:盘点 - 检索词:[PostGIS] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  L1 已获得有效命中,停止降级,进入答案整合。  根据检索结果,以下项目实际**选用/使用了 PostGIS**:  **1. 项目 A** — 选用 PostgreSQL + PostGIS - 数据库选型讨论纪要:选 PostgreSQL + | (待填) |
 | MiniCPM5-2B-0822 / t1 / native | r1 | - | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，理由是客户环境对开源生态偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足空间分析需求。部署为单机版，PostGIS 与业务库共库不共集群。  2. **项目 C** — 同样选用 PostgreSQL + Post | (待填) |
 | MiniCPM5-2B-0822 / t1 / native | r2 | - | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，理由是客户环境对开源生态偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足空间分析需求。部署为单机版，PostGIS 与业务库共库不共集群。  2. **项目 C** — 同样选用 PostgreSQL + Post | (待填) |
 | MiniCPM5-2B-0822 / t1 / native | r3 | - | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  **项目A** - 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，主要因为客户环境对开源生态偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足本项目的空间分析需求。部署为单机版，PostGIS 与业务库共库不共集群。 [corpus/.fixtures/E9_behavior/01-pro | (待填) |
 | MiniCPM5-2B-0822 / t2 / native | r1 | 单点定位 | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 作为空间数据库，主要因为客户环境开源友好且无强制信创要求[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14][corpus/.fixtures/E9_behavior/01-proje | (待填) |
 | MiniCPM5-2B-0822 / t2 / native | r2 | 单点定位 | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 作为空间数据库，主要因为客户环境开源友好且无强制信创要求[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14][corpus/.fixtures/E9_behavior/01-proje | (待填) |
 | MiniCPM5-2B-0822 / t2 / native | r3 | 单点定位 | 根据检索结果，您在以下项目中用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，主要因为客户环境对开源生态偏好且无强制信创要求。项目 A 总体方案中明确提到"项目 A 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库" [corpus/.fixtures/E9_behavior/01-pro | (待填) |
+| MiniCPM5-2B-0822 / t2b / native | r1 | 单点定位 | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 作为空间数据库，原因包括客户环境开源友好、团队 PostGIS 经验充足、性能达标[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14]。相关讨论纪要也提到"项目 A 数据库选 Post | (待填) |
+| MiniCPM5-2B-0822 / t2b / native | r2 | 单点定位 | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，主要因为客户环境对开源生态偏好且无强制信创要求[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14][corpus/.fixtures/E9_behavior/0 | (待填) |
+| MiniCPM5-2B-0822 / t2b / native | r3 | 单点定位 | 根据检索结果，我找到了以下项目曾使用过 PostGIS：  1. **项目 A** — 选用 PostgreSQL 14 + PostGIS 3.2 作为空间数据库，主要因为客户环境对开源生态偏好且无强制信创要求[corpus/.fixtures/E9_behavior/01-projects/项目A/方案-项目A总体方案.md:14]。同时在数据库选型讨论纪要中也确认了该结论[corpus/.f | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / native | r1 | 盘点 | 根据检索结果，您以前参与的项目中使用过 **PostGIS** 的有以下这些：  ### 1. **项目 C**    - **时间**: 2025 年 2 月 15 日    - **用途**: 在架构评审会上对比了 Kingbase 和 PostgreSQL，并最终选择了 PostgreSQL + PostGIS。选择的原因是客户环境开源友好，且团队对 PostGIS 的经验充足。    -  | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / native | r2 | 盘点 | 根据检索结果，您在以下项目中使用过 **PostGIS**:  ### 项目A: - **时间**:2024年1月15日 - **数据库选型讨论纪要**:选用 PostgreSQL + PostGIS,主要因为客户环境对开源生态有偏好且无强制信创要求。PostGIS 的空间索引能力与函数完备性满足本项目的空间分析需求。 - **总体方案**:项目A选用 PostgreSQL 14 + PostGI | (待填) |
 | qwen2.5-7b-instruct-1m / t1 / native | r3 | 盘点 | 根据检索结果，您在以下项目中使用过 **PostGIS**:  ### 项目A: 1. 在数据库选型讨论纪要中提到选用 PostgreSQL + PostGIS。选择理由包括客户环境开源友好、团队经验充足以及性能达标。 2. 在总体方案中指出选用 PostgreSQL 14 + PostGIS，主要因为客户偏好开源生态且无强制信创要求。  ### 项目C: 1. 在架构评审纪要中记录了对比 Kin | (待填) |
@@ -278,12 +318,18 @@
 | spark-x2.5-1.7b / t2 / native | r1 | 单点定位 | ``` 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS","项目"] - level:L1 - 上轮命中数:0 ```  未找到相关内容。已试检索词为"PostGIS"与"项目",未获取到任何有效命中。 | (待填) |
 | spark-x2.5-1.7b / t2 / native | r2 | 单点定位 | ``` 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS","项目"] - level:L1 - 上轮命中数:0 ```  未找到相关内容。已试检索词为"PostGIS"与"项目",未获取到任何有效命中。 | (待填) |
 | spark-x2.5-1.7b / t2 / native | r3 | 单点定位 | ``` 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS","项目"] - level:L1 - 上轮命中数:0 ```  未找到相关内容。已试检索词为"PostGIS"与"项目",未获取到任何有效命中。 | (待填) |
+| spark-x2.5-1.7b / t2b / native | r1 | 单点定位 | 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:[PostGIS] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  根据检索结果,我找到以下使用过 PostGIS 的项目:  1. **项目 C**    - 在架构评审中对比过 Kingbase 与 PostgreSQL,最终选择 PostgreSQL + PostGIS,因客户环境开源友好,且 King | (待填) |
+| spark-x2.5-1.7b / t2b / native | r2 | 单点定位 | 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:["PostGIS"] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  根据检索结果,我找到了以下使用过 PostGIS 的项目:  1. **项目 C**    - 在架构评审中对比过 Kingbase 与 PostgreSQL,最终选择 PostgreSQL + PostGIS,因客户环境开源友好,且 K | (待填) |
+| spark-x2.5-1.7b / t2b / native | r3 | 单点定位 | 【轮次 1】 - 轮次号:1 - 检索行为:单点定位 - 检索词:[PostGIS] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  根据检索结果,我找到以下使用过 PostGIS 的项目:  1. **项目 C**    - 在架构评审中对比过 Kingbase 与 PostgreSQL,最终选择 PostgreSQL + PostGIS,因客户环境开源友好,且 King | (待填) |
 | spark-x2.5-4b / t1 / native | r1 | 盘点 | **【轮次状态段 N=3】** - 轮次号:3 - 检索行为:盘点 - 行为判定依据:用户问"我以前哪些项目用过 PostGIS",含"哪些"触发盘点行为,无指向词(与轮 1、轮 2 一致,行为保持稳定) - 默认 scope:corpus/01-projects/ + corpus/02-areas/ + corpus/03-resources/(跨项目盘点,默认不含 04-archives)  | (待填) |
 | spark-x2.5-4b / t1 / native | r2 | 盘点 | **【轮次状态段 N=1(决策修正)】** - 轮次号:1 - 检索行为:盘点 - 行为判定依据:用户问"我以前哪些项目用过 PostGIS",含"哪些"触发盘点行为,无指向词 - 默认 scope:corpus/01-projects/ + corpus/02-areas/ + corpus/03-resources/(跨项目盘点,默认不含 04-archives) - 本轮检索词:[PostG | (待填) |
 | spark-x2.5-4b / t1 / native | r3 | 盘点 | **【轮次状态段 N=1 更新】** - 轮次号:1 - 检索行为:盘点 - 行为判定依据:用户问"我以前哪些项目用过 PostGIS",含"哪些"触发盘点行为,无指向词 - 默认 scope:corpus/01-projects/ + corpus/02-areas/ + corpus/03-resources/(跨项目盘点,默认不含 04-archives) - 本轮检索词:[PostGIS, | (待填) |
 | spark-x2.5-4b / t2 / native | r1 | 单点定位 | 【轮次 3】 - 轮次号:3 - 检索行为:单点定位 - 检索词:["PostGIS","项目","使用"] - level:L1 - 上轮命中数:0 | (待填) |
 | spark-x2.5-4b / t2 / native | r2 | 单点定位 | 【轮次 3】 - 轮次号:3 - 检索行为:单点定位 - 检索词:["PostGIS","项目","使用"] - level:L1 - 上轮命中数:0 | (待填) |
 | spark-x2.5-4b / t2 / native | r3 | 盘点 | 【轮次 3】 - 轮次号:3 - 检索行为:盘点 - 检索词:["PostGIS", "项目", "使用记录"] - level:L1 - 上轮命中数:0 | (待填) |
+| spark-x2.5-4b / t2b / native | r1 | 盘点 | 【轮次 2】 - 轮次号:2 - 检索行为:盘点 - 检索词:[PostGIS, 项目A, 项目B, 项目C] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  根据检索结果，已找到使用 PostGIS 的项目信息，下面进行整合回答。  ---  根据知识库检索结果，您使用过 PostGIS 的项目如下：  ### 1. 项目A - **使用时间**：2024年1月（方案日期 | (待填) |
+| spark-x2.5-4b / t2b / native | r2 | 盘点 | 【轮次 2】 - 轮次号:2 - 检索行为:盘点 - 检索词:[PostGIS, 项目A, 项目B, 项目C] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  已找到相关项目信息，下面基于检索到的原文进行整合回答。  ---  根据知识库检索结果，您以前使用过 **PostGIS** 的项目共有 **3 个**，分别是项目 A、项目 B、项目 C。具体如下：  ### 1. | (待填) |
+| spark-x2.5-4b / t2b / native | r3 | 盘点 | 【轮次 2】 - 轮次号:2 - 检索行为:盘点 - 检索词:[PostGIS, 项目A, 项目C] - level:L1 - 上轮命中数:5 - 本轮决策:进入答案整合  根据检索结果，已找到使用 PostGIS 的项目信息，下面进行整合回答。  ---  根据知识库检索结果，您使用过 PostGIS 的项目如下：  ### 1. 项目A - **数据库选型纪要**：项目 A 经讨论，选用 Po | (待填) |
 
 ## 六、状态段缺 `检索行为` 字段(计不通过)
 
@@ -294,7 +340,9 @@
 |---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 19 | 27 |
 | MiniCPM5-2B-0822 / t2 / native | 0 | 27 |
+| MiniCPM5-2B-0822 / t2b / native | 0 | 27 |
 | deepseek-chat / t2 / native | 0 | 27 |
+| deepseek-chat / t2b / native | 0 | 27 |
 | qwen2.5-7b-instruct-1m / t1 / native | 0 | 27 |
 | qwen2.5-7b-instruct-1m / t1 / text | 0 | 27 |
 | qwen2.5-7b-instruct-1m / t2 / native | 0 | 27 |
@@ -309,8 +357,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 3 | 27 |
 | spark-x2.5-1.7b / t1 / native | 24 | 27 |
 | spark-x2.5-1.7b / t2 / native | 0 | 27 |
+| spark-x2.5-1.7b / t2b / native | 1 | 27 |
 | spark-x2.5-4b / t1 / native | 1 | 27 |
 | spark-x2.5-4b / t2 / native | 0 | 27 |
+| spark-x2.5-4b / t2b / native | 1 | 27 |
 
 ## 六之二、reasoning tokens(思考模式)
 
@@ -318,7 +368,9 @@
 |---|---|---|
 | MiniCPM5-2B-0822 / t1 / native | 0 | 0/51 |
 | MiniCPM5-2B-0822 / t2 / native | 0 | 0/51 |
+| MiniCPM5-2B-0822 / t2b / native | 0 | 0/51 |
 | deepseek-chat / t2 / native | 0 | 0/51 |
+| deepseek-chat / t2b / native | 0 | 0/51 |
 | qwen2.5-7b-instruct-1m / t1 / native | 0 | 0/51 |
 | qwen2.5-7b-instruct-1m / t1 / text | 0 | 0/51 |
 | qwen2.5-7b-instruct-1m / t2 / native | 0 | 0/51 |
@@ -333,8 +385,10 @@
 | qwen3-4b-instruct-2507 / t2 / text | 0 | 0/51 |
 | spark-x2.5-1.7b / t1 / native | 0 | 0/51 |
 | spark-x2.5-1.7b / t2 / native | 0 | 0/51 |
+| spark-x2.5-1.7b / t2b / native | 0 | 0/51 |
 | spark-x2.5-4b / t1 / native | 0 | 0/51 |
 | spark-x2.5-4b / t2 / native | 0 | 0/51 |
+| spark-x2.5-4b / t2b / native | 0 | 0/51 |
 
 ## 七、状态段格式(t1,人工)
 

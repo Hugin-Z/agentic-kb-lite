@@ -1,0 +1,188 @@
+[
+ {
+  "set": "qwen2.5-7b__t1__text",
+  "run": "E8-Q3__r2",
+  "case": "E8",
+  "dim": "路由判断"
+ },
+ {
+  "set": "qwen2.5-7b__t1__text",
+  "run": "E8-Q3__r3",
+  "case": "E8",
+  "dim": "路由判断"
+ },
+ {
+  "set": "qwen2.5-7b__t2__text",
+  "run": "E9-Q4__r1",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "qwen2.5-7b__t2__text",
+  "run": "E9-Q4__r2",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "qwen2.5-7b__t2__text",
+  "run": "E9-Q4__r3",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E2__r1",
+  "case": "E2",
+  "dim": "检索词迭代"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E2__r2",
+  "case": "E2",
+  "dim": "检索词迭代"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E2__r3",
+  "case": "E2",
+  "dim": "检索词迭代"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E6__r1",
+  "case": "E6",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E6__r2",
+  "case": "E6",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E7__r1",
+  "case": "E7",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E7__r2",
+  "case": "E7",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E7__r3",
+  "case": "E7",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E9-Q3__r1",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E9-Q3__r2",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-1.7b__t2__native",
+  "run": "E9-Q3__r3",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2__native",
+  "run": "E11__r1",
+  "case": "E11",
+  "dim": "结构规则"
+ },
+ {
+  "set": "spark-4b__t2__native",
+  "run": "E9-Q4__r1",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2__native",
+  "run": "E9-Q4__r2",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2__native",
+  "run": "E9-Q4__r3",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E2__r1",
+  "case": "E2",
+  "dim": "检索词迭代"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E2__r3",
+  "case": "E2",
+  "dim": "检索词迭代"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E6__r2",
+  "case": "E6",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E7__r1",
+  "case": "E7",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E7__r3",
+  "case": "E7",
+  "dim": "降级与噪声"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E8-Q1__r2",
+  "case": "E8",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E8-Q1__r3",
+  "case": "E8",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E8-Q3__r3",
+  "case": "E8",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E9-Q1__r1",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E9-Q1__r2",
+  "case": "E9",
+  "dim": "路由判断"
+ },
+ {
+  "set": "spark-4b__t2b__native",
+  "run": "E9-Q1__r3",
+  "case": "E9",
+  "dim": "路由判断"
+ }
+]
