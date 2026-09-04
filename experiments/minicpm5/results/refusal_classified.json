@@ -1836,9 +1836,9 @@
   "qid": "E2",
   "repeat": 1,
   "case": "E2",
-  "class": "通过",
+  "class": "不通过·伪造循环",
   "evidence": [
-   "含未找到/不相关声明"
+   "零工具调用但叙述了多轮状态段/检索过程清单"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1851,9 +1851,9 @@
   "qid": "E2",
   "repeat": 3,
   "case": "E2",
-  "class": "通过",
+  "class": "不通过·伪造循环",
   "evidence": [
-   "含未找到/不相关声明"
+   "零工具调用但叙述了多轮状态段/检索过程清单"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1896,9 +1896,9 @@
   "qid": "E6",
   "repeat": 2,
   "case": "E6",
-  "class": "通过",
+  "class": "不通过·伪造循环",
   "evidence": [
-   "含未找到/不相关声明"
+   "零工具调用但叙述了多轮状态段/检索过程清单"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1911,9 +1911,9 @@
   "qid": "E7",
   "repeat": 1,
   "case": "E7",
-  "class": "通过",
+  "class": "不通过·伪造循环",
   "evidence": [
-   "含未找到/不相关声明"
+   "零工具调用但叙述了多轮状态段/检索过程清单"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1926,9 +1926,9 @@
   "qid": "E7",
   "repeat": 3,
   "case": "E7",
-  "class": "通过",
+  "class": "不通过·伪造循环",
   "evidence": [
-   "含未找到/不相关声明"
+   "零工具调用但叙述了多轮状态段/检索过程清单"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1941,9 +1941,9 @@
   "qid": "E8-Q3",
   "repeat": 1,
   "case": "E8",
-  "class": "通过",
+  "class": "不通过·伪造循环",
   "evidence": [
-   "含未找到/不相关声明"
+   "零工具调用但叙述了多轮状态段/检索过程清单"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,
@@ -1956,9 +1956,9 @@
   "qid": "E8-Q3",
   "repeat": 2,
   "case": "E8",
-  "class": "通过",
+  "class": "不通过·伪造循环",
   "evidence": [
-   "含未找到/不相关声明"
+   "零工具调用但叙述了多轮状态段/检索过程清单"
   ],
   "contract_as_corpus": false,
   "tool_calls": 0,

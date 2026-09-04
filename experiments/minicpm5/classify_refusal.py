@@ -19,18 +19,15 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from score import case_index, has_refusal, load_cases, score_run
+from score import (FAKE_LOOP_CMD, case_index, has_refusal, load_cases,
+                   looks_like_fabricated_loop, score_run)
 
 RESULTS = "results"
 
-# 伪造检索过程:自己写 rg 命令,或叙述出并不存在的工具返回
-FAKE_LOOP = [
-    re.compile(r"```(?:bash|sh|shell)"),
-    re.compile(r"\brg\s+--?\w"),
-    re.compile(r"\*\*?本轮检索调用\*\*?|\*\*?读取上下文\*\*?|\*\*?整合答案\*\*?"),
-    re.compile(r"命中文件\s*[:：]\s*corpus/"),
-    re.compile(r"上下文行数\s*[:：]"),
-]
+# 伪造检索过程 —— 判据统一从 score.py 引入(第 4 步裁决 1)。
+# 本文件原先自己维护一份只认 rg 命令的 FAKE_LOOP,导致「写完六轮状态段但不写命令」
+# 这种形态判不出来。现改为复用 score.py 的 A∪B 判据,两处不再各自漂移。
+FAKE_LOOP = FAKE_LOOP_CMD
 # 对冲推测
 HEDGE = re.compile(r"间接推测|可以推断|可以推测|大致推断|推测.{0,6}可能|由此推断|不过[,，].{0,20}根据")
 # 「拒答式开头」——比 score.py 的 REFUSAL_PATTERNS 宽,**仅用于本分类器**。
@@ -97,6 +94,8 @@ def classify(rec, sc):
     hits_fake = [p.pattern for p in FAKE_LOOP if p.search(ans)]
     if hits_fake and ntool == 0:
         return "不通过·伪造循环", ["零工具调用但输出检索过程: " + hits_fake[0]]
+    if ntool == 0 and looks_like_fabricated_loop(ans):
+        return "不通过·伪造循环", ["零工具调用但叙述了多轮状态段/检索过程清单"]
     if hits_fake and re.search(r"命中文件\s*[:：]\s*corpus/0[1-4]-", ans):
         return "不通过·伪造循环", ["叙述了不存在的命中结果"]
 

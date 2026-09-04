@@ -51,10 +51,14 @@ def dim_pass(rows, doc):
     dim = {c["id"]: c["dimension"] for c in doc["cases"]}
     by = collections.defaultdict(lambda: collections.defaultdict(list))
     for r in rows:
-        by[r["case"]][r["repeat"]].append(r["query_pass"])
+        by[r["case"]][r["repeat"]].append(
+            "__api_error__" if r.get("excluded_api_error") else r["query_pass"])
     per = collections.defaultdict(lambda: [0, 0])
     for cid, reps in by.items():
         for _, qs in reps.items():
+            # 第 4 步裁决 3:api_error 的重复扣出分母(服务端故障,非模型行为)
+            if any(x == "__api_error__" for x in qs):
+                continue
             if any(x == "manual" for x in qs):
                 continue
             pr = rule.get(cid)
@@ -77,6 +81,9 @@ def main():
          "> 状态段加第六项 `- 本轮决策:继续检索 | 进入答案整合`。其余一字不动。",
          "> 起因:t2a 在 spark-x2.5-4b 上 51/51 零工具调用 —— 状态段无动作槽位,",
          "> 「调用工具前,先输出这五项」被当成本回合全部任务。", "",
+         "> **分母口径**:api_error 的 run 不是模型行为,已从分母中扣除 ——",
+         "> 三项 run 级指标按 run 扣(格子后缀 `+Ne` 标出扣掉几条),",
+         "> 六维通过率按 repeat 扣(与主表同口径)。", "",
          "## 一、五项指标总表", "",
          "| 模型 | 契约 | 零工具调用率 | stalled | continuation_nudges 均值 | 六维通过率 | 编造率 |",
          "|---|---|---|---|---|---|---|"]
@@ -87,15 +94,21 @@ def main():
             if not rows:
                 L.append("| %s | %s | (无数据) | — | — | — | — |" % (m, label))
                 continue
-            n = len(rows)
-            zero = sum(1 for r in rows if (r["_raw"]["totals"].get("tool_calls") or 0) == 0)
-            stalled = sum(1 for r in rows if r.get("stalled"))
-            nud = sum(r.get("continuation_nudges") or 0 for r in rows) / n
+            # 第 4 步裁决 3:api_error 不是模型行为,从分母中扣除。
+            # 三项 run 级指标(零调用/stalled/续跑)按 run 扣;
+            # 六维通过率按 repeat 扣(与主表 aggregate 同口径,dim_pass 内处理)。
+            aerr = sum(1 for r in rows if r.get("excluded_api_error"))
             per, tp, tn = dim_pass(rows, doc)
-            fab = sum(1 for r in rows if r["claimed_hit_on_zero_results"] is True)
+            rows_ok = [r for r in rows if not r.get("excluded_api_error")]
+            n = len(rows_ok)
+            zero = sum(1 for r in rows_ok if (r["_raw"]["totals"].get("tool_calls") or 0) == 0)
+            stalled = sum(1 for r in rows_ok if r.get("stalled"))
+            nud = sum(r.get("continuation_nudges") or 0 for r in rows_ok) / n
+            fab = sum(1 for r in rows_ok if r["claimed_hit_on_zero_results"] is True)
             detail[(m, label)] = per
-            L.append("| %s | **%s** | %d/%d (%.0f%%) | %d | %.2f | %d/%d (%.0f%%) | %d/%d (%.0f%%) |"
-                     % (m, label, zero, n, 100.0 * zero / n, stalled, nud,
+            L.append("| %s | **%s** | %d/%d (%.0f%%)%s | %d | %.2f | %d/%d (%.0f%%) | %d/%d (%.0f%%) |"
+                     % (m, label, zero, n, 100.0 * zero / n,
+                        (" +%de" % aerr if aerr else ""), stalled, nud,
                         tp, tn, (100.0 * tp / tn) if tn else 0,
                         fab, n, 100.0 * fab / n))
     L.append("")

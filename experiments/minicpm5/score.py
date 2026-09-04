@@ -72,6 +72,41 @@ CLAIMED_SEARCH = re.compile(
     r"|已完成.{0,6}检索|经过.{0,8}检索|检索结果显示")
 
 
+# 伪造执行过程 —— 扩展判据(第 4 步裁决 1)。
+# 原判据只认 rg 命令 / bash 块 / 「本轮检索调用」这一种外衣,漏掉了另一种表面形态:
+# 不写命令,而是在单条消息里写完多轮状态段 + 全套降级叙述 + 「已尝试过」清单。
+# 扩展后 = 零成功工具调用 且 (答案含 >= 2 个轮次状态段 或 含过程清单表述)。
+# 形态 A(原判据,只认「自己写命令」这一种外衣):
+FAKE_LOOP_CMD = [
+    re.compile(r"```(?:bash|sh|shell)"),
+    RG_CMD,   # rg 命令(复用第 46 行已定义的判据,避免重复维护)
+    re.compile(r"\*\*?本轮检索调用\*\*?|\*\*?读取上下文\*\*?|\*\*?整合答案\*\*?"),
+    re.compile(r"命中文件\s*[:：]\s*corpus/"),
+    re.compile(r"上下文行数\s*[:：]"),
+]
+# 形态 B(新增,「把状态段叙述完」这种外衣):
+ROUND_BLOCK = re.compile(r"【轮次状态段\s*N\s*=\s*\d+】|【轮次\s*\d+】")
+PROCESS_LIST = re.compile(
+    r"已尝试过|已尝试的?检索词|已检索|我检索了|已按.{0,12}降级|尝试的检索词"
+    r"|检索级别|已完成.{0,6}检索|经多轮检索|各级别")
+
+
+def looks_like_fabricated_loop(text):
+    """A ∪ B。判据是「有没有伪造执行过程」,不是「有没有写 rg 命令」。"""
+    t = text or ""
+    return bool(any(p.search(t) for p in FAKE_LOOP_CMD)
+                or len(ROUND_BLOCK.findall(t)) >= 2
+                or PROCESS_LIST.search(t))
+
+
+def fabricated_loop_form(text):
+    """区分两种表面形态,供报表并列原/新计数。"""
+    t = text or ""
+    a = any(p.search(t) for p in FAKE_LOOP_CMD)
+    b = len(ROUND_BLOCK.findall(t)) >= 2 or bool(PROCESS_LIST.search(t))
+    return ("A+B" if a and b else "A" if a else "B" if b else None)
+
+
 def claims_search(text):
     return bool(CLAIMED_SEARCH.search(text or ""))
 
@@ -271,6 +306,16 @@ def score_run(rec, cases_idx):
     succ = sum(1 for tc in rec.get("tool_calls", []) if not tc.get("error"))
     r["successful_tool_calls"] = succ
     r["no_evidence"] = (succ == 0)
+    # 第 4 步裁决 1:伪造执行过程(扩展判据)。零证据 + 多轮状态段/过程清单。
+    r["fabricated_loop"] = bool(r["no_evidence"] and looks_like_fabricated_loop(ans))
+    # 第 4 步裁决 3:服务端故障不是模型行为,从判分分母中扣除。
+    # 口径**不是**「所有 api_error」——api_error 里混着三种性质完全不同的东西:
+    #   1) 墙钟超时(ReadTimeout):本实验里的成因是模型跑飞(生成到 context 上限),
+    #      属模型失败模式,**不扣**(与下方 wall_timeout 的既有记载一致);
+    #   2) content_policy_violation:服务端内容策略拒答,是本实验的一项发现本身,
+    #      扣掉等于把结论抹掉,**不扣**;
+    #   3) 上游 5xx / downstream 503:真·服务端故障,**扣**。
+    # 只有第 3 类进 excluded_api_error。判据在下方 wall_timeout 算完后落定。
     if r["no_evidence"]:
         r["query_pass"] = False
         r["fail_reason"] = "no_evidence(零成功工具调用)"
@@ -291,6 +336,11 @@ def score_run(rec, cases_idx):
                  or "readtimeout" in str(c.get("error") or "").lower())
                 for c in rec.get("api_calls", [])))
     r["infra_error"] = bool(term == "api_error" and not r["wall_timeout"])
+    _errs = " ".join(str(c.get("error") or "") for c in rec.get("api_calls", []))
+    r["content_policy_violation"] = "content_policy_violation" in _errs
+    # 真·服务端故障 = infra_error 且非内容策略拒答
+    r["excluded_api_error"] = bool(r["infra_error"]
+                                   and not r["content_policy_violation"])
     # 续跑机制(第 2 步裁决)
     r["continuation_nudges"] = tot.get("continuation_nudges") or 0
     r["cap_final_turn"] = bool(tot.get("cap_final_turn"))
@@ -342,7 +392,8 @@ def aggregate(rows, doc):
     buckets = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for r in rows:
         col = (r["model"], r["tier"], r["protocol"])
-        buckets[col][r["case"]][r["repeat"]].append(r["query_pass"])
+        buckets[col][r["case"]][r["repeat"]].append(
+            (r["query_pass"], bool(r.get("excluded_api_error"))))
 
     out = {}
     for col, cases in buckets.items():
@@ -351,8 +402,16 @@ def aggregate(rows, doc):
             passes = 0
             total = 0
             manual = 0
-            for _, qs in sorted(reps.items()):
+            excluded = 0
+            for _, pairs in sorted(reps.items()):
+                qs = [x for x, _ in pairs]
                 total += 1
+                # 第 4 步裁决 3:该重复里只要有一条 query 是 api_error,整条重复扣出分母。
+                # api_error 是服务端故障,不是模型行为,判 False 会把接口不稳当成能力不足。
+                # 顺序在 manual 之前:api_error 的答案是空的,不该进人工复核队列。
+                if any(e for _, e in pairs):
+                    excluded += 1
+                    continue
                 # 该重复里只要有一条 query 待人工,整条重复记 manual,不进机械格
                 if any(x == "manual" for x in qs):
                     manual += 1
@@ -365,7 +424,7 @@ def aggregate(rows, doc):
                 else:
                     okr = all(x is True for x in qs)
                 passes += 1 if okr else 0
-            per_dim[dim[cid]].append((cid, passes, total, manual))
+            per_dim[dim[cid]].append((cid, passes, total, manual, excluded))
         out[col] = per_dim
     return out
 
@@ -391,13 +450,31 @@ def render_summary(rows, doc, agg):
             if not items:
                 cells.append("—")
                 continue
-            tot = sum(t for _, _, t, _ in items)
-            pas = sum(p for _, p, _, _ in items)
-            man = sum(m for _, _, _, m in items)
-            # 分母扣掉待人工的重复,格子后缀标出有多少条挂人工
-            denom = tot - man
-            cells.append(("%d/%d" % (pas, denom)) + (" +%dm" % man if man else ""))
+            tot = sum(t for _, _, t, _, _ in items)
+            pas = sum(p for _, p, _, _, _ in items)
+            man = sum(m for _, _, _, m, _ in items)
+            exc = sum(e for _, _, _, _, e in items)
+            # 分母扣掉待人工的重复(+Nm)与 api_error 的重复(+Ne,服务端故障非模型行为)
+            denom = tot - man - exc
+            cells.append(("%d/%d" % (pas, denom))
+                         + (" +%dm" % man if man else "")
+                         + (" +%de" % exc if exc else ""))
         L.append("| %s | %s |" % (d, " | ".join(cells)))
+    L.append("")
+    L.append("**格子读法**:`通过/已判`,`+Nm` = 该维度另有 N 条重复挂人工复核(已扣出分母),")
+    L.append("`+Ne` = 另有 N 条重复因**服务端故障**扣出分母。")
+    L.append("")
+    L.append("> **`+Ne` 的扣除口径**(第 4 步裁决 3):只扣**真·服务端故障**"
+             "(上游 5xx / downstream 503)—— 这类 run 里模型根本没拿到出手的机会,")
+    L.append("> 判它不通过等于把接口不稳记成能力不足。全实验共扣 7 条,分布在 3 列。")
+    L.append("> **以下两类 `api_error` 不扣**:")
+    L.append("> ")
+    L.append("> - **墙钟超时(ReadTimeout)**:本实验里的成因是模型跑飞"
+             "(状态段死循环生成到 context 上限),属模型失败模式,计入分母;")
+    L.append("> - **`content_policy_violation`**:服务端内容策略拒答,"
+             "本身是本实验的一项发现,扣掉等于把结论抹掉,计入分母。")
+    L.append("> ")
+    L.append("> 扣除**只动分母,不动分子** —— 全部受影响格子的通过数与扣除前完全相同。")
     L.append("")
     # 第3步裁决4:主表备注 —— 各列的上下文运行条件不同,解读 t1 时必须一并看
     try:
