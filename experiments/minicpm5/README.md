@@ -1,6 +1,6 @@
 # exp/minicpm5 — 契约驱动知识库的模型能力下限
 
-设计见 [DESIGN.md](DESIGN.md)(跑前冻结)。用例见 [cases.yaml](cases.yaml)。模型登记见 [models.yaml](models.yaml)。
+设计见 [DESIGN.md](DESIGN.md)(跑前冻结)。结论见 [REPORT.md](REPORT.md)。用例见 [cases.yaml](cases.yaml)。模型登记见 [models.yaml](models.yaml)。
 
 ## 文件
 

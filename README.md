@@ -126,6 +126,7 @@ python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 | [docs/structure.md](docs/structure.md) | 完整目录结构说明 |
 | [scripts/README.md](scripts/README.md) | ingest / search 脚本详解 |
 | [corpus/.fixtures/README.md](corpus/.fixtures/README.md) | fixture 设计原则 + 场景表 |
+| [experiments/minicpm5/REPORT.md](experiments/minicpm5/REPORT.md) | 实验报告:契约交给 1.7B–7B 小模型执行时能做到什么程度(7 个模型 / 1173 run) |
 | [docs/v0.1-to-v0.2-migration.md](docs/v0.1-to-v0.2-migration.md) | v0.1 → v0.2 升级说明(PARA 四层 / AI 语义路由 / 双轴检索) |
 | [docs/v0.2-to-v0.3-migration.md](docs/v0.2-to-v0.3-migration.md) | v0.2 → v0.3 升级说明(tier 5 类 / `.shelved/` / `--deep`) |
 | [Releases](https://github.com/Hugin-Z/agentic-kb-lite/releases) | 各版本发布说明与已知限制 |

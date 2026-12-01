@@ -132,6 +132,7 @@ Per-format support boundaries (xmind / shp / vsdx / odf, etc.) are documented in
 | [docs/structure.md](docs/structure.md) | Full directory structure |
 | [scripts/README.md](scripts/README.md) | ingest / search script reference |
 | [corpus/.fixtures/README.md](corpus/.fixtures/README.md) | Fixture design principles + scenario table |
+| [experiments/minicpm5/REPORT.md](experiments/minicpm5/REPORT.md) | Experiment report (Chinese): how far 1.7B–7B models get when executing the contract (7 models / 1173 runs) |
 | [docs/v0.1-to-v0.2-migration.md](docs/v0.1-to-v0.2-migration.md) | v0.1 → v0.2 upgrade notes (PARA four layers / AI semantic routing / two-axis retrieval) |
 | [docs/v0.2-to-v0.3-migration.md](docs/v0.2-to-v0.3-migration.md) | v0.2 → v0.3 upgrade notes (5 tiers / `.shelved/` / `--deep`) |
 | [Releases](https://github.com/Hugin-Z/agentic-kb-lite/releases) | Per-release notes and known limitations |
